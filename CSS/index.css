@@ -1,0 +1,150 @@
+/* Estilos generales */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* La altura mínima ocupa toda la pantalla */
+    margin: 0;
+}
+
+/* Header */
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: #6d0202;
+    width: 100%;
+}
+
+.header-content .logo img {
+    height: 80px;
+    width: 80px;
+}
+
+.title h1 {
+    color: white;
+    font-size: 14px;
+    text-align: center;
+    margin: 5px 0;
+}
+
+/* Navigation Menu */
+.navMenu {
+    display: flex;
+    justify-content: center;
+    background-color: rgba(120, 9, 9, 0.888);
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+.navMenu li {
+    list-style: none;
+    border-right: 2px solid #bbb;
+}
+
+.navMenu li a {
+    display: block;
+    font-size: 10px;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 14px;
+    text-decoration: none;
+}
+
+li a:hover {
+    background-color: rgba(113, 113, 113, 0.784);
+}
+
+.active {
+    background-color: rgba(84, 11, 13, 0.748);
+}
+
+/* Main Content */
+main {
+    flex: 1; /* Ocupa el espacio disponible entre el header y el footer */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.building-image {
+    max-width: 80%; /* Ajusta el tamaño de la imagen */
+    height: auto;
+}
+
+.text-content {
+    width: 60vw; /* Limita el ancho del texto para mejor legibilidad */
+    text-align: center;
+    color: #6d0202;
+    font-size: 16px; /* Tamaño de letra más grande */
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    margin-top: 10px;
+}
+
+p {
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Footer */
+footer {
+    background-color: #6d0202;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    width: 100%;
+}
+
+.footer-content .contact h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* Additional Styling for Header Logos */
+.logo {
+    margin: 0;
+    padding: 10px;
+}
+
+.title {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.image {
+    padding: 0px;
+    margin: 0;
+}
+
+.row {
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: row;
+    width: 100%;
+}
+

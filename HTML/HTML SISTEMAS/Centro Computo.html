@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Cómputo - ITS Saltillo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #802434;
+            --navy: #1a3a6e;
+            --navy-dark: #0e2247;
+            --gold: #c9a227;
+            --white: #ffffff;
+            --gray-light: #f4f6fb;
+            --gray: #6b7280;
+            --text: #1e2532;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--gray-light); color: var(--text); }
+
+        /* BARRAS */
+        .gov-green { background: #1b3a2a; padding: 7px 24px; display: flex; align-items: center; gap: 10px; }
+        .gov-green img { height: 30px; object-fit: contain; }
+        .gov-white { background: #fff; border-bottom: 2px solid #dde3ef; padding: 10px 32px; display: flex; align-items: center; gap: 32px; }
+        .gov-white img { height: 52px; object-fit: contain; }
+
+        /* HEADER */
+        .main-header { background: var(--white); box-shadow: 0 2px 20px rgba(26,58,110,0.1); position: sticky; top: 0; z-index: 1000; }
+        .header-inner { max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 20px; }
+        .logo-group { display: flex; align-items: center; gap: 16px; }
+        .logo-group img { height: 64px; width: 64px; object-fit: contain; }
+        .logo-divider { width: 1px; height: 50px; background: #dde3ef; }
+        .header-titles h1 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 17px; line-height: 1.2; }
+        .header-titles p { color: var(--gray); font-size: 12px; margin-top: 3px; }
+        .header-seal { margin-left: auto; height: 60px; width: 60px; object-fit: contain; }
+
+        /* TOP BAR */
+        .top-bar { background: var(--navy); padding: 10px 32px; display: flex; justify-content: space-between; align-items: center; }
+        .back-btn { background: var(--gold); color: var(--navy); border: none; padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .back-btn:hover { background: white; }
+        .breadcrumb { color: rgba(255,255,255,0.5); font-size: 12px; }
+
+        /* BANNER */
+        .banner {
+            background: linear-gradient(135deg, #0e2247 0%, #1a3a6e 60%, #2c5282 100%);
+            padding: 56px 32px; text-align: center; color: white;
+            position: relative; overflow: hidden;
+        }
+        .banner::before { content: '🖥️'; position: absolute; font-size: 260px; opacity: 0.05; right: 40px; top: 50%; transform: translateY(-50%); }
+        .banner h1 { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 900; text-shadow: 0 2px 20px rgba(0,0,0,0.4); }
+        .banner p { font-size: 16px; opacity: 0.75; margin-top: 10px; }
+
+        /* LAYOUT */
+        .main-layout { display: grid; grid-template-columns: 260px 1fr; max-width: 1300px; margin: 0 auto; padding: 32px 24px; gap: 28px; }
+
+        /* SIDEBAR */
+        .sidebar { background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); height: fit-content; position: sticky; top: 80px; }
+        .sidebar-title { background: var(--navy); color: white; padding: 14px 18px; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+        .sidebar-item { display: block; padding: 10px 18px; color: var(--text); text-decoration: none; font-size: 13px; border-bottom: 1px solid #f0f0f0; transition: all 0.2s; cursor: pointer; }
+        .sidebar-item:hover, .sidebar-item.active { background: #f0f4fb; color: var(--navy); padding-left: 24px; border-left: 3px solid var(--gold); }
+
+        /* CONTENT */
+        .content-area { display: flex; flex-direction: column; gap: 24px; }
+        .section-card { background: white; border-radius: 14px; padding: 32px; box-shadow: 0 2px 16px rgba(0,0,0,0.07); scroll-margin-top: 20px; }
+        .section-card h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--navy); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 3px solid var(--gold); }
+        .section-card h3 { font-size: 15px; color: var(--maroon); margin: 18px 0 8px; font-weight: 600; }
+        .section-card p, .section-card li { color: var(--gray); line-height: 1.85; font-size: 14px; }
+        .section-card ul { padding-left: 22px; }
+        .section-card li { margin-bottom: 7px; }
+        .section-tag { display: inline-block; background: #dde8f7; color: var(--navy); padding: 5px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 16px; }
+
+        /* FOTOS */
+        .photos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+        .photos-grid img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; background: #dde3ef; transition: transform 0.2s; }
+        .photos-grid img:hover { transform: scale(1.04); cursor: zoom-in; }
+        .photo-wide { grid-column: span 4; }
+        .photo-wide img { height: 220px !important; }
+
+        /* FUNCIONES GRID */
+        .func-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
+        .func-card { background: var(--gray-light); border-radius: 12px; padding: 20px; border-left: 4px solid var(--gold); }
+        .func-card h4 { color: var(--navy); font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+        .func-card p { font-size: 13px; color: var(--gray); line-height: 1.7; }
+
+        /* SOFTWARE GRID */
+        .soft-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 8px; }
+        .soft-item { background: var(--gray-light); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: var(--navy); font-weight: 500; border-left: 3px solid var(--maroon); display: flex; align-items: center; gap: 8px; }
+
+        /* INFRA GRID */
+        .infra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 8px; }
+        .infra-card { background: linear-gradient(135deg, var(--navy) 0%, #2c5282 100%); border-radius: 12px; padding: 20px; color: white; text-align: center; }
+        .infra-card .infra-icon { font-size: 32px; margin-bottom: 10px; }
+        .infra-card h4 { font-size: 14px; font-weight: 600; }
+
+        /* FOOTER */
+        .main-footer { background: #0e1a2e; color: white; padding: 28px 32px; text-align: center; margin-top: 0; font-size: 13px; opacity: 0.9; }
+
+        @media (max-width: 900px) {
+            .main-layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .func-grid { grid-template-columns: 1fr; }
+            .photos-grid { grid-template-columns: repeat(2,1fr); }
+            .photo-wide { grid-column: span 2; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- BARRA VERDE -->
+<div class="gov-green">
+    <img src="https://www.gob.mx/resources/img/logo_gob_mx.png?pfdrid_c=false&uid=ed6800d2-1df3-4ab2-92af-e39058183d8e" alt="Gobierno de México">
+</div>
+
+<!-- BARRA BLANCA -->
+<div class="gov-white">
+    <img src="https://www.gob.mx/resources/img/logo_gob_mx.png?pfdrid_c=false&uid=ed6800d2-1df3-4ab2-92af-e39058183d8e" alt="Gobierno de México">
+    <img src="https://th.bing.com/th/id/OIP.YuLK9tq5fs_t4Ogwm1Sd8QHaCT?w=346&h=108&c=7&r=0&o=7&pid=1.7&rm=3" alt="SEP / Educación">
+    <img src="/P.W Investigacion/IMG/tecnm.png" alt="Tecnológico Nacional de México">
+    <img src="/P.W Investigacion/IMG/escudo_2977c841a7.png" alt="Instituto Tecnológico Saltillo">
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="header-inner">
+        <div class="logo-group">
+            <img src="/P.W Investigacion/IMG/tecnm.png" alt="TecNM" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div style="display:none; width:64px; height:64px; background:var(--navy); border-radius:50%; align-items:center; justify-content:center; color:white; font-weight:900; font-size:18px;">TM</div>
+        </div>
+        <div class="logo-divider"></div>
+        <div class="header-titles">
+            <h1>Instituto Tecnológico de Saltillo</h1>
+            <p>Tecnológico Nacional de México · Secretaría de Educación Pública</p>
+        </div>
+        <img src="/P.W Investigacion/IMG/escudo_2977c841a7.png" alt="Escudo ITS" class="header-seal" onerror="this.style.display='none'">
+    </div>
+</header>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <button class="back-btn" onclick="location.href='/P.W Investigacion/HTML/HTML SISTEMAS/Campus Boilot.html'">← Regresar</button>
+    <div class="breadcrumb">Campus Boilot · Centro de Cómputo</div>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+    <h1>Centro de Cómputo</h1>
+    <p>Instituto Tecnológico de Saltillo · Campus Boilot</p>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-title">Navegación</div>
+        <a href="#galeria"       class="sidebar-item active">📸 Galería</a>
+        <a href="#funciones"     class="sidebar-item">⚙️ Funciones</a>
+        <a href="#acceso"        class="sidebar-item">🖥️ Acceso a Equipos</a>
+        <a href="#software"      class="sidebar-item">💾 Software Especializado</a>
+        <a href="#clases"        class="sidebar-item">📚 Apoyo a Clases</a>
+        <a href="#investigacion" class="sidebar-item">🔬 Investigación</a>
+        <a href="#capacitacion"  class="sidebar-item">🎓 Capacitación</a>
+        <a href="#impresion"     class="sidebar-item">🖨️ Impresión</a>
+        <a href="#soporte"       class="sidebar-item">🔧 Soporte Técnico</a>
+        <a href="#infraestructura" class="sidebar-item">🏢 Infraestructura</a>
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="content-area">
+
+        <!-- GALERIA -->
+        <div class="section-card" id="galeria">
+            <span class="section-tag">Galería</span>
+            <h2>Centro de Cómputo</h2>
+            <div class="photos-grid">
+                <img src="/P.W Investigacion/HTML/Centro Computo/01.jpg" alt="Fachada">
+                <img src="/P.W Investigacion/HTML/Centro Computo/02.jpg" alt="Lateral derecho">
+                <img src="/P.W Investigacion/HTML/Centro Computo/03.jpg" alt="Parte trasera">
+                <img src="/P.W Investigacion/HTML/Centro Computo/04.jpg" alt="Lateral izquierdo">
+                <img src="/P.W Investigacion/HTML/Centro Computo/05.jpg" alt="LS5 - Laboratorio de Redes">
+                <img src="/P.W Investigacion/HTML/Centro Computo/06.jpg" alt="LS2">
+                <img src="/P.W Investigacion/HTML/Centro Computo/07.jpg" alt="Sala de Cómputo">
+                <img src="/P.W Investigacion/HTML/Centro Computo/08.jpg" alt="Sala de Impresión">
+                <img src="/P.W Investigacion/HTML/Centro Computo/09.jpg" alt="Jefatura">
+                <img src="/P.W Investigacion/HTML/Centro Computo/10.jpg" alt="LS1 - Laboratorio de Software">
+                <img src="/P.W Investigacion/HTML/Centro Computo/11.jpg" alt="Lab. Tecnología y Realidad Virtual">
+                <img src="/P.W Investigacion/HTML/Centro Computo/12.jpg" alt="Sala de Cómputo 2">
+                <img src="/P.W Investigacion/IMG/PanoramicaP1.jpeg" alt="Panorámica del campus (P1)">
+                <img src="/P.W Investigacion/IMG/PanoramicaP2.jpeg" alt="Panorámica del campus (P2)">
+            </div>
+            <div class="photos-grid">
+                <div class="photo-wide" style="grid-column:span 4;">
+                    <img src="/P.W Investigacion/HTML/Centro Computo/13.jpg" alt="LC1 - Laboratorio de Cómputo 1" style="width:100%; height:220px; object-fit:cover; border-radius:8px;">
+                </div>
+            </div>
+        </div>
+
+        <!-- FUNCIONES RESUMEN -->
+        <div class="section-card" id="funciones">
+            <span class="section-tag">Funciones</span>
+            <h2>Funciones del Centro de Cómputo</h2>
+            <div class="func-grid">
+                <div class="func-card">
+                    <h4>🖥️ Acceso a Equipos</h4>
+                    <p>Computadoras de escritorio y laptops disponibles para estudiantes, profesores y personal administrativo con conexión a internet.</p>
+                </div>
+                <div class="func-card">
+                    <h4>💾 Software Especializado</h4>
+                    <p>Programas y herramientas instaladas para las distintas carreras del instituto, desde ingeniería hasta sistemas computacionales.</p>
+                </div>
+                <div class="func-card">
+                    <h4>📚 Apoyo Académico</h4>
+                    <p>Espacio para clases de informática, programación, bases de datos y proyectos que requieren equipos de cómputo.</p>
+                </div>
+                <div class="func-card">
+                    <h4>🔬 Investigación</h4>
+                    <p>Análisis de datos, desarrollo de software e investigaciones académicas con acceso a bases de datos y recursos digitales.</p>
+                </div>
+                <div class="func-card">
+                    <h4>🎓 Capacitación</h4>
+                    <p>Cursos y talleres sobre herramientas tecnológicas, programación y seguridad informática para la comunidad estudiantil.</p>
+                </div>
+                <div class="func-card">
+                    <h4>🖨️ Servicios de Impresión</h4>
+                    <p>Impresión gratuita, escaneo y digitalización de documentos para todos los estudiantes del instituto.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACCESO A EQUIPOS -->
+        <div class="section-card" id="acceso">
+            <span class="section-tag">Acceso a Equipos</span>
+            <h2>Acceso a Equipos de Cómputo</h2>
+            <p>El centro de cómputo pone a disposición computadoras de escritorio y laptops para estudiantes, profesores y personal administrativo. Estos equipos están conectados en red y cuentan con acceso a internet de alta velocidad, permitiendo realizar actividades académicas, investigación y desarrollo de proyectos en un entorno tecnológico adecuado.</p>
+            <br>
+            <p>Los equipos están organizados en salas especializadas según su uso: laboratorios de software, laboratorios de redes, salas de cómputo general y la sala de realidad virtual, cada una con características técnicas específicas para su propósito.</p>
+        </div>
+
+        <!-- SOFTWARE -->
+        <div class="section-card" id="software">
+            <span class="section-tag">Software Especializado</span>
+            <h2>Software Especializado</h2>
+            <p style="margin-bottom:16px;">Se instalan programas y herramientas específicas para las distintas carreras impartidas en el instituto. El catálogo de software disponible incluye:</p>
+            <div class="soft-grid">
+                <div class="soft-item">🏗️ AutoCAD</div>
+                <div class="soft-item">⚙️ SolidWorks</div>
+                <div class="soft-item">💻 Visual Studio</div>
+                <div class="soft-item">☕ Eclipse</div>
+                <div class="soft-item">🐍 PyCharm</div>
+                <div class="soft-item">📊 Microsoft Office</div>
+                <div class="soft-item">📄 LibreOffice</div>
+                <div class="soft-item">📐 MATLAB</div>
+                <div class="soft-item">📈 SPSS</div>
+                <div class="soft-item">🔩 ANSYS</div>
+                <div class="soft-item">🔬 LabVIEW</div>
+            </div>
+        </div>
+
+        <!-- APOYO A CLASES -->
+        <div class="section-card" id="clases">
+            <span class="section-tag">Apoyo Académico</span>
+            <h2>Apoyo a Clases y Proyectos</h2>
+            <p>El centro se utiliza para clases de informática, programación y bases de datos, entre otras áreas tecnológicas. También permite a los estudiantes realizar proyectos, tareas y prácticas que requieran equipos de cómputo.</p>
+            <br>
+            <p>Los laboratorios están disponibles en horarios extendidos para que los estudiantes puedan avanzar en sus proyectos académicos fuera del horario de clases, con la supervisión del personal técnico del centro.</p>
+            <h3>Áreas de aplicación</h3>
+            <ul>
+                <li>Programación y desarrollo de software</li>
+                <li>Administración y diseño de bases de datos</li>
+                <li>Redes y comunicaciones</li>
+                <li>Diseño y simulación de ingeniería</li>
+                <li>Análisis estadístico y matemático</li>
+                <li>Desarrollo de proyectos de residencia profesional</li>
+            </ul>
+        </div>
+
+        <!-- INVESTIGACION -->
+        <div class="section-card" id="investigacion">
+            <span class="section-tag">Investigación</span>
+            <h2>Investigación y Desarrollo</h2>
+            <p>El centro ofrece un espacio para el análisis de datos, desarrollo de software e investigaciones académicas, con acceso a bases de datos y recursos digitales especializados.</p>
+            <br>
+            <p>Los investigadores y estudiantes de posgrado cuentan con acceso prioritario a equipos de alto rendimiento para procesamiento de datos, simulaciones computacionales y desarrollo de proyectos de investigación aplicada con impacto regional y nacional.</p>
+        </div>
+
+        <!-- CAPACITACION -->
+        <div class="section-card" id="capacitacion">
+            <span class="section-tag">Capacitación</span>
+            <h2>Capacitación y Talleres</h2>
+            <p>Se imparten cursos y talleres sobre herramientas tecnológicas, programación, seguridad informática y otros temas afines, dirigidos tanto a estudiantes como a docentes y personal administrativo del instituto.</p>
+            <br>
+            <ul>
+                <li>Talleres de programación en Python, Java y C++</li>
+                <li>Cursos de seguridad informática y ciberseguridad</li>
+                <li>Capacitación en herramientas de diseño y simulación</li>
+                <li>Talleres de manejo de bases de datos</li>
+                <li>Cursos de ofimática y productividad</li>
+                <li>Formación en tecnologías emergentes: IoT, IA, Realidad Virtual</li>
+            </ul>
+        </div>
+
+        <!-- IMPRESION -->
+        <div class="section-card" id="impresion">
+            <span class="section-tag">Servicios</span>
+            <h2>Servicios de Impresión y Digitalización</h2>
+            <p>El centro de cómputo ofrece servicios de impresión <strong>actualmente gratuita</strong>, escaneo y digitalización de documentos para todos los estudiantes y personal del instituto.</p>
+            <br>
+            <ul>
+                <li><strong>Impresión gratuita:</strong> Disponible para todos los estudiantes con credencial vigente</li>
+                <li><strong>Escaneo de documentos:</strong> Digitalización en alta resolución en formatos PDF y JPG</li>
+                <li><strong>Fotocopiado:</strong> Servicio disponible durante el horario de operación del centro</li>
+                <li><strong>Almacenamiento:</strong> Acceso a unidades de red para guardar y compartir archivos académicos</li>
+            </ul>
+        </div>
+
+        <!-- SOPORTE -->
+        <div class="section-card" id="soporte">
+            <span class="section-tag">Soporte Técnico</span>
+            <h2>Soporte Técnico</h2>
+            <p>El centro cuenta con personal especializado que brinda asistencia técnica, instala software y resuelve problemas en los equipos y programas. El equipo de soporte está disponible durante el horario de operación del centro.</p>
+            <br>
+            <ul>
+                <li>Diagnóstico y resolución de fallas en hardware y software</li>
+                <li>Instalación y actualización de programas especializados</li>
+                <li>Configuración de conexiones de red y acceso a internet</li>
+                <li>Mantenimiento preventivo y correctivo de equipos</li>
+                <li>Asesoría técnica a estudiantes y docentes</li>
+                <li>Gestión de cuentas y accesos a los sistemas institucionales</li>
+            </ul>
+        </div>
+
+        <!-- INFRAESTRUCTURA -->
+        <div class="section-card" id="infraestructura">
+            <span class="section-tag">Infraestructura</span>
+            <h2>Infraestructura</h2>
+            <div class="infra-grid">
+                <div class="infra-card">
+                    <div class="infra-icon">🖥️</div>
+                    <h4>Salas de Cómputo</h4>
+                </div>
+                <div class="infra-card">
+                    <div class="infra-icon">🌐</div>
+                    <h4>Redes y Conectividad</h4>
+                </div>
+                <div class="infra-card">
+                    <div class="infra-icon">🗄️</div>
+                    <h4>Servidores</h4>
+                </div>
+                <div class="infra-card">
+                    <div class="infra-icon">💼</div>
+                    <h4>Áreas de Trabajo</h4>
+                </div>
+                <div class="infra-card">
+                    <div class="infra-icon">🥽</div>
+                    <h4>Sala de Realidad Virtual</h4>
+                </div>
+            </div>
+            <br>
+            <ul>
+                <li><strong>Salas de Cómputo:</strong> Múltiples salas equipadas con computadoras de escritorio para uso general y especializado, incluyendo LC1 (Laboratorio de Cómputo 1) y las salas de cómputo 1 y 2</li>
+                <li><strong>Laboratorios Especializados:</strong> LS1 (Laboratorio de Software), LS2 y LS5 (Laboratorio de Redes), cada uno con equipamiento específico para su área</li>
+                <li><strong>Redes y Conectividad:</strong> Infraestructura de red de alta velocidad con acceso a internet, red institucional y recursos compartidos</li>
+                <li><strong>Servidores:</strong> Servidores institucionales para almacenamiento, gestión de datos y servicios académicos internos</li>
+                <li><strong>Áreas de Trabajo:</strong> Espacios de trabajo individual y grupal para proyectos y actividades académicas</li>
+                <li><strong>Sala de Realidad Virtual:</strong> Laboratorio de Tecnología y Realidad Virtual equipado con dispositivos de última generación para prácticas inmersivas</li>
+                <li><strong>Sala de Impresión:</strong> Área dedicada a servicios de impresión, escaneo y digitalización de documentos</li>
+                <li><strong>Jefatura:</strong> Oficina administrativa del centro para gestión y coordinación de todos los servicios</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="main-footer">
+    <p>© 2026 Instituto Tecnológico de Saltillo · Tecnológico Nacional de México · Secretaría de Educación Pública · Gobierno de México</p>
+</div>
+
+<script>
+    const sections = document.querySelectorAll('.section-card');
+    const sidebarLinks = document.querySelectorAll('.sidebar-item');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 80) current = sec.id; });
+        sidebarLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+        });
+    });
+    sidebarLinks.forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+</body>
+</html>

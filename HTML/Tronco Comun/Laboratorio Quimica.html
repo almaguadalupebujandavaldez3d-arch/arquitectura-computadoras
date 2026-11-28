@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Química - ITS Saltillo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #802434;
+            --navy: #1a3a6e;
+            --navy-dark: #0e2247;
+            --gold: #c9a227;
+            --green: #1a6e3a;
+            --green-dark: #0e4525;
+            --white: #ffffff;
+            --gray-light: #f4f6fb;
+            --gray: #6b7280;
+            --text: #1e2532;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--gray-light); color: var(--text); }
+
+        /* BARRAS */
+        .gov-green { background: #1b3a2a; padding: 7px 24px; display: flex; align-items: center; gap: 10px; }
+        .gov-green img { height: 30px; object-fit: contain; }
+        .gov-white { background: #fff; border-bottom: 2px solid #dde3ef; padding: 10px 32px; display: flex; align-items: center; gap: 32px; }
+        .gov-white img { height: 52px; object-fit: contain; }
+
+        /* HEADER */
+        .main-header { background: var(--white); box-shadow: 0 2px 20px rgba(26,58,110,0.1); position: sticky; top: 0; z-index: 1000; }
+        .header-inner { max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 20px; }
+        .logo-group { display: flex; align-items: center; gap: 16px; }
+        .logo-group img { height: 64px; width: 64px; object-fit: contain; }
+        .logo-divider { width: 1px; height: 50px; background: #dde3ef; }
+        .header-titles h1 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 17px; line-height: 1.2; }
+        .header-titles p { color: var(--gray); font-size: 12px; margin-top: 3px; }
+        .header-seal { margin-left: auto; height: 60px; width: 60px; object-fit: contain; }
+
+        /* TOP BAR */
+        .top-bar { background: var(--navy); padding: 10px 32px; display: flex; justify-content: space-between; align-items: center; }
+        .back-btn { background: var(--gold); color: var(--navy); border: none; padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .back-btn:hover { background: white; }
+        .breadcrumb { color: rgba(255,255,255,0.5); font-size: 12px; }
+
+        /* BANNER */
+        .banner {
+            background: linear-gradient(135deg, #0e4525 0%, #1a6e3a 55%, #2a9954 100%);
+            padding: 64px 32px; text-align: center; color: white;
+            position: relative; overflow: hidden;
+        }
+        .banner-particles { position: absolute; inset: 0; pointer-events: none; }
+        .banner-particles span { position: absolute; font-size: 60px; opacity: 0.06; animation: float 7s infinite ease-in-out; }
+        .banner-particles span:nth-child(1) { left:4%;  top:20%; animation-delay:0s; }
+        .banner-particles span:nth-child(2) { left:14%; top:65%; animation-delay:1.2s; }
+        .banner-particles span:nth-child(3) { left:82%; top:18%; animation-delay:2s; }
+        .banner-particles span:nth-child(4) { left:88%; top:68%; animation-delay:0.7s; }
+        .banner-particles span:nth-child(5) { left:48%; top:8%; animation-delay:1.8s; }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+        .banner-tag { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 5px 18px; border-radius: 30px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; position: relative; }
+        .banner h1 { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 900; text-shadow: 0 2px 20px rgba(0,0,0,0.4); position: relative; }
+        .banner .banner-sub { font-size: 16px; opacity: 0.75; margin-top: 10px; position: relative; }
+        .banner-pills { display: flex; justify-content: center; gap: 12px; margin-top: 22px; position: relative; flex-wrap: wrap; }
+        .banner-pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: white; padding: 7px 18px; border-radius: 30px; font-size: 13px; }
+
+        /* CARRUSEL */
+        .carousel-section { background: white; padding: 56px 24px; }
+        .carousel-section h2 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 30px; text-align: center; margin-bottom: 6px; }
+        .carousel-sub-txt { text-align: center; color: var(--gray); font-size: 14px; margin-bottom: 36px; }
+        .carousel-wrapper { position: relative; max-width: 860px; margin: 0 auto; }
+        .carousel-track { position: relative; height: 440px; overflow: hidden; border-radius: 18px; box-shadow: 0 16px 50px rgba(0,0,0,0.18); }
+        .c-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s ease-in-out; }
+        .c-slide.active { opacity: 1; }
+        .c-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .c-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,69,37,0.82) 0%, transparent 55%); }
+        .c-label { position: absolute; bottom: 28px; left: 30px; color: white; z-index: 2; }
+        .c-label span { background: var(--green); color: white; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .c-label h3 { font-family: 'Playfair Display', serif; font-size: 24px; margin-top: 8px; text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+        .c-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: none; backdrop-filter: blur(8px); color: white; font-size: 30px; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .c-arrow:hover { background: var(--green); }
+        .c-arrow-left  { left: -22px; }
+        .c-arrow-right { right: -22px; }
+        .c-dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+        .c-dot { width: 10px; height: 10px; border-radius: 50%; background: #dde3ef; cursor: pointer; transition: all 0.3s; border: none; }
+        .c-dot.active { background: var(--green); width: 26px; border-radius: 5px; }
+
+        /* LAYOUT */
+        .main-layout { display: grid; grid-template-columns: 250px 1fr; max-width: 1280px; margin: 0 auto; padding: 32px 24px; gap: 28px; }
+        .sidebar { background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); height: fit-content; position: sticky; top: 80px; }
+        .sidebar-title { background: var(--green); color: white; padding: 14px 18px; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; }
+        .sidebar-item { display: block; padding: 11px 18px; color: var(--text); text-decoration: none; font-size: 13px; border-bottom: 1px solid #f0f0f0; transition: all 0.2s; cursor: pointer; }
+        .sidebar-item:hover, .sidebar-item.active { background: #f0faf4; color: var(--green); padding-left: 22px; border-left: 3px solid var(--green); }
+
+        /* SECCIONES */
+        .content-area { display: flex; flex-direction: column; gap: 24px; }
+        .sec { background: white; border-radius: 14px; padding: 32px; box-shadow: 0 2px 16px rgba(0,0,0,0.07); scroll-margin-top: 20px; }
+        .sec h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--navy); margin-bottom: 18px; padding-bottom: 12px; border-bottom: 3px solid var(--green); }
+        .sec-tag { display: inline-block; background: #e0f5ea; color: var(--green); padding: 4px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 14px; }
+        .sec p { color: var(--gray); font-size: 14px; line-height: 1.85; }
+        .sec ul { padding-left: 20px; }
+        .sec li { color: var(--gray); font-size: 14px; line-height: 1.85; margin-bottom: 6px; }
+        .sec h3 { font-size: 15px; color: var(--maroon); margin: 18px 0 8px; font-weight: 600; }
+
+        /* FUNCIONES GRID */
+        .func-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 10px; }
+        .func-card { background: var(--gray-light); border-radius: 12px; padding: 20px; border-left: 4px solid var(--green); }
+        .func-card h4 { color: var(--navy); font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+        .func-card p { font-size: 13px; color: var(--gray); line-height: 1.7; }
+
+        /* EQUIPAMIENTO */
+        .equip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: 14px; margin-top: 10px; }
+        .equip-item { background: var(--gray-light); border-radius: 12px; padding: 16px 18px; border-top: 3px solid var(--gold); display: flex; gap: 12px; align-items: flex-start; }
+        .equip-item .e-icon { font-size: 26px; flex-shrink: 0; }
+        .equip-item h4 { font-size: 13px; color: var(--navy); font-weight: 600; }
+        .equip-item p { font-size: 12px; color: var(--gray); margin-top: 3px; line-height: 1.5; }
+
+        /* MATERIAS */
+        .materias-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 14px; margin-top: 10px; }
+        .materia-card { background: var(--gray-light); border-radius: 12px; padding: 18px; border-left: 4px solid var(--green); transition: all 0.2s; }
+        .materia-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(26,110,58,0.12); }
+        .materia-card .m-sem { font-size: 10px; color: var(--green); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+        .materia-card h4 { font-size: 14px; color: var(--navy); font-weight: 600; line-height: 1.4; }
+
+        /* INFRA */
+        .infra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr)); gap: 14px; margin-top: 10px; }
+        .infra-card { background: linear-gradient(135deg, var(--green) 0%, #0e4525 100%); color: white; border-radius: 12px; padding: 22px; text-align: center; }
+        .infra-card .i-icon { font-size: 34px; margin-bottom: 10px; }
+        .infra-card h4 { font-size: 14px; font-weight: 600; }
+        .infra-card p { font-size: 12px; opacity: 0.75; margin-top: 5px; line-height: 1.4; }
+
+        /* SEGURIDAD */
+        .seg-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 10px; }
+        .seg-item { background: #fff8e8; border-radius: 10px; padding: 16px 18px; border-left: 4px solid var(--gold); display: flex; gap: 12px; }
+        .seg-item p { font-size: 13px; color: var(--text); line-height: 1.6; }
+
+        /* FOOTER */
+        .main-footer { background: #0e1a2e; color: white; padding: 28px 32px; text-align: center; font-size: 13px; opacity: 0.9; }
+
+        @media (max-width: 900px) {
+            .main-layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .func-grid, .seg-grid { grid-template-columns: 1fr; }
+            .banner h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- BARRA VERDE -->
+<div class="gov-green">
+    <img src="https://www.gob.mx/resources/img/logo_gob_mx.png?pfdrid_c=false&uid=ed6800d2-1df3-4ab2-92af-e39058183d8e" alt="Gobierno de México">
+</div>
+
+<!-- BARRA BLANCA -->
+<div class="gov-white">
+    <img src="https://www.gob.mx/resources/img/logo_gob_mx.png?pfdrid_c=false&uid=ed6800d2-1df3-4ab2-92af-e39058183d8e" alt="Gobierno de México">
+    <img src="https://th.bing.com/th/id/OIP.YuLK9tq5fs_t4Ogwm1Sd8QHaCT?w=346&h=108&c=7&r=0&o=7&pid=1.7&rm=3" alt="SEP / Educación">
+    <img src="/P.W Investigacion/IMG/tecnm.png" alt="Tecnológico Nacional de México">
+    <img src="/P.W Investigacion/IMG/escudo_2977c841a7.png" alt="Instituto Tecnológico Saltillo">
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="header-inner">
+        <div class="logo-group">
+            <img src="/P.W Investigacion/IMG/tecnm.png" alt="TecNM" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div style="display:none; width:64px; height:64px; background:var(--navy); border-radius:50%; align-items:center; justify-content:center; color:white; font-weight:900; font-size:18px;">TM</div>
+        </div>
+        <div class="logo-divider"></div>
+        <div class="header-titles">
+            <h1>Instituto Tecnológico de Saltillo</h1>
+            <p>Tecnológico Nacional de México · Secretaría de Educación Pública</p>
+        </div>
+        <img src="/P.W Investigacion/IMG/escudo_2977c841a7.png" alt="Escudo ITS" class="header-seal" onerror="this.style.display='none'">
+    </div>
+</header>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <button class="back-btn" onclick="location.href='Tronco Comun.html'">← Regresar</button>
+    <div class="breadcrumb">Tronco Común · Laboratorio de Química</div>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+    <div class="banner-particles">
+        <span>⚗️</span><span>🧪</span><span>🔬</span><span>⚛️</span><span>🧫</span>
+    </div>
+    <div class="banner-tag">⚗️ Laboratorio Especializado</div>
+    <h1>Laboratorio de Química</h1>
+    <p class="banner-sub">Instituto Tecnológico de Saltillo · Departamento de Tronco Común</p>
+    <div class="banner-pills">
+        <span class="banner-pill">🧪 Química General</span>
+        <span class="banner-pill">⚗️ Química Orgánica</span>
+        <span class="banner-pill">🔬 Análisis Químico</span>
+        <span class="banner-pill">📊 Tabla Periódica</span>
+    </div>
+</div>
+
+<!-- CARRUSEL -->
+<section class="carousel-section">
+    <h2>Galería del Laboratorio</h2>
+    <p class="carousel-sub-txt">Instalaciones del Laboratorio de Química · ITS Saltillo</p>
+    <div class="carousel-wrapper">
+        <div class="carousel-track">
+
+            <div class="c-slide active">
+                <img src="/P.W Investigacion/IMG/Quimica/05.jpeg" alt="Fachada Laboratorio de Química">
+                <div class="c-overlay"></div>
+                <div class="c-label"><span>Acceso</span><h3>Fachada — Laboratorio de Química</h3></div>
+            </div>
+
+            <div class="c-slide">
+                <img src="/P.W Investigacion/IMG/Quimica/02.jpeg" alt="Interior con tabla periódica">
+                <div class="c-overlay"></div>
+                <div class="c-label"><span>Interior</span><h3>Mesas de Granito y Tabla Periódica</h3></div>
+            </div>
+
+            <div class="c-slide">
+                <img src="/P.W Investigacion/IMG/Quimica/03.jpeg" alt="Vista lateral con tarjas">
+                <div class="c-overlay"></div>
+                <div class="c-label"><span>Equipamiento</span><h3>Tarjas, Tabla de pH y Señalización</h3></div>
+            </div>
+
+            <div class="c-slide">
+                <img src="/P.W Investigacion/IMG/Quimica/04.jpeg" alt="Vista panorámica">
+                <div class="c-overlay"></div>
+                <div class="c-label"><span>Panorámica</span><h3>Vista General — Campana y Refrigerador</h3></div>
+            </div>
+
+            <div class="c-slide">
+                <img src="/P.W Investigacion/IMG/Quimica/01.jpeg" alt="Vista con pizarrón">
+                <div class="c-overlay"></div>
+                <div class="c-label"><span>Área Didáctica</span><h3>Pizarrón, Tabla Periódica y Mesas</h3></div>
+            </div>
+
+        </div>
+        <button class="c-arrow c-arrow-left"  onclick="goSlide(cur-1)">&#8249;</button>
+        <button class="c-arrow c-arrow-right" onclick="goSlide(cur+1)">&#8250;</button>
+    </div>
+    <div class="c-dots" id="dots"></div>
+</section>
+
+<!-- LAYOUT -->
+<div class="main-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-title">Navegación</div>
+        <a class="sidebar-item active" href="#descripcion">🔬 Descripción</a>
+        <a class="sidebar-item" href="#funciones">⚙️ Funciones</a>
+        <a class="sidebar-item" href="#equipamiento">🧪 Equipamiento</a>
+        <a class="sidebar-item" href="#materias">📚 Materias</a>
+        <a class="sidebar-item" href="#infraestructura">🏢 Infraestructura</a>
+        <a class="sidebar-item" href="#seguridad">🦺 Seguridad</a>
+        <a class="sidebar-item" href="#reglamento">📋 Reglamento</a>
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="content-area">
+
+        <!-- DESCRIPCIÓN -->
+        <div class="sec" id="descripcion">
+            <span class="sec-tag">Descripción General</span>
+            <h2>Laboratorio de Química</h2>
+            <p>El Laboratorio de Química del Instituto Tecnológico de Saltillo es un espacio especializado en el Departamento de Tronco Común, diseñado para que los estudiantes de todas las carreras de ingeniería realicen prácticas experimentales de química general, orgánica e inorgánica.</p>
+            <br>
+            <p>Cuenta con instalaciones modernas: mesas centrales de superficie de granito negro resistente a reactivos, bancas laterales con tarjas y llaves de agua, campana de extracción de gases, refrigerador para almacenamiento de reactivos, equipos de pesaje, proyector y múltiples apoyos visuales como la Tabla Periódica y la tabla de rangos de pH. El cartel identificador <strong>"Laboratorio de Química"</strong> es visible tanto desde el exterior como en el interior del espacio.</p>
+        </div>
+
+        <!-- FUNCIONES -->
+        <div class="sec" id="funciones">
+            <span class="sec-tag">Funciones</span>
+            <h2>Funciones del Laboratorio</h2>
+            <div class="func-grid">
+                <div class="func-card">
+                    <h4>⚗️ Prácticas Experimentales</h4>
+                    <p>Realización de experimentos de química general, orgánica, inorgánica y analítica como complemento práctico a las materias teóricas del plan de estudios.</p>
+                </div>
+                <div class="func-card">
+                    <h4>🔬 Análisis Químico</h4>
+                    <p>Identificación y análisis de sustancias, medición de propiedades fisicoquímicas, determinación de pH y caracterización de compuestos.</p>
+                </div>
+                <div class="func-card">
+                    <h4>📐 Apoyo Académico</h4>
+                    <p>Complemento experimental a materias como Química, Química Orgánica y materias de ciencias básicas para todas las carreras de ingeniería del ITS.</p>
+                </div>
+                <div class="func-card">
+                    <h4>🧫 Investigación Aplicada</h4>
+                    <p>Espacio disponible para proyectos de investigación y residencia profesional que involucren análisis o síntesis química.</p>
+                </div>
+                <div class="func-card">
+                    <h4>🎓 Talleres y Capacitación</h4>
+                    <p>Cursos y talleres de técnicas de laboratorio, manejo de reactivos, uso de equipos de medición y normas de seguridad química.</p>
+                </div>
+                <div class="func-card">
+                    <h4>📊 Demostración y Difusión</h4>
+                    <p>Actividades de divulgación científica para estudiantes de preparatoria y eventos institucionales donde se muestran experimentos de química.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- EQUIPAMIENTO -->
+        <div class="sec" id="equipamiento">
+            <span class="sec-tag">Equipamiento</span>
+            <h2>Equipamiento e Instrumentos Identificados</h2>
+            <p style="margin-bottom:18px;">A partir de las fotografías del laboratorio se identifican los siguientes equipos, instrumentos y materiales disponibles:</p>
+            <div class="equip-grid">
+                <div class="equip-item">
+                    <div class="e-icon">🖤</div>
+                    <div><h4>Mesas de Granito Negro</h4><p>Superficies resistentes a reactivos químicos, ácidos y bases, de fácil limpieza y larga durabilidad</p></div>
+                </div>
+                <div class="equip-item">
+                    <div class="e-icon">💨</div>
+                    <div><h4>Campana de Extracción</h4><p>Campana de gases para manipulación segura de sustancias volátiles o tóxicas en el área de trabajo</p></div>
+                </div>
+                <div class="equip-item">
+                    <div class="e-icon">🧊</div>
+                    <div><h4>Refrigerador de Reactivos</h4><p>Equipo de refrigeración para almacenamiento controlado de sustancias que requieren temperatura baja</p></div>
+                </div>
+                <div class="equip-item">
+                    <div class="e-icon">🚰</div>
+                    <div><h4>Tarjas con Llaves</h4><p>Tarjas con toma de agua en bancas laterales para lavado de material y experimentos con líquidos</p></div>
+                </div>
+                <div class="equip-item">
+                    <div class="e-icon">⚖️</div>
+                    <div><h4>Balanzas de Precisión</h4><p>Equipos de pesaje para medición exacta de reactivos y muestras durante las prácticas</p></div>
+                </div>
+                <div class="equip-item">
+                    <div class="e-icon">🍶</div>
+                    <div><h4>Frascos de Reactivos</h4><p>Frascos de vidrio color ámbar para almacenamiento de reactivos y soluciones en las mesas de trabajo</p></div>
+                </div>
+                <div class="equip-item">
+                    <div class="e-icon">🔩</div>
+                    <div><h4>Soportes y Anillos</h4><p>Soportes metálicos con anillos de retención para sujetar equipos de vidrio durante las prácticas</p></div>
+                </div>
+                <div class="equip-item">
+                    <div class="e-icon">📊</div>
+                    <div><h4>Tabla de pH</h4><p>Tabla visual de rangos de pH expuesta en pared, con la escala de colores de indicadores ácido-base</p></div>
+                </div>
+                <div class="equip-item">
+                    <div class="e-icon">📋</div>
+                    <div><h4>Tabla Periódica</h4><p>Tabla periódica de los elementos de gran formato visible desde todas las posiciones del laboratorio</p></div>
+                </div>
+                <div class="equip-item">
+                    <div class="e-icon">📽️</div>
+                    <div><h4>Proyector</h4><p>Proyector instalado para apoyar las sesiones con presentaciones, procedimientos y material didáctico</p></div>
+                </div>
+                <div class="equip-item">
+                    <div class="e-icon">🖊️</div>
+                    <div><h4>Pizarrón Blanco</h4><p>Pizarrón para explicaciones y desarrollo de procedimientos experimentales frente al grupo</p></div>
+                </div>
+                <div class="equip-item">
+                    <div class="e-icon">🗄️</div>
+                    <div><h4>Gabinetes de Almacenaje</h4><p>Muebles con cajones y puertas bajo las bancas laterales para guardar material y equipos</p></div>
+                </div>
+            </div>
+            <br>
+            <h3>Material de vidrio y consumibles</h3>
+            <ul>
+                <li>Vasos de precipitados (beakers) en distintas capacidades</li>
+                <li>Matraces Erlenmeyer y aforados</li>
+                <li>Tubos de ensayo y gradillas</li>
+                <li>Pipetas graduadas y aforadas</li>
+                <li>Buretas para titulación</li>
+                <li>Embudos de separación</li>
+                <li>Varillas de agitación de vidrio</li>
+                <li>Cápsulas de porcelana y crisoles</li>
+                <li>Termómetros de laboratorio</li>
+                <li>Mecheros de gas o eléctricos</li>
+            </ul>
+        </div>
+
+        <!-- MATERIAS -->
+        <div class="sec" id="materias">
+            <span class="sec-tag">Académico</span>
+            <h2>Materias que se Imparten</h2>
+            <p style="margin-bottom:18px;">El laboratorio da soporte práctico a las siguientes materias del plan de estudios del TecNM para todas las carreras de ingeniería:</p>
+            <div class="materias-grid">
+                <div class="materia-card">
+                    <div class="m-sem">1° — 2° Semestre</div>
+                    <h4>Química General</h4>
+                </div>
+                <div class="materia-card">
+                    <div class="m-sem">2° Semestre</div>
+                    <h4>Química II</h4>
+                </div>
+                <div class="materia-card">
+                    <div class="m-sem">Ingeniería</div>
+                    <h4>Química Orgánica</h4>
+                </div>
+                <div class="materia-card">
+                    <div class="m-sem">Ingeniería</div>
+                    <h4>Química Inorgánica</h4>
+                </div>
+                <div class="materia-card">
+                    <div class="m-sem">Ciencias Básicas</div>
+                    <h4>Análisis Químico Cuantitativo</h4>
+                </div>
+                <div class="materia-card">
+                    <div class="m-sem">Especialidad</div>
+                    <h4>Química de Materiales</h4>
+                </div>
+                <div class="materia-card">
+                    <div class="m-sem">Ingeniería</div>
+                    <h4>Fisicoquímica</h4>
+                </div>
+                <div class="materia-card">
+                    <div class="m-sem">Ciencias Básicas</div>
+                    <h4>Termodinámica Química</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- INFRAESTRUCTURA -->
+        <div class="sec" id="infraestructura">
+            <span class="sec-tag">Instalaciones</span>
+            <h2>Infraestructura</h2>
+            <div class="infra-grid">
+                <div class="infra-card">
+                    <div class="i-icon">🖤</div>
+                    <h4>Mesas Centrales de Granito</h4>
+                    <p>Islas de trabajo con superficie resistente a reactivos</p>
+                </div>
+                <div class="infra-card">
+                    <div class="i-icon">💨</div>
+                    <h4>Campana de Extracción</h4>
+                    <p>Sistema de ventilación forzada para vapores tóxicos</p>
+                </div>
+                <div class="infra-card">
+                    <div class="i-icon">🚰</div>
+                    <h4>Red Hidráulica</h4>
+                    <p>Tarjas con agua corriente en bancas perimetrales</p>
+                </div>
+                <div class="infra-card">
+                    <div class="i-icon">🧊</div>
+                    <h4>Refrigerador</h4>
+                    <p>Almacenamiento controlado de reactivos sensibles</p>
+                </div>
+                <div class="infra-card">
+                    <div class="i-icon">💡</div>
+                    <h4>Iluminación LED</h4>
+                    <p>Luminarias de tubo LED de alta eficiencia en todo el espacio</p>
+                </div>
+                <div class="infra-card">
+                    <div class="i-icon">🌬️</div>
+                    <h4>Ventilación</h4>
+                    <p>Extractor de pared y ventanas con rejillas para circulación de aire</p>
+                </div>
+                <div class="infra-card">
+                    <div class="i-icon">📽️</div>
+                    <h4>Sistema de Proyección</h4>
+                    <p>Proyector de techo y pizarrón para soporte didáctico</p>
+                </div>
+                <div class="infra-card">
+                    <div class="i-icon">🗄️</div>
+                    <h4>Almacenaje Integrado</h4>
+                    <p>Gabinetes bajo mesadas para material, cristalería y equipos</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEGURIDAD -->
+        <div class="sec" id="seguridad">
+            <span class="sec-tag">Seguridad</span>
+            <h2>Medidas de Seguridad</h2>
+            <p style="margin-bottom:18px;">El laboratorio cuenta con señalización y equipo de seguridad química conforme a la NOM-005-STPS y los lineamientos del TecNM:</p>
+            <ul>
+                <li><strong>Extintores:</strong> Equipos contra incendios en puntos accesibles junto a la entrada del laboratorio</li>
+                <li><strong>Rutas de evacuación:</strong> Señalización verde con flechas de salida en todas las paredes</li>
+                <li><strong>Campana de extracción:</strong> Obligatoria para manipulación de sustancias volátiles o corrosivas</li>
+                <li><strong>Señal de lavado de manos:</strong> Aviso visible de lavado obligatorio antes de salir</li>
+                <li><strong>Etiquetado de reactivos:</strong> Frascos identificados con nombre, concentración y pictogramas de peligro</li>
+                <li><strong>Tabla de pH visible:</strong> Referencia rápida para identificar acidez o basicidad de soluciones</li>
+                <li><strong>Tarjas de emergencia:</strong> Agua disponible para lavado ocular y dérmico ante derrames</li>
+                <li><strong>Código QR:</strong> Acceso rápido a procedimientos de seguridad e información del laboratorio</li>
+            </ul>
+        </div>
+
+        <!-- REGLAMENTO -->
+        <div class="sec" id="reglamento">
+            <span class="sec-tag">Normatividad</span>
+            <h2>Reglamento del Laboratorio</h2>
+            <div class="seg-grid">
+                <div class="seg-item"><span style="font-size:22px; flex-shrink:0;">🥼</span><p>Uso obligatorio de <strong>bata de laboratorio, lentes de seguridad y guantes</strong> durante toda la práctica</p></div>
+                <div class="seg-item"><span style="font-size:22px; flex-shrink:0;">🚫</span><p><strong>Prohibido</strong> consumir alimentos, bebidas o fumar dentro del laboratorio</p></div>
+                <div class="seg-item"><span style="font-size:22px; flex-shrink:0;">🤲</span><p>Lavarse las manos <strong>obligatoriamente</strong> al terminar cada práctica y antes de salir</p></div>
+                <div class="seg-item"><span style="font-size:22px; flex-shrink:0;">⚗️</span><p>Manipular reactivos <strong>solo con instrucción del docente</strong> y siguiendo el procedimiento establecido</p></div>
+                <div class="seg-item"><span style="font-size:22px; flex-shrink:0;">🧹</span><p>Limpiar y ordenar la <strong>mesa de trabajo y material utilizado</strong> al finalizar cada sesión</p></div>
+                <div class="seg-item"><span style="font-size:22px; flex-shrink:0;">⚠️</span><p>Reportar <strong>inmediatamente</strong> cualquier derrame, accidente o desperfecto al docente responsable</p></div>
+                <div class="seg-item"><span style="font-size:22px; flex-shrink:0;">🗑️</span><p>Desechar residuos químicos en los <strong>contenedores indicados</strong> según el tipo de residuo (ácidos, bases, orgánicos)</p></div>
+                <div class="seg-item"><span style="font-size:22px; flex-shrink:0;">📵</span><p>El uso del celular está <strong>restringido</strong> salvo para consulta de procedimientos con autorización docente</p></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="main-footer">
+    <p>© 2026 Instituto Tecnológico de Saltillo · Tecnológico Nacional de México · Secretaría de Educación Pública · Gobierno de México</p>
+</div>
+
+<script>
+    const TOTAL = 5;
+    let cur = 0;
+    const slides = document.querySelectorAll('.c-slide');
+    const dotsEl = document.getElementById('dots');
+
+    for (let i = 0; i < TOTAL; i++) {
+        const d = document.createElement('button');
+        d.className = 'c-dot' + (i === 0 ? ' active' : '');
+        d.onclick = () => goSlide(i);
+        dotsEl.appendChild(d);
+    }
+
+    function goSlide(i) {
+        slides[cur].classList.remove('active');
+        dotsEl.children[cur].classList.remove('active');
+        cur = ((i % TOTAL) + TOTAL) % TOTAL;
+        slides[cur].classList.add('active');
+        dotsEl.children[cur].classList.add('active');
+    }
+
+    setInterval(() => goSlide(cur + 1), 4500);
+
+    const sections = document.querySelectorAll('.sec');
+    const links    = document.querySelectorAll('.sidebar-item');
+    window.addEventListener('scroll', () => {
+        let active = '';
+        sections.forEach(s => { if (window.scrollY >= s.offsetTop - 90) active = s.id; });
+        links.forEach(l => {
+            l.classList.remove('active');
+            if (l.getAttribute('href') === '#' + active) l.classList.add('active');
+        });
+    });
+    links.forEach(l => {
+        l.addEventListener('click', e => {
+            e.preventDefault();
+            document.querySelector(l.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+</body>
+</html>

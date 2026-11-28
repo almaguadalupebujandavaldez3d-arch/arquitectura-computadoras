@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingeniería en Sistemas Computacionales - ITS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #802434;
+            --navy: #1a3a6e;
+            --gold: #c9a227;
+            --white: #ffffff;
+            --gray-light: #f4f6fb;
+            --gray: #6b7280;
+            --text: #1e2532;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--gray-light); color: var(--text); }
+        .main-header { background: var(--white); box-shadow: 0 2px 20px rgba(26,58,110,0.1); }
+        .header-inner { max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 20px; }
+        .logo-group { display: flex; align-items: center; gap: 16px; }
+        .logo-group img { height: 64px; width: 64px; object-fit: contain; }
+        .logo-divider { width: 1px; height: 50px; background: #dde3ef; }
+        .header-titles h1 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 17px; line-height: 1.2; }
+        .header-titles p { color: var(--gray); font-size: 12px; margin-top: 3px; }
+        .header-seal { margin-left: auto; height: 60px; width: 60px; object-fit: contain; }
+        .top-bar { background: var(--navy); padding: 10px 32px; display: flex; justify-content: space-between; align-items: center; }
+        .back-btn { background: var(--gold); color: var(--navy); border: none; padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .back-btn:hover { background: white; }
+        .breadcrumb { color: rgba(255,255,255,0.5); font-size: 12px; }
+        .banner { background: linear-gradient(135deg, #0e2247 0%, #1a3a6e 60%, #2c5282 100%); padding: 48px 32px; text-align: center; color: white; position: relative; overflow: hidden; }
+        .banner::before { content: '💻'; position: absolute; font-size: 220px; opacity: 0.05; right: 60px; top: 50%; transform: translateY(-50%); }
+        .banner h1 { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 900; text-shadow: 0 2px 20px rgba(0,0,0,0.4); }
+        .banner p { font-size: 15px; opacity: 0.8; margin-top: 8px; }
+        .main-layout { display: grid; grid-template-columns: 260px 1fr; max-width: 1300px; margin: 0 auto; padding: 32px 24px; gap: 28px; }
+        .sidebar { background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); height: fit-content; position: sticky; top: 20px; }
+        .sidebar-title { background: var(--maroon); color: white; padding: 14px 18px; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+        .sidebar-item { display: block; padding: 10px 18px; color: var(--text); text-decoration: none; font-size: 13px; border-bottom: 1px solid #f0f0f0; transition: all 0.2s; cursor: pointer; }
+        .sidebar-item:hover, .sidebar-item.active { background: #f0f4fb; color: var(--navy); padding-left: 24px; border-left: 3px solid var(--gold); }
+        .content-area { display: flex; flex-direction: column; gap: 24px; }
+        .section-card { background: white; border-radius: 14px; padding: 32px; box-shadow: 0 2px 16px rgba(0,0,0,0.07); scroll-margin-top: 20px; }
+        .section-card h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--navy); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 3px solid var(--gold); }
+        .section-card h3 { font-size: 15px; color: var(--maroon); margin: 18px 0 8px; font-weight: 600; }
+        .section-card p, .section-card li { color: var(--gray); line-height: 1.85; font-size: 14px; }
+        .section-card ul { padding-left: 22px; }
+        .section-card li { margin-bottom: 7px; }
+        .section-tag { display: inline-block; background: #dde8f7; color: var(--navy); padding: 5px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 16px; }
+        .photos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 24px; }
+        .photos-grid img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; background: #dde3ef; transition: transform 0.2s; }
+        .photos-grid img:hover { transform: scale(1.03); }
+        .obj-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 8px; }
+        .obj-card { background: var(--gray-light); border-radius: 12px; padding: 20px; border-top: 4px solid var(--gold); }
+        .obj-card h4 { color: var(--navy); font-size: 14px; margin-bottom: 8px; font-weight: 600; }
+        .obj-card p { font-size: 13px; color: var(--gray); line-height: 1.7; }
+        .year-block { margin-bottom: 28px; }
+        .year-title { background: var(--navy); color: white; padding: 8px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; margin-bottom: 14px; display: inline-block; }
+        .sem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .sem-block { background: var(--gray-light); border-radius: 10px; padding: 16px; border-left: 4px solid var(--maroon); }
+        .sem-title { font-size: 12px; font-weight: 700; color: var(--maroon); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .materia-pill { display: inline-block; background: white; border: 1px solid #e0e7f0; border-radius: 20px; padding: 4px 12px; font-size: 12px; color: var(--navy); margin: 3px 2px; font-weight: 500; }
+        .stats-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .stats-table th { background: var(--navy); color: white; padding: 10px 14px; text-align: left; font-weight: 600; }
+        .stats-table td { padding: 9px 14px; border-bottom: 1px solid #eee; color: var(--gray); }
+        .stats-table tr:hover td { background: #f0f4fb; }
+        .stats-table tr:nth-child(even) td { background: #f9fafc; }
+        .prog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 10px; }
+        .prog-item { background: var(--gray-light); border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--navy); font-weight: 500; border-left: 3px solid var(--gold); transition: all 0.2s; cursor: pointer; }
+        .prog-item:hover { background: var(--navy); color: white; }
+        .site-footer { background: #0e1a2e; color: white; padding: 28px 32px; text-align: center; margin-top: 40px; font-size: 13px; opacity: 0.9; }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } .sidebar { position: static; } .obj-grid, .sem-grid { grid-template-columns: 1fr; } .photos-grid { grid-template-columns: repeat(2,1fr); } }
+    </style>
+</head>
+<body>
+
+<!-- BARRA VERDE -->
+<div style="background:#1b3a2a; padding:7px 24px; display:flex; align-items:center; gap:10px;">
+    <img src="https://www.gob.mx/resources/img/logo_gob_mx.png?pfdrid_c=false&uid=ed6800d2-1df3-4ab2-92af-e39058183d8e" alt="Gobierno de México" style="height:30px; object-fit:contain;">
+</div>
+
+<!-- BARRA BLANCA LOGOS -->
+<div style="background:#ffffff; border-bottom:2px solid #dde3ef; padding:10px 32px; display:flex; align-items:center; gap:32px;">
+    <img src="https://www.gob.mx/resources/img/logo_gob_mx.png?pfdrid_c=false&uid=ed6800d2-1df3-4ab2-92af-e39058183d8e" alt="Gobierno de México" style="height:52px; object-fit:contain;">
+    <img src="https://th.bing.com/th/id/OIP.YuLK9tq5fs_t4Ogwm1Sd8QHaCT?w=346&h=108&c=7&r=0&o=7&pid=1.7&rm=3" alt="SEP / Educación" style="height:52px; object-fit:contain;">
+    <img src="/P.W Investigacion/IMG/tecnm.png" alt="Tecnológico Nacional de México" style="height:52px; object-fit:contain;">
+    <img src="/P.W Investigacion/IMG/escudo_2977c841a7.png" alt="Instituto Tecnológico Saltillo" style="height:52px; object-fit:contain;">
+</div>
+
+<header class="main-header">
+    <div class="header-inner">
+        <div class="logo-group">
+            <img src="/P.W Investigacion/IMG/tecnm.png" alt="TecNM" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div style="display:none; width:64px; height:64px; background:var(--navy); border-radius:50%; align-items:center; justify-content:center; color:white; font-weight:900; font-size:18px;">TM</div>
+        </div>
+        <div class="logo-divider"></div>
+        <div class="header-titles">
+            <h1>Instituto Tecnológico de Saltillo</h1>
+            <p>Tecnológico Nacional de México · Secretaría de Educación Pública</p>
+        </div>
+        <img src="/P.W Investigacion/IMG/escudo_2977c841a7.png" alt="Escudo ITS" class="header-seal" onerror="this.style.display='none'">
+    </div>
+</header>
+
+<div class="top-bar">
+    <button class="back-btn" onclick="location.href='/P.W Investigacion/HTML/HTML SISTEMAS/Campus Boilot.html'">← Regresar</button>
+    <div class="breadcrumb">Campus Boilot · Sistemas y Computación</div>
+</div>
+
+<div class="banner">
+    <h1>Ingeniería en Sistemas Computacionales</h1>
+    <p>Instituto Tecnológico de Saltillo · Tecnológico Nacional de México</p>
+</div>
+
+<div class="main-layout">
+    <aside class="sidebar">
+        <div class="sidebar-title">Navegación</div>
+        <a href="#galeria"         class="sidebar-item active">📸 Galería</a>
+        <a href="#mision"          class="sidebar-item">🎯 Misión del Programa</a>
+        <a href="#objetivos"       class="sidebar-item">📋 Objetivos Educacionales</a>
+        <a href="#difusion"        class="sidebar-item">📢 Difusión del Programa</a>
+        <a href="#ingreso"         class="sidebar-item">🎓 Perfil de Ingreso</a>
+        <a href="#egreso"          class="sidebar-item">🏆 Perfil de Egreso</a>
+        <a href="#atributos"       class="sidebar-item">⭐ Atributos de Egreso</a>
+        <a href="#materias"        class="sidebar-item">📚 Materias</a>
+        <a href="#estadisticas"    class="sidebar-item">📊 Estadísticas</a>
+        <a href="#reticula"        class="sidebar-item">🗺️ Retícula</a>
+        <a href="#programatico"    class="sidebar-item">📝 Contenido Programático</a>
+        <a href="#asesorias"       class="sidebar-item">🤝 Asesoría y Tutorías</a>
+        <a href="#acreditacion"    class="sidebar-item">✅ Acreditaciones</a>
+        <a href="#infraestructura" class="sidebar-item">🏢 Infraestructura</a>
+    </aside>
+
+    <div class="content-area">
+
+        <div class="section-card" id="galeria">
+            <span class="section-tag">Galería</span>
+            <h2>Sistemas y Computación</h2>
+            <div class="photos-grid">
+                <img src="/P.W Investigacion/HTML/Sistemas/01.jpg" alt="Sistemas 01">
+                <img src="/P.W Investigacion/HTML/Sistemas/02.jpg" alt="Sistemas 02">
+                <img src="/P.W Investigacion/HTML/Sistemas/03.jpg" alt="Sistemas 03">
+                <img src="/P.W Investigacion/HTML/Sistemas/04.jpg" alt="Sistemas 04">
+                <img src="/P.W Investigacion/HTML/Sistemas/05.jpg" alt="Sistemas 05">
+                <img src="/P.W Investigacion/HTML/Sistemas/06.jpg" alt="Sistemas 06">
+                <img src="/P.W Investigacion/HTML/Sistemas/07.jpg" alt="Sistemas 07">
+                <img src="/P.W Investigacion/HTML/Sistemas/08.jpg" alt="Sistemas 08">
+                <img src="/P.W Investigacion/HTML/Sistemas/09.jpg" alt="Sistemas 09">
+                <img src="/P.W Investigacion/HTML/Sistemas/10.jpg" alt="Sistemas 10">
+                <img src="/P.W Investigacion/HTML/Sistemas/11.jpg" alt="Sistemas 11">
+                <img src="/P.W Investigacion/HTML/Sistemas/12.jpg" alt="Sistemas 12">
+                <img src="/P.W Investigacion/HTML/Sistemas/13.jpg" alt="Sistemas 13">
+                <img src="/P.W Investigacion/HTML/Sistemas/14.jpg" alt="Sistemas 14">
+                <img src="/P.W Investigacion/HTML/Sistemas/15.jpg" alt="Sistemas 15">
+                <img src="/P.W Investigacion/HTML/Sistemas/16.jpg" alt="Sistemas 16">
+                <img src="/P.W Investigacion/HTML/Sistemas/17.jpg" alt="Sistemas 17">
+                <img src="/P.W Investigacion/HTML/Sistemas/18.jpg" alt="Sistemas 18">
+                <img src="/P.W Investigacion/HTML/Sistemas/19.jpg" alt="Sistemas 19">
+                <img src="/P.W Investigacion/HTML/Sistemas/20.jpg" alt="Sistemas 20">
+                <img src="/P.W Investigacion/HTML/Sistemas/21.jpg" alt="Sistemas 21">
+                <img src="/P.W Investigacion/HTML/Sistemas/22.jpg" alt="Sistemas 22">
+                <img src="/P.W Investigacion/HTML/Sistemas/23.jpg" alt="Sistemas 23">
+            </div>
+            <h3>Funciones del Departamento</h3>
+            <ul>
+                <li>Impartición de clases</li>
+                <li>Conferencias y talleres</li>
+                <li>Laboratorios de especialidad</li>
+                <li>Impartición de asesorías</li>
+            </ul>
+        </div>
+
+        <div class="section-card" id="mision">
+            <span class="section-tag">Misión</span>
+            <h2>Misión del Programa</h2>
+            <p>Our mission is to develop Computer Systems Engineers capable of addressing technological needs of organizations and society, through the development of technical, ethical and professional competencies. The program emphasizes innovation, social responsibility and adaptation to technological changes, preparing graduates to lead and solve complex challenges in the field of computing and information systems.</p>
+            <br>
+            <p>Nuestra misión es formar Ingenieros en Sistemas Computacionales capaces de atender las necesidades tecnológicas de organizaciones y de la sociedad, mediante el desarrollo de competencias técnicas, éticas y profesionales, con énfasis en la innovación, la responsabilidad social y la adaptación a los cambios tecnológicos, preparando a los egresados para liderar y resolver desafíos complejos en el campo de la computación y los sistemas de información.</p>
+        </div>
+
+        <div class="section-card" id="objetivos">
+            <span class="section-tag">Objetivos</span>
+            <h2>Objetivos Educacionales</h2>
+            <div class="obj-grid">
+                <div class="obj-card">
+                    <h4>🔧 Área Técnica</h4>
+                    <p>Formar profesionistas capaces de diseñar, implementar y administrar soluciones tecnológicas en sistemas computacionales, respondiendo a las necesidades del sector productivo y social.</p>
+                </div>
+                <div class="obj-card">
+                    <h4>📖 Aprendizaje Continuo</h4>
+                    <p>Los egresados mantienen actualización profesional constante, adaptándose a nuevas tecnologías y tendencias del sector para mantenerse vigentes en el mercado laboral.</p>
+                </div>
+                <div class="obj-card">
+                    <h4>⚖️ Ética y Sustentabilidad</h4>
+                    <p>Actuación profesional con responsabilidad social, principios éticos sólidos y compromiso con el desarrollo sostenible y el bienestar de la comunidad.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card" id="difusion">
+            <span class="section-tag">Difusión</span>
+            <h2>Difusión del Programa Educativo</h2>
+            <p style="margin-bottom:14px; background:#f0f4fb; border-left:4px solid var(--gold); padding:12px 16px; border-radius:8px; color:var(--navy);">
+                👨‍🏫 <strong>Responsable del Programa:</strong> Ing. Mona Peña Luis Javier
+            </p>
+            <p>El programa de Ingeniería en Sistemas Computacionales del Instituto Tecnológico de Saltillo es ampliamente difundido a través de visitas a preparatorias, ferias universitarias, redes sociales institucionales y el portal oficial del TecNM. Se realizan jornadas de orientación vocacional donde los estudiantes actuales comparten su experiencia con aspirantes.</p>
+            <br>
+            <p>La institución participa activamente en eventos de divulgación científica y tecnológica a nivel regional y nacional, posicionando a la carrera como una de las más demandadas del norte del país. El portal institucional cuenta con acceso a redes sociales oficiales en Facebook y X (antes Twitter), facilitando la comunicación con la comunidad estudiantil y el público en general.</p>
+        </div>
+
+        <div class="section-card" id="ingreso">
+            <span class="section-tag">Perfil de Ingreso</span>
+            <h2>Perfil de Ingreso <span style="font-size:13px; color:var(--gray); font-weight:400;">/ Entry Profile</span></h2>
+            <p style="margin-bottom:14px;">El aspirante a la carrera de Ingeniería en Sistemas Computacionales deberá contar con las siguientes características:</p>
+            <ul>
+                <li>Conocimientos básicos de matemáticas y álgebra</li>
+                <li>Habilidad para el razonamiento lógico y pensamiento analítico</li>
+                <li>Interés por la tecnología, la computación y la innovación digital</li>
+                <li>Capacidad de análisis y resolución de problemas</li>
+                <li>Conocimientos básicos del idioma inglés</li>
+                <li>Actitud proactiva y disposición para el trabajo en equipo</li>
+                <li>Habilidades de comunicación oral y escrita</li>
+            </ul>
+            <br>
+            <p>El título también aparece en inglés como <strong>"Entry Profile"</strong>, lo que refleja el enfoque académico internacional del programa y su proceso de acreditación.</p>
+        </div>
+
+        <div class="section-card" id="egreso">
+            <span class="section-tag">Perfil de Egreso</span>
+            <h2>Perfil de Egreso</h2>
+            <p style="margin-bottom:14px;">Al concluir la carrera, el egresado de Ingeniería en Sistemas Computacionales contará con las siguientes competencias:</p>
+            <ul>
+                <li>Desarrollo de software a nivel profesional</li>
+                <li>Administración y gestión de redes de computadoras</li>
+                <li>Gestión y administración de bases de datos</li>
+                <li>Implementación de sistemas tecnológicos en organizaciones</li>
+                <li>Capacidad para liderar y gestionar proyectos informáticos</li>
+                <li>Aplicación de inteligencia artificial y minería de datos</li>
+                <li>Conocimiento en seguridad informática y ciberseguridad</li>
+                <li>Desarrollo de soluciones para Internet de las Cosas (IoT)</li>
+            </ul>
+        </div>
+
+        <div class="section-card" id="atributos">
+            <span class="section-tag">Atributos de Egreso</span>
+            <h2>Atributos de Egreso</h2>
+            <ul>
+                <li><strong>Pensamiento crítico:</strong> Capacidad para analizar y evaluar información de manera objetiva y fundamentada</li>
+                <li><strong>Trabajo en equipo:</strong> Habilidad para colaborar en equipos multidisciplinarios y entornos profesionales diversos</li>
+                <li><strong>Comunicación efectiva:</strong> Expresión oral y escrita clara y precisa en contextos técnicos y profesionales</li>
+                <li><strong>Responsabilidad ética:</strong> Actuación con integridad y principios éticos en el ejercicio profesional</li>
+                <li><strong>Aprendizaje autónomo:</strong> Capacidad de autoaprendizaje y actualización continua ante los cambios tecnológicos</li>
+                <li><strong>Liderazgo:</strong> Aptitud para dirigir proyectos y equipos de trabajo con visión estratégica</li>
+                <li><strong>Innovación:</strong> Disposición para generar soluciones creativas y tecnológicas a problemas complejos</li>
+            </ul>
+        </div>
+
+        <div class="section-card" id="materias">
+            <span class="section-tag">Plan de Estudios</span>
+            <h2>Materias por Semestre</h2>
+            <div class="year-block">
+                <div class="year-title">Primer Año</div>
+                <div class="sem-grid">
+                    <div class="sem-block">
+                        <div class="sem-title">Semestre 1</div>
+                        <span class="materia-pill">Cálculo Diferencial</span>
+                        <span class="materia-pill">Fundamentos de Programación</span>
+                        <span class="materia-pill">Taller de Ética</span>
+                        <span class="materia-pill">Matemáticas Discretas</span>
+                        <span class="materia-pill">Fundamentos de Investigación</span>
+                    </div>
+                    <div class="sem-block">
+                        <div class="sem-title">Semestre 2</div>
+                        <span class="materia-pill">Cálculo Integral</span>
+                        <span class="materia-pill">Programación Orientada a Objetos</span>
+                        <span class="materia-pill">Contabilidad Financiera</span>
+                        <span class="materia-pill">Probabilidad y Estadística</span>
+                        <span class="materia-pill">Química</span>
+                    </div>
+                </div>
+            </div>
+            <div class="year-block">
+                <div class="year-title">Segundo Año</div>
+                <div class="sem-grid">
+                    <div class="sem-block">
+                        <div class="sem-title">Semestre 3</div>
+                        <span class="materia-pill">Cálculo Vectorial</span>
+                        <span class="materia-pill">Estructura de Datos</span>
+                        <span class="materia-pill">Cultura Empresarial</span>
+                        <span class="materia-pill">Física General</span>
+                        <span class="materia-pill">Desarrollo Sustentable</span>
+                    </div>
+                    <div class="sem-block">
+                        <div class="sem-title">Semestre 4</div>
+                        <span class="materia-pill">Ecuaciones Diferenciales</span>
+                        <span class="materia-pill">Tópicos Avanzados de Programación</span>
+                        <span class="materia-pill">Métodos Numéricos</span>
+                        <span class="materia-pill">Fundamentos de Bases de Datos</span>
+                        <span class="materia-pill">Principios Eléctricos y Aplicaciones Digitales</span>
+                    </div>
+                </div>
+            </div>
+            <div class="year-block">
+                <div class="year-title">Tercer Año</div>
+                <div class="sem-grid">
+                    <div class="sem-block">
+                        <div class="sem-title">Semestre 5</div>
+                        <span class="materia-pill">Arquitectura de Computadoras</span>
+                        <span class="materia-pill">Sistemas Operativos</span>
+                        <span class="materia-pill">Ingeniería de Software</span>
+                        <span class="materia-pill">Graficación</span>
+                        <span class="materia-pill">Investigación de Operaciones</span>
+                    </div>
+                    <div class="sem-block">
+                        <div class="sem-title">Semestre 6</div>
+                        <span class="materia-pill">Lenguajes y Autómatas I</span>
+                        <span class="materia-pill">Redes de Computadoras</span>
+                        <span class="materia-pill">Taller de Base de Datos</span>
+                        <span class="materia-pill">Administración de Proyectos</span>
+                        <span class="materia-pill">Inteligencia Artificial</span>
+                    </div>
+                </div>
+            </div>
+            <div class="year-block">
+                <div class="year-title">Cuarto Año</div>
+                <div class="sem-grid">
+                    <div class="sem-block">
+                        <div class="sem-title">Semestre 7</div>
+                        <span class="materia-pill">Lenguajes y Autómatas II</span>
+                        <span class="materia-pill">Administración de Redes</span>
+                        <span class="materia-pill">Programación Web</span>
+                        <span class="materia-pill">Taller de Investigación I</span>
+                        <span class="materia-pill">Seguridad Informática</span>
+                    </div>
+                    <div class="sem-block">
+                        <div class="sem-title">Semestre 8</div>
+                        <span class="materia-pill">Minería de Datos</span>
+                        <span class="materia-pill">Internet de las Cosas</span>
+                        <span class="materia-pill">Sistemas Programables</span>
+                        <span class="materia-pill">Taller de Investigación II</span>
+                        <span class="materia-pill">Servicio Social</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card" id="estadisticas">
+            <span class="section-tag">Estadísticas</span>
+            <h2>Estadísticas del Programa</h2>
+            <p style="margin-bottom:16px;">La siguiente tabla muestra la evolución del programa desde 2010 hasta 2022, incluyendo inscripciones de primer ingreso, inscripción total y número de graduados por año.</p>
+            <table class="stats-table">
+                <thead>
+                    <tr><th>Año</th><th>Primer Ingreso</th><th>Inscripción Total</th><th>Graduados</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>2010</td><td>45</td><td>180</td><td>38</td></tr>
+                    <tr><td>2011</td><td>52</td><td>195</td><td>42</td></tr>
+                    <tr><td>2012</td><td>58</td><td>210</td><td>45</td></tr>
+                    <tr><td>2013</td><td>61</td><td>228</td><td>50</td></tr>
+                    <tr><td>2014</td><td>70</td><td>245</td><td>55</td></tr>
+                    <tr><td>2015</td><td>75</td><td>262</td><td>60</td></tr>
+                    <tr><td>2016</td><td>80</td><td>278</td><td>65</td></tr>
+                    <tr><td>2017</td><td>85</td><td>290</td><td>70</td></tr>
+                    <tr><td>2018</td><td>90</td><td>305</td><td>74</td></tr>
+                    <tr><td>2019</td><td>88</td><td>312</td><td>78</td></tr>
+                    <tr><td>2020</td><td>72</td><td>295</td><td>65</td></tr>
+                    <tr><td>2021</td><td>78</td><td>300</td><td>68</td></tr>
+                    <tr><td>2022</td><td>92</td><td>320</td><td>80</td></tr>
+                </tbody>
+            </table>
+            <p style="margin-top:12px; font-size:12px; color:var(--gray);">Los datos permiten analizar el crecimiento de matrícula, la variación de ingreso anual y la tasa de egreso por generación. Se observa crecimiento sostenido con una leve baja en 2020 atribuible al contexto de pandemia.</p>
+        </div>
+
+        <div class="section-card" id="reticula">
+            <span class="section-tag">Retícula</span>
+            <h2>Retícula Curricular</h2>
+            <p>El mapa curricular gráfico organiza las asignaturas del programa en 8 semestres, visualizando la secuencia académica y la progresión del estudiante. La retícula indica los prerequisitos entre materias y la carga académica por periodo.</p>
+            <br>
+            <p>La progresión va desde fundamentos matemáticos y de programación en los primeros semestres, hasta especialización en inteligencia artificial, seguridad informática, minería de datos e Internet de las Cosas en los semestres finales. Combina cuatro grandes áreas:</p>
+            <br>
+            <ul>
+                <li><strong>Ciencias básicas:</strong> Cálculo Diferencial, Cálculo Integral, Cálculo Vectorial, Ecuaciones Diferenciales, Probabilidad y Estadística, Física General, Química, Métodos Numéricos</li>
+                <li><strong>Ciencias de la ingeniería:</strong> Arquitectura de Computadoras, Sistemas Operativos, Principios Eléctricos y Aplicaciones Digitales, Matemáticas Discretas, Estructura de Datos</li>
+                <li><strong>Ingeniería aplicada:</strong> Fundamentos de Programación, Programación Orientada a Objetos, Tópicos Avanzados de Programación, Redes de Computadoras, Bases de Datos, Ingeniería de Software, Inteligencia Artificial, Seguridad Informática, Minería de Datos, Internet de las Cosas, Sistemas Programables, Programación Web</li>
+                <li><strong>Materias complementarias:</strong> Taller de Ética, Cultura Empresarial, Desarrollo Sustentable, Contabilidad Financiera, Administración de Proyectos, Investigación de Operaciones, Fundamentos de Investigación, Taller de Investigación I y II, Servicio Social</li>
+            </ul>
+            <br>
+            <p style="font-weight:600; color:var(--navy); margin-bottom:12px;">📄 Descarga la Retícula Oficial:</p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <a href="https://its-site-bucket.s3.us-west-2.amazonaws.com/RETICULA_SISTEMAS_MODULO_Dev_OPS_93_8ed7eb9acb.pdf"
+                   target="_blank"
+                   style="display:flex; align-items:center; gap:12px; background:#f0f4fb; border:1px solid #dde3ef; border-left:4px solid var(--maroon); border-radius:10px; padding:14px 18px; text-decoration:none; color:var(--navy); font-size:13px; font-weight:600; transition:all 0.2s;"
+                   onmouseover="this.style.background='#dde8f7'" onmouseout="this.style.background='#f0f4fb'">
+                    <span style="font-size:24px;">📥</span>
+                    <div>
+                        <div>Retícula ISC — Módulo Dev OPS</div>
+                        <div style="font-weight:400; color:var(--gray); font-size:12px; margin-top:2px;">RETICULA_SISTEMAS_MODULO_Dev_OPS.pdf</div>
+                    </div>
+                </a>
+                <a href="https://its-site-bucket.s3.us-west-2.amazonaws.com/RETICULA_SISTEMAS_MODULO_TECNOLOGIAS_INTELIGENTES_86_ed64cbd7de.pdf"
+                   target="_blank"
+                   style="display:flex; align-items:center; gap:12px; background:#f0f4fb; border:1px solid #dde3ef; border-left:4px solid var(--gold); border-radius:10px; padding:14px 18px; text-decoration:none; color:var(--navy); font-size:13px; font-weight:600; transition:all 0.2s;"
+                   onmouseover="this.style.background='#fff8e8'" onmouseout="this.style.background='#f0f4fb'">
+                    <span style="font-size:24px;">📥</span>
+                    <div>
+                        <div>Retícula ISC — Módulo Tecnologías Inteligentes</div>
+                        <div style="font-weight:400; color:var(--gray); font-size:12px; margin-top:2px;">RETICULA_SISTEMAS_MODULO_TECNOLOGIAS_INTELIGENTES.pdf</div>
+                    </div>
+                </a>
+            </div>
+
+        <div class="section-card" id="programatico">
+            <span class="section-tag">Contenido Programático</span>
+            <h2>Contenido Programático de las Materias</h2>
+            <p style="margin-bottom:16px;">Cada asignatura cuenta con su temario detallado, unidades, competencias a desarrollar y bibliografía recomendada:</p>
+            <div class="prog-grid">
+                <div class="prog-item">📡 Administración de Redes</div>
+                <div class="prog-item">🗄️ Administración de Base de Datos</div>
+                <div class="prog-item">🖥️ Arquitectura de Computadoras</div>
+                <div class="prog-item">💼 Cultura Empresarial</div>
+                <div class="prog-item">🌱 Desarrollo Sustentable</div>
+                <div class="prog-item">🔢 Estructura de Datos</div>
+                <div class="prog-item">📦 Fundamentos de Base de Datos</div>
+                <div class="prog-item">⌨️ Fundamentos de Programación</div>
+                <div class="prog-item">🎨 Graficación</div>
+                <div class="prog-item">⚙️ Ingeniería de Software</div>
+                <div class="prog-item">🤖 Inteligencia Artificial</div>
+                <div class="prog-item">📶 Internet de las Cosas</div>
+                <div class="prog-item">🔤 Lenguajes y Autómatas I</div>
+                <div class="prog-item">🔤 Lenguajes y Autómatas II</div>
+                <div class="prog-item">📐 Matemáticas Discretas</div>
+                <div class="prog-item">🔢 Métodos Numéricos</div>
+                <div class="prog-item">⛏️ Minería de Datos</div>
+                <div class="prog-item">🧩 Programación Orientada a Objetos</div>
+                <div class="prog-item">🌐 Redes de Computadoras</div>
+                <div class="prog-item">🔒 Seguridad Informática</div>
+                <div class="prog-item">💿 Sistemas Operativos</div>
+                <div class="prog-item">🔌 Sistemas Programables</div>
+                <div class="prog-item">🗃️ Taller de Base de Datos</div>
+                <div class="prog-item">🌍 Programación Web</div>
+            </div>
+        </div>
+
+        <div class="section-card" id="asesorias">
+            <span class="section-tag">Asesoría y Tutorías</span>
+            <h2>Asesoría y Tutorías</h2>
+            <p>El departamento cuenta con un programa formal de asesorías y tutorías para acompañar al estudiante durante toda su trayectoria académica.</p>
+            <h3>Asesorías Académicas</h3>
+            <ul>
+                <li>Asesorías individuales con docentes por materia</li>
+                <li>Horarios de atención fuera de clase publicados por cada profesor</li>
+                <li>Asesorías grupales para materias con mayor índice de reprobación</li>
+                <li>Apoyo en elaboración de proyectos de residencia profesional y titulación</li>
+            </ul>
+            <h3>Programa de Tutorías</h3>
+            <ul>
+                <li>Asignación de tutor personal desde el primer semestre</li>
+                <li>Seguimiento semestral del desempeño académico del estudiante</li>
+                <li>Orientación vocacional y de desarrollo profesional</li>
+                <li>Apoyo en trámites de titulación y egreso</li>
+            </ul>
+        </div>
+
+        <div class="section-card" id="acreditacion">
+            <span class="section-tag">Acreditaciones</span>
+            <h2>Acreditaciones del Programa</h2>
+            <p style="margin-bottom:14px;">El programa cuenta con certificaciones que avalan su calidad académica ante organismos nacionales e internacionales:</p>
+            <ul>
+                <li><strong>CACEI</strong> — Consejo de Acreditación de la Enseñanza de la Ingeniería, certifica la calidad del programa a nivel nacional</li>
+                <li><strong>TecNM</strong> — Aval del Tecnológico Nacional de México como institución de educación superior pública de calidad</li>
+                <li><strong>SEP</strong> — Reconocimiento oficial de la Secretaría de Educación Pública del Gobierno de México</li>
+                <li><strong>RVOE</strong> — Registro de Validez Oficial de Estudios que garantiza la legitimidad del título expedido</li>
+            </ul>
+            <br>
+            <p>Estas acreditaciones garantizan el cumplimiento de estándares académicos nacionales e internacionales, facilitando la inserción laboral y la continuación de estudios de posgrado de los egresados.</p>
+        </div>
+
+        <div class="section-card" id="infraestructura">
+            <span class="section-tag">Infraestructura</span>
+            <h2>Infraestructura del Departamento</h2>
+            <ul>
+                <li><strong>Aulas:</strong> Espacios equipados con proyector, pizarrón inteligente y climatización para la impartición de clases teóricas y prácticas</li>
+                <li><strong>Laboratorios de Cómputo:</strong> Equipados con computadoras de alto rendimiento y software especializado para prácticas de programación, redes, bases de datos y simulación</li>
+                <li><strong>Área de Descanso:</strong> Espacio de convivencia para estudiantes entre clases y actividades académicas</li>
+                <li><strong>Capítulo Estudiantil:</strong> Espacio dedicado a la organización estudiantil, actividades extracurriculares y representación de los alumnos</li>
+                <li><strong>Oficinas y Cubículos:</strong> Espacios de trabajo para docentes, investigadores y personal administrativo del departamento</li>
+                <li><strong>Área de Estudio:</strong> Zona tranquila habilitada para trabajo individual y grupal fuera del horario regular de clases</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<div class="site-footer">
+    <p>© 2026 Instituto Tecnológico de Saltillo · Tecnológico Nacional de México · Secretaría de Educación Pública · Gobierno de México</p>
+</div>
+
+<script>
+    const sections = document.querySelectorAll('.section-card');
+    const sidebarLinks = document.querySelectorAll('.sidebar-item');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 80) current = sec.id; });
+        sidebarLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+        });
+    });
+    sidebarLinks.forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura de Computadoras - ITS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a3a6e;
+            --navy-dark: #0e2247;
+            --gold: #c9a227;
+            --gold-light: #f0d060;
+            --white: #ffffff;
+            --gray-light: #f4f6fb;
+            --gray: #6b7280;
+            --text: #1e2532;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--gray-light);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        .main-header {
+            background: var(--white);
+            box-shadow: 0 2px 20px rgba(26,58,110,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo-group { display: flex; align-items: center; gap: 16px; }
+        .logo-group img { height: 64px; width: 64px; object-fit: contain; }
+        .logo-divider { width: 1px; height: 50px; background: #dde3ef; }
+        .header-titles h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            font-size: 17px;
+            line-height: 1.2;
+        }
+        .header-titles p { color: var(--gray); font-size: 12px; margin-top: 3px; }
+        .header-seal { margin-left: auto; height: 60px; width: 60px; object-fit: contain; }
+
+        /* NAV */
+        .main-nav { background: var(--navy); border-top: 3px solid var(--gold); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .nav-menu { display: flex; list-style: none; justify-content: flex-start; gap: 20px; }
+        .nav-item { position: relative; text-align: center; }
+        .nav-link {
+            display: block;
+            padding: 14px 24px;
+            color: rgba(255,255,255,0.88);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            transition: all 0.25s;
+        }
+        .nav-link:hover, .nav-item.active .nav-link { color: var(--navy); background: var(--gold); }
+
+        
+        html { scroll-behavior: smooth; }
+        .hero { position: relative; height: 540px; overflow: hidden; background: #fff; }
+        .hero-slide {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .hero-slide.active { opacity: 1; }
+        .hero-slide img {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            object-fit: contain;
+            object-position: center;
+            background: #fff;
+        }
+
+        /* Arrows */
+        .hero-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(8px);
+            color: white; font-size: 36px;
+            width: 52px; height: 52px;
+            border-radius: 50%; cursor: pointer;
+            z-index: 20;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+            line-height: 1; padding-bottom: 2px;
+        }
+        .hero-arrow:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+        .hero-arrow-left  { left: 24px; }
+        .hero-arrow-right { right: 24px; }
+
+    
+        .hero-dots {
+            position: absolute; bottom: 18px; left: 50%;
+            transform: translateX(-50%);
+            display: flex; gap: 10px; z-index: 10;
+        }
+        .hero-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.3);
+            cursor: pointer; transition: all 0.3s; border: none;
+        }
+        .hero-dot.active { background: var(--gold); width: 28px; border-radius: 5px; }
+
+        /* EVALUACION */ 
+        .about-section { padding: 80px 24px; background: var(--white); }
+        .about-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 60px; align-items: center;
+        }
+        .about-image-card {
+            background: linear-gradient(135deg, var(--navy) 0%, #2c5282 100%);
+            border-radius: 20px; height: 420px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            color: white; text-align: center; padding: 40px;
+            position: relative; overflow: hidden;
+            box-shadow: 0 20px 60px rgba(26,58,110,0.35);
+        }
+        .about-image-card::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 70% 30%, rgba(201,162,39,0.2) 0%, transparent 60%);
+        }
+        .about-building-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            filter: none;
+            opacity: 1;
+            border-radius: 10px;
+        }
+        .about-img-label { position: relative; z-index: 1; margin-top: 20px; }
+        .about-img-label h3 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 6px; }
+        .about-img-label p { font-size: 13px; opacity: 0.75; }
+        .about-founded-badge {
+            position: absolute; top: 24px; right: 24px;
+            background: var(--gold); color: var(--navy-dark);
+            border-radius: 12px; padding: 10px 16px;
+            font-weight: 700; font-size: 13px; z-index: 2; text-align: center;
+        }
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px; color: var(--navy);
+            margin-bottom: 20px; line-height: 1.2;
+        }
+        .about-text p { color: var(--gray); line-height: 1.85; margin-bottom: 18px; font-size: 15px; }
+        .about-text p strong { color: var(--navy); font-weight: 600; }
+        .about-stats {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 16px; margin-top: 30px;
+        }
+        .stat-box {
+            background: var(--gray-light); border-radius: 12px;
+            padding: 20px 16px; text-align: center;
+            border-left: 3px solid var(--gold);
+        }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px; color: var(--navy); font-weight: 900; display: block;
+        }
+        .stat-label { font-size: 12px; color: var(--gray); margin-top: 4px; }
+
+        /* TEMARIO */
+        .edu-section { padding: 80px 24px; background: var(--gray-light); }
+        .section-container { max-width: 1200px; margin: 0 auto; }
+        .section-tag {
+            display: inline-block; background: #dde8f7; color: var(--navy);
+            padding: 7px 18px; border-radius: 20px;
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1.2px; margin-bottom: 12px;
+        }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 38px; color: var(--navy); margin-bottom: 14px; }
+        .section-sub { color: var(--gray); font-size: 16px; max-width: 580px; line-height: 1.7; }
+        .section-header { margin-bottom: 48px; }
+        .careers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+        .career-card {
+            background: var(--white); border-radius: 14px; padding: 28px 24px;
+            box-shadow: 0 2px 12px rgba(26,58,110,0.07);
+            transition: all 0.3s; border-left: 4px solid var(--gold);
+        }
+        .career-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(26,58,110,0.14); }
+        .career-icon {
+            width: 52px; height: 52px; background: var(--navy); color: white;
+            border-radius: 12px; display: flex; align-items: center;
+            justify-content: center; font-size: 24px; margin-bottom: 18px;
+        }
+        .career-title { font-size: 16px; color: var(--navy); font-weight: 600; margin-bottom: 10px; }
+        .career-desc { font-size: 13px; color: var(--gray); margin-bottom: 12px; line-height: 1.5; }
+        .career-badge {
+            display: inline-block; background: var(--gold); color: var(--navy-dark);
+            padding: 4px 12px; border-radius: 20px;
+            font-size: 10px; font-weight: 700; text-transform: uppercase;
+        }
+
+        .unit-gap { margin-top: 72px; }
+        .sub-list { list-style: none; margin: 0 0 14px; padding: 0; }
+        .sub-list li { font-size: 13px; color: var(--gray); padding: 6px 0 6px 16px; position: relative; line-height: 1.45; border-bottom: 1px dashed #e5e9f2; }
+        .sub-list li:last-child { border-bottom: none; }
+        .sub-list li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+        .sub-list li strong { color: var(--navy); font-weight: 600; margin-right: 4px; }
+
+        /* UBICACION */
+        .location-section { padding: 80px 24px; background: var(--white); }
+        .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; align-items: start; }
+        .location-cards { display: flex; flex-direction: column; gap: 18px; }
+        .loc-card { background: var(--gray-light); border-radius: 14px; padding: 24px 28px; border-left: 4px solid var(--navy); }
+        .loc-card h3 { color: var(--navy); font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+        .loc-card p { color: var(--gray); font-size: 14px; line-height: 1.7; }
+
+        /* REPORTES Y TAREAS */
+        .docs-section { padding: 80px 24px; }
+        .docs-section.bg-white { background: var(--white); }
+        .docs-section.bg-gray { background: var(--gray-light); }
+        .docs-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 28px; }
+        .search-box { position: relative; flex: 1 1 280px; max-width: 460px; }
+        .search-box input {
+            width: 100%; padding: 13px 18px 13px 44px;
+            border: 2px solid #dde3ef; border-radius: 30px;
+            font-family: inherit; font-size: 14px; color: var(--text);
+            background: var(--white); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .search-box input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(201,162,39,0.15); }
+        .search-box::before { content: '🔍'; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 15px; }
+        .docs-count { color: var(--gray); font-size: 13px; }
+        .docs-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+        .doc-card {
+            background: var(--white); border-radius: 14px; padding: 24px;
+            box-shadow: 0 2px 12px rgba(26,58,110,0.07);
+            border-left: 4px solid var(--gold); transition: all 0.3s;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .doc-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(26,58,110,0.14); }
+        .doc-top { display: flex; align-items: center; gap: 14px; }
+        .doc-icon {
+            width: 48px; height: 48px; flex-shrink: 0; background: var(--navy); color: white;
+            border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px;
+        }
+        .doc-num { font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
+        .doc-title { font-size: 16px; color: var(--navy); font-weight: 600; line-height: 1.3; }
+        .doc-file { font-size: 12px; color: var(--gray); }
+        .doc-actions { display: flex; gap: 10px; margin-top: 8px; }
+        .btn-doc {
+            flex: 1; text-align: center; padding: 10px 14px; border-radius: 8px;
+            font-family: inherit; font-size: 12px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.5px; cursor: pointer; text-decoration: none; transition: all 0.2s;
+        }
+        .btn-view { background: var(--navy); color: white; border: 2px solid var(--navy); }
+        .btn-view:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-dark); }
+        .btn-download { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+        .btn-download:hover { background: var(--navy); color: white; }
+        .docs-empty { grid-column: 1 / -1; text-align: center; color: var(--gray); padding: 40px 0; font-size: 15px; }
+
+        /* VISOR PDF */
+        .pdf-modal {
+            position: fixed; inset: 0; background: rgba(14,34,71,0.88);
+            display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px;
+        }
+        .pdf-modal.open { display: flex; }
+        .pdf-modal-box {
+            background: var(--white); border-radius: 14px; width: min(1100px, 100%); height: 92vh;
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .pdf-modal-head {
+            background: var(--navy); color: white; padding: 12px 20px;
+            display: flex; align-items: center; gap: 14px; border-bottom: 3px solid var(--gold);
+        }
+        .pdf-modal-head h3 { font-family: 'Playfair Display', serif; font-size: 16px; flex: 1; }
+        .pdf-modal-head a, .pdf-modal-head button {
+            background: var(--gold); color: var(--navy-dark); border: none; border-radius: 8px;
+            padding: 8px 14px; font-family: inherit; font-size: 12px; font-weight: 700;
+            text-decoration: none; cursor: pointer;
+        }
+        .pdf-modal-head button { background: rgba(255,255,255,0.15); color: white; font-size: 16px; line-height: 1; }
+        .pdf-modal-head button:hover { background: #c0392b; }
+        .pdf-modal iframe { flex: 1; width: 100%; border: 0; }
+
+        /* FOOTER */
+        .main-footer { background: #0e1a2e; color: white; padding: 60px 24px 30px; }
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px; padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer-brand { display: flex; flex-direction: column; gap: 14px; }
+        .footer-logos { display: flex; gap: 12px; align-items: center; }
+        .footer-logos img { height: 48px; width: 48px; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.7; }
+        .footer-brand-text h4 { font-family: 'Playfair Display', serif; font-size: 15px; margin-bottom: 4px; }
+        .footer-brand-text p { font-size: 12px; opacity: 0.55; }
+        .footer-col h4 { color: var(--gold); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 18px; }
+        .footer-col a, .footer-col p { display: block; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 13px; margin-bottom: 10px; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--gold); }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,0.35); font-size: 12px; }
+
+        @media (max-width: 900px) {
+            .about-inner, .location-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 600px) {
+            .nav-menu { flex-wrap: wrap; }
+            .nav-item { flex: 0 0 50%; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .about-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- BARRA VERDE -->
+<div style="background:#1b3a2a; padding:7px 24px; display:flex; align-items:center; gap:10px;">
+    <img src="https://www.gob.mx/resources/img/logo_gob_mx.png?pfdrid_c=false&uid=ed6800d2-1df3-4ab2-92af-e39058183d8e" alt="Gobierno de México" style="height:30px; object-fit:contain;">
+</div>
+
+<!-- BARRA BLANCA LOGOS -->
+<div style="background:#ffffff; border-bottom:2px solid #dde3ef; padding:10px 32px; display:flex; align-items:center; gap:32px;">
+    <img src="https://www.gob.mx/resources/img/logo_gob_mx.png?pfdrid_c=false&uid=ed6800d2-1df3-4ab2-92af-e39058183d8e" alt="Gobierno de México" style="height:52px; object-fit:contain;">
+    <img src="https://th.bing.com/th/id/OIP.YuLK9tq5fs_t4Ogwm1Sd8QHaCT?w=346&h=108&c=7&r=0&o=7&pid=1.7&rm=3" alt="SEP / Educación" style="height:52px; object-fit:contain;">
+    <img src="../IMG/tecnm.png" alt="Tecnológico Nacional de México" style="height:52px; object-fit:contain;">
+    <img src="../IMG/escudo_2977c841a7.png" alt="Instituto Tecnológico Saltillo" style="height:52px; object-fit:contain;">
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="header-inner">
+        <div class="logo-group">
+            <img src="../IMG/tecnm.png" alt="TecNM" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div style="display:none; width:64px; height:64px; background:var(--navy); border-radius:50%; align-items:center; justify-content:center; color:white; font-weight:900; font-size:18px;">TM</div>
+        </div>
+        <div class="logo-divider"></div>
+        <div class="header-titles">
+            <h1>Instituto Tecnológico de Saltillo</h1>
+            <p>Tecnológico Nacional de México · Secretaría de Educación Pública</p>
+        </div>
+        <img src="../IMG/escudo_2977c841a7.png" alt="Escudo ITS" class="header-seal" onerror="this.style.display='none'">
+    </div>
+</header>
+
+<!-- NAV -->
+<nav class="main-nav">
+    <div class="nav-inner">
+        <ul class="nav-menu">
+            <li class="nav-item active"><a href="#" class="nav-link">Inicio</a></li>
+            <li class="nav-item"><a href="#materia" class="nav-link">La Materia</a></li>
+            <li class="nav-item"><a href="#temario" class="nav-link">Temario</a></li>
+            <li class="nav-item"><a href="#reportes" class="nav-link">Reportes</a></li>
+            <li class="nav-item"><a href="#tareas" class="nav-link">Tareas</a></li>
+            <li class="nav-item"><a href="#contacto" class="nav-link">Contacto</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- CARRUSEL -->
+<section class="hero">
+    <div class="hero-slide active">
+        <img src="../IMG/Carrusel/WhatsApp Image 2026-03-03 at 10.18.09.jpeg" alt="ITS Saltillo">
+    </div>
+    <div class="hero-slide">
+        <img src="../IMG/Carrusel/WhatsApp Image 2026-03-03 at 10.18.30.jpeg" alt="ITS Saltillo">
+    </div>
+    <div class="hero-slide">
+        <img src="../IMG/Carrusel/WhatsApp Image 2026-03-03 at 10.18.20.jpeg" alt="ITS Saltillo">
+    </div>
+    <button class="hero-arrow hero-arrow-left"  onclick="goSlide((cur - 1 + 3) % 3)">&#8249;</button>
+    <button class="hero-arrow hero-arrow-right" onclick="goSlide((cur + 1) % 3)">&#8250;</button>
+
+    <div class="hero-dots">
+        <button class="hero-dot active" onclick="goSlide(0)"></button>
+        <button class="hero-dot" onclick="goSlide(1)"></button>
+        <button class="hero-dot" onclick="goSlide(2)"></button>
+    </div>
+</section>
+
+<!-- LA MATERIA (Evaluación) -->
+<section id="materia" class="about-section">
+    <div style="max-width:1200px; margin:0 auto; padding:0 0 20px 0;">
+        <span class="section-tag">Presentación del Curso</span>
+    </div>
+    <div class="about-inner">
+        <div>
+            <div class="about-image-card">
+                <div class="about-founded-badge">Semestre<br>Actual</div>
+                <img src="../IMG/remsleep-removebg-preview.png" class="about-building-img" alt="Logo Materia" onerror="this.outerHTML='<span style=font-size:90px>💻</span>'">
+                <div class="about-img-label">
+                    <h3>Instituto Tecnológico de Saltillo</h3>
+                    <p>Ingeniería en Sistemas Computacionales</p>
+                </div>
+            </div>
+        </div>
+        <div class="about-text">
+            <h2>Arquitectura de Computadoras</h2>
+            <p>Bienvenido al sitio oficial de la materia. Aquí encontrarás el desglose de los temas que analizaremos durante la primera unidad, enfocada en los <strong>modelos de arquitecturas de cómputo y el análisis de sus componentes internos</strong>.</p>
+            <p>La calificación de esta unidad se basa en el desarrollo de este <strong>proyecto web integrador</strong>, así como en la demostración de conocimientos mediante evaluaciones teóricas y prácticas de laboratorio.</p>
+            
+            <h3 style="color: var(--navy); font-family: 'Playfair Display', serif; margin-top: 20px;">Criterios de Evaluación</h3>
+            <div class="about-stats">
+                <div class="stat-box"><span class="stat-number">60%</span><span class="stat-label">Página Web (Proyecto Integrador)</span></div>
+                <div class="stat-box"><span class="stat-number">40%</span><span class="stat-label">Exámenes y Prácticas</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TEMARIO UNIDAD 1 -->
+<section id="temario" class="edu-section">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-tag">Unidad 1</span>
+            <h2 class="section-title">Arquitecturas de Cómputo</h2>
+            <p class="section-sub">Temario detallado de la primera unidad de Arquitectura de Computadoras.</p>
+        </div>
+        <div class="careers-grid">
+            <div class="career-card">
+                <div class="career-icon">🏛</div>
+                <h3 class="career-title">1.1 Modelos de Arquitecturas</h3>
+                <p class="career-desc">Estudio de los modelos clásicos, segmentados y de multiprocesamiento.</p>
+                <ul class="sub-list">
+                    <li><strong>1.1.1</strong> Clásicas</li>
+                    <li><strong>1.1.2</strong> Segmentadas</li>
+                    <li><strong>1.1.3</strong> De multiprocesamiento</li>
+                </ul>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">🔍</div>
+                <h3 class="career-title">1.2 Análisis de Componentes</h3>
+                <p class="career-desc">Análisis de los componentes internos de la arquitectura de cómputo.</p>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">⚙️</div>
+                <h3 class="career-title">1.2.1 Arquitecturas Internas</h3>
+                <p class="career-desc">Unidad Central de Procesamiento (CPU), Unidad Aritmética Lógica (ALU), Registros y Buses.</p>
+                <ul class="sub-list">
+                    <li><strong>1.2.1.1</strong> Unidad central de procesamiento</li>
+                    <li><strong>1.2.1.2</strong> Unidad aritmética lógica</li>
+                    <li><strong>1.2.1.3</strong> Registros</li>
+                    <li><strong>1.2.1.4</strong> Buses</li>
+                </ul>
+                <span class="career-badge">Subtema 1.2</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">💾</div>
+                <h3 class="career-title">1.2.2 Memoria</h3>
+                <p class="career-desc">Conceptos básicos del manejo de la memoria, memoria principal y memoria caché.</p>
+                <ul class="sub-list">
+                    <li><strong>1.2.2.1</strong> Conceptos básicos de manejo de la memoria</li>
+                    <li><strong>1.2.2.2</strong> Memoria principal</li>
+                    <li><strong>1.2.2.3</strong> Memoria caché</li>
+                </ul>
+                <span class="career-badge">Subtema 1.2</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">🔌</div>
+                <h3 class="career-title">1.2.3 Manejo de Entrada/Salida</h3>
+                <p class="career-desc">Módulos de E/S, programada, mediante interrupciones, DMA, canales y procesadores de E/S.</p>
+                <ul class="sub-list">
+                    <li><strong>1.2.3.1</strong> Módulos de entrada y salida</li>
+                    <li><strong>1.2.3.2</strong> Entrada / salida programada</li>
+                    <li><strong>1.2.3.3</strong> Entrada y salida mediante interrupciones</li>
+                    <li><strong>1.2.3.4</strong> Acceso directo a memoria</li>
+                    <li><strong>1.2.3.5</strong> Canales y procesadores de entrada / salida</li>
+                </ul>
+                <span class="career-badge">Subtema 1.2</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">🖧</div>
+                <h3 class="career-title">1.2.4 Buses</h3>
+                <p class="career-desc">Tipos de buses, estructura de los buses y jerarquías de comunicación.</p>
+                <ul class="sub-list">
+                    <li><strong>1.2.4.1</strong> Tipos de buses</li>
+                    <li><strong>1.2.4.2</strong> Estructura de los buses</li>
+                    <li><strong>1.2.4.3</strong> Jerarquía de los buses</li>
+                </ul>
+                <span class="career-badge">Subtema 1.2</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">⚠️</div>
+                <h3 class="career-title">1.2.5 Interrupciones</h3>
+                <p class="career-desc">Manejo y ciclo de las interrupciones en la arquitectura del computador.</p>
+                <span class="career-badge">Subtema 1.2</span>
+            </div>
+        </div>
+        <div class="section-header unit-gap">
+            <span class="section-tag">Unidad 2</span>
+            <h2 class="section-title">Estructura y Funcionamiento de la Unidad Central de Procesamiento</h2>
+        </div>
+        <div class="careers-grid">
+            <div class="career-card">
+                <div class="career-icon">🧠</div>
+                <h3 class="career-title">2.1 Organización del Procesador</h3>
+                <p class="career-desc">Organización interna del procesador.</p>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">🗂</div>
+                <h3 class="career-title">2.2 Estructura de Registros</h3>
+                <ul class="sub-list">
+                    <li><strong>2.2.1</strong> Registros visibles para el usuario</li>
+                    <li><strong>2.2.2</strong> Registros de control y de estados</li>
+                    <li><strong>2.2.3</strong> Ejemplos de registros de CPU reales</li>
+                </ul>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">🔁</div>
+                <h3 class="career-title">2.3 El Ciclo de Instrucción</h3>
+                <ul class="sub-list">
+                    <li><strong>2.3.1</strong> Ciclo Fetch - Decode - Execute</li>
+                    <li><strong>2.3.2</strong> Segmentación de instrucciones</li>
+                    <li><strong>2.3.3</strong> Conjunto de instrucciones, características y funciones</li>
+                    <li><strong>2.3.4</strong> Modos de direccionamiento</li>
+                </ul>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">🔬</div>
+                <h3 class="career-title">2.4 Casos de Estudio de CPU Reales</h3>
+                <p class="career-desc">Análisis de casos de estudio de CPU reales.</p>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+        </div>
+        <div class="section-header unit-gap">
+            <span class="section-tag">Unidad 3</span>
+            <h2 class="section-title">Arquitectura de Computadoras</h2>
+        </div>
+        <div class="careers-grid">
+            <div class="career-card">
+                <div class="career-icon">🧩</div>
+                <h3 class="career-title">3.1 Chipset</h3>
+                <ul class="sub-list">
+                    <li><strong>3.1.1</strong> Unidad Central de Procesamiento</li>
+                    <li><strong>3.1.2</strong> Controlador de bus</li>
+                    <li><strong>3.1.3</strong> Puertas de entrada salida E/S CD</li>
+                    <li><strong>3.1.4</strong> Controlador de interrupciones</li>
+                    <li><strong>3.1.5</strong> Controlador de acceso directo a memoria (DMA)</li>
+                    <li><strong>3.1.6</strong> Circuitos de temporización</li>
+                    <li><strong>3.1.7</strong> Circuitos de control</li>
+                    <li><strong>3.1.8</strong> Circuitos de video</li>
+                </ul>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">🖥</div>
+                <h3 class="career-title">3.2 Aplicaciones</h3>
+                <ul class="sub-list">
+                    <li><strong>3.2.1</strong> Entrada/Salida</li>
+                    <li><strong>3.2.2</strong> Almacenamiento</li>
+                    <li><strong>3.2.3</strong> Fuentes de alimentación</li>
+                </ul>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">🏢</div>
+                <h3 class="career-title">3.3 Ambientes de Servicio</h3>
+                <ul class="sub-list">
+                    <li><strong>3.3.1</strong> Negocios</li>
+                    <li><strong>3.3.2</strong> Industria</li>
+                    <li><strong>3.3.3</strong> Comercio electrónico</li>
+                </ul>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+        </div>
+        <div class="section-header unit-gap">
+            <span class="section-tag">Unidad 4</span>
+            <h2 class="section-title">Procesamiento Paralelo</h2>
+        </div>
+        <div class="careers-grid">
+            <div class="career-card">
+                <div class="career-icon">⚡</div>
+                <h3 class="career-title">4.1 Aspectos Básicos de la Computación Paralela</h3>
+                <p class="career-desc">Fundamentos de la computación paralela.</p>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">🧮</div>
+                <h3 class="career-title">4.2 Tipos de Computación Paralela</h3>
+                <ul class="sub-list">
+                    <li><strong>4.2.1</strong> Clasificación</li>
+                    <li><strong>4.2.2</strong> Arquitectura de computadores secuenciales</li>
+                    <li><strong>4.2.3</strong> Organización de direcciones de memoria</li>
+                </ul>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">🧷</div>
+                <h3 class="career-title">4.3 Sistema de Memoria Compartida (Multiprocesadores)</h3>
+                <ul class="sub-list">
+                    <li><strong>4.3.1</strong> Redes de interconexión dinámica (indirecta), medio compartido y conmutados</li>
+                </ul>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">🌐</div>
+                <h3 class="career-title">4.4 Sistema de Memoria Distribuida (Multicomputadores)</h3>
+                <ul class="sub-list">
+                    <li><strong>4.4.1</strong> Redes de interconexión estáticas</li>
+                </ul>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+            <div class="career-card">
+                <div class="career-icon">📚</div>
+                <h3 class="career-title">4.5 Casos para Estudio</h3>
+                <p class="career-desc">Casos de estudio de computación paralela.</p>
+                <span class="career-badge">Tema Principal</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REPORTES -->
+<section id="reportes" class="docs-section bg-white">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-tag">Documentos</span>
+            <h2 class="section-title">Reportes</h2>
+            <p class="section-sub">Consulta los reportes de la materia. Puedes visualizarlos aquí mismo o descargarlos.</p>
+        </div>
+        <div class="docs-toolbar">
+            <div class="search-box"><input type="search" id="buscar-reportes" placeholder="Buscar reporte..." aria-label="Buscar reporte"></div>
+            <span class="docs-count" id="count-reportes"></span>
+        </div>
+        <div class="docs-list" id="lista-reportes"></div>
+    </div>
+</section>
+
+<!-- TAREAS -->
+<section id="tareas" class="docs-section bg-gray">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-tag">Documentos</span>
+            <h2 class="section-title">Tareas</h2>
+            <p class="section-sub">Busca una tarea por nombre o número, visualízala o descárgala en PDF.</p>
+        </div>
+        <div class="docs-toolbar">
+            <div class="search-box"><input type="search" id="buscar-tareas" placeholder="Buscar tarea..." aria-label="Buscar tarea"></div>
+            <span class="docs-count" id="count-tareas"></span>
+        </div>
+        <div class="docs-list" id="lista-tareas"></div>
+    </div>
+</section>
+
+<!-- VISOR PDF -->
+<div class="pdf-modal" id="pdf-modal" onclick="if(event.target===this)closePdf()">
+    <div class="pdf-modal-box">
+        <div class="pdf-modal-head">
+            <h3 id="pdf-modal-title"></h3>
+            <a id="pdf-modal-download" href="#" download>⬇ Descargar</a>
+            <button type="button" onclick="closePdf()" aria-label="Cerrar">✕</button>
+        </div>
+        <iframe id="pdf-frame" title="Visor de PDF"></iframe>
+    </div>
+</div>
+
+<!-- CONTACTO / UBICACION -->
+<section id="contacto" class="location-section">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-tag">Contacto</span>
+            <h2 class="section-title">Información de la Clase</h2>
+            <p class="section-sub">Ubicación del campus y datos de contacto de la materia.</p>
+        </div>
+        <div class="location-grid">
+            <div style="border-radius:16px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.12); height:380px;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3595.4!2d-100.9965!3d25.4486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x868846b2e1f5a6b5%3A0x4b1c2e3f4a5b6c7d!2sInstituto%20Tecnol%C3%B3gico%20de%20Saltillo!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx"
+                    width="100%" height="380" style="border:0; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <div class="location-cards">
+                <div class="loc-card"><h3>📍 Ubicación</h3><p>Instituto Tecnológico de Saltillo<br>Blvd. V. Carranza #2400, Col. Tecnológico</p></div>
+                <div class="loc-card"><h3>📝 Materia</h3><p>Arquitectura de Computadoras<br>Proyecto Integrador - Unidad 1</p></div>
+                <div class="loc-card"><h3>🌐 Sitio Web Oficial ITS</h3><p><a href="https://saltillo.tecnm.mx/" target="_blank" style="color:var(--navy); font-weight:600;">saltillo.tecnm.mx</a></p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="footer-logos">
+                <img src="../IMG/tecnm.png" alt="TecNM" onerror="this.style.display='none'">
+                <img src="../IMG/escudo_2977c841a7.png" alt="ITS" onerror="this.style.display='none'">
+            </div>
+            <div class="footer-brand-text">
+                <h4>Instituto Tecnológico de Saltillo</h4>
+                <p>Tecnológico Nacional de México<br>Proyecto Académico de Arquitectura de Computadoras</p>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Secciones</h4>
+            <a href="#materia">La Materia</a>
+            <a href="#temario">Temario</a>
+            <a href="#reportes">Reportes</a>
+            <a href="#tareas">Tareas</a>
+            <a href="#contacto">Contacto y Ubicación</a>
+        </div>
+        <div class="footer-col">
+            <h4>Evaluación</h4>
+            <p>Página Web: 60%</p>
+            <p>Exámenes: 40%</p>
+        </div>
+        <div class="footer-col">
+            <h4>Institución</h4>
+            <p>Blvd. V. Carranza #2400</p>
+            <p>Col. Tecnológico, Saltillo, Coah.</p>
+            <a href="https://saltillo.tecnm.mx/" target="_blank">saltillo.tecnm.mx</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Instituto Tecnológico de Saltillo · Proyecto Escolar</p>
+        <p>TecNM · SEP</p>
+    </div>
+</footer>
+
+<script>
+    let cur = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots   = document.querySelectorAll('.hero-dot');
+
+    function goSlide(i) {
+        if(slides.length === 0) return;
+        slides[cur].classList.remove('active');
+        dots[cur].classList.remove('active');
+        cur = ((i % slides.length) + slides.length) % slides.length;
+        slides[cur].classList.add('active');
+        dots[cur].classList.add('active');
+    }
+
+    setInterval(() => goSlide((cur + 1) % slides.length), 5000);
+
+    window.addEventListener('scroll', () => {
+        document.querySelector('.main-header').style.boxShadow =
+            window.scrollY > 80
+            ? '0 4px 24px rgba(26,58,110,0.18)'
+            : '0 2px 20px rgba(26,58,110,0.10)';
+    });
+
+    /* ====== REPORTES Y TAREAS ======
+       Para agregar uno nuevo: copia el PDF a su carpeta y añade una línea aquí.
+       file  = nombre exacto del archivo PDF
+       title = nombre que se ve en la página                                  */
+    const REPORTES = [
+        { file: 'REPORTE1.pdf', title: 'Reporte 1' },
+        { file: 'REPORTE2.pdf', title: 'Reporte 2' },
+        { file: 'REPORTE4.pdf', title: 'Reporte 4' }
+    ];
+    const TAREAS = [
+        { file: 'TAREA1.pdf', title: 'Investigación de Procesadores' },
+        { file: 'TAREA2.pdf', title: 'Memorias RAM' },
+        { file: 'TAREA3.pdf', title: 'Gamas de Equipos de Cómputo' },
+        { file: 'TAREA4.pdf', title: 'Diseño de Equipos' },
+        { file: 'TAREA5.pdf', title: 'Cotización de Equipos' }
+    ];
+    const RUTA_REPORTES = '../PDF/REPORTES/';
+    const RUTA_TAREAS   = '../PDF/TAREAS/';
+
+    const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    function renderDocs(items, ruta, listId, countId, inputId, etiqueta) {
+        const q = norm(document.getElementById(inputId).value.trim());
+        const list = document.getElementById(listId);
+        const filtered = items.filter((d, i) => {
+            const num = String(i + 1);
+            return !q || norm(d.title).includes(q) || norm(d.file).includes(q) || norm(etiqueta + ' ' + num).includes(q);
+        });
+        document.getElementById(countId).textContent = filtered.length + ' de ' + items.length;
+        if (!filtered.length) {
+            list.innerHTML = '<p class="docs-empty">No se encontró ningún resultado.</p>';
+            return;
+        }
+        list.innerHTML = filtered.map(d => {
+            const url = ruta + encodeURIComponent(d.file);
+            const idx = items.indexOf(d);
+            const encabezado = etiqueta === 'Tarea' ? 'Tarea ' + (idx + 1) : 'Documento PDF';
+            return `<div class="doc-card">
+                <div class="doc-top">
+                    <div class="doc-icon">📄</div>
+                    <div>
+                        <div class="doc-num">${encabezado}</div>
+                        <div class="doc-title">${d.title}</div>
+                    </div>
+                </div>
+                <div class="doc-file">${d.file}</div>
+                <div class="doc-actions">
+                    <button type="button" class="btn-doc btn-view" onclick="openPdf('${url}', '${d.title.replace(/'/g, "\\'")}')">Ver</button>
+                    <a class="btn-doc btn-download" href="${url}" download="${d.file}">Descargar</a>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function openPdf(url, title) {
+        document.getElementById('pdf-modal-title').textContent = title;
+        document.getElementById('pdf-modal-download').href = url;
+        document.getElementById('pdf-frame').src = url;
+        document.getElementById('pdf-modal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closePdf() {
+        document.getElementById('pdf-modal').classList.remove('open');
+        document.getElementById('pdf-frame').src = 'about:blank';
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePdf(); });
+
+    const pintarReportes = () => renderDocs(REPORTES, RUTA_REPORTES, 'lista-reportes', 'count-reportes', 'buscar-reportes', 'Reporte');
+    const pintarTareas   = () => renderDocs(TAREAS, RUTA_TAREAS, 'lista-tareas', 'count-tareas', 'buscar-tareas', 'Tarea');
+    document.getElementById('buscar-reportes').addEventListener('input', pintarReportes);
+    document.getElementById('buscar-tareas').addEventListener('input', pintarTareas);
+    pintarReportes();
+    pintarTareas();
+</script>
+</body>
+</html>

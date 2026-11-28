@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Boilot - ITS Saltillo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #802434;
+            --navy: #1a3a6e;
+            --navy-dark: #0e2247;
+            --gold: #c9a227;
+            --white: #ffffff;
+            --gray-light: #f4f6fb;
+            --gray: #6b7280;
+            --text: #1e2532;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--gray-light); color: var(--text); }
+
+        /* BARRA VERDE */
+        .gov-green { background: #1b3a2a; padding: 7px 24px; display: flex; align-items: center; gap: 10px; }
+        .gov-green img { height: 30px; object-fit: contain; }
+
+        /* BARRA BLANCA */
+        .gov-white { background: #fff; border-bottom: 2px solid #dde3ef; padding: 10px 32px; display: flex; align-items: center; gap: 32px; }
+        .gov-white img { height: 52px; object-fit: contain; }
+
+        /* HEADER */
+        .main-header { background: var(--white); box-shadow: 0 2px 20px rgba(26,58,110,0.1); position: sticky; top: 0; z-index: 1000; }
+        .header-inner { max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 20px; }
+        .logo-group { display: flex; align-items: center; gap: 16px; }
+        .logo-group img { height: 64px; width: 64px; object-fit: contain; }
+        .logo-divider { width: 1px; height: 50px; background: #dde3ef; }
+        .header-titles h1 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 17px; line-height: 1.2; }
+        .header-titles p { color: var(--gray); font-size: 12px; margin-top: 3px; }
+        .header-seal { margin-left: auto; height: 60px; width: 60px; object-fit: contain; }
+
+        /* NAV */
+        .top-bar { background: var(--navy); padding: 10px 32px; display: flex; justify-content: space-between; align-items: center; }
+        .back-btn { background: var(--gold); color: var(--navy); border: none; padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .back-btn:hover { background: white; }
+        .breadcrumb { color: rgba(255,255,255,0.5); font-size: 12px; }
+
+        /* BANNER */
+        .banner {
+            background: linear-gradient(135deg, var(--maroon) 0%, #5a1825 60%, #3d1018 100%);
+            padding: 56px 32px; text-align: center; color: white;
+            position: relative; overflow: hidden;
+        }
+        .banner::before {
+            content: '🏛️'; position: absolute; font-size: 260px; opacity: 0.05;
+            right: 40px; top: 50%; transform: translateY(-50%);
+        }
+        .banner h1 { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 900; text-shadow: 0 2px 20px rgba(0,0,0,0.4); }
+        .banner p { font-size: 16px; opacity: 0.75; margin-top: 10px; }
+
+        /* CARRUSEL */
+        .carousel-section { background: white; padding: 60px 24px; }
+        .carousel-section h2 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 32px; text-align: center; margin-bottom: 8px; }
+        .carousel-sub { text-align: center; color: var(--gray); font-size: 15px; margin-bottom: 40px; }
+
+        .carousel-wrapper { position: relative; max-width: 900px; margin: 0 auto; }
+        .carousel-track { position: relative; height: 460px; overflow: hidden; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+
+        .c-slide {
+            position: absolute; inset: 0;
+            opacity: 0; transition: opacity 0.8s ease-in-out;
+            cursor: pointer; text-decoration: none;
+        }
+        .c-slide.active { opacity: 1; }
+        .c-slide img {
+            width: 100%; height: 100%;
+            object-fit: cover; display: block;
+        }
+        .c-slide-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(14,34,71,0.85) 0%, rgba(14,34,71,0.2) 50%, transparent 100%);
+        }
+        .c-slide-label {
+            position: absolute; bottom: 32px; left: 36px; right: 36px;
+            color: white; z-index: 2;
+        }
+        .c-slide-label .c-tag {
+            display: inline-block; background: var(--gold); color: var(--navy-dark);
+            padding: 5px 14px; border-radius: 20px; font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+        }
+        .c-slide-label h3 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+        .c-slide-label p { font-size: 14px; opacity: 0.8; margin-top: 6px; }
+        .c-slide-label .c-cta {
+            display: inline-block; margin-top: 14px;
+            background: white; color: var(--navy);
+            padding: 8px 22px; border-radius: 30px;
+            font-size: 13px; font-weight: 600;
+            transition: all 0.2s;
+        }
+        .c-slide:hover .c-cta { background: var(--gold); }
+
+        /* Arrows */
+        .c-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35);
+            backdrop-filter: blur(8px); color: white; font-size: 32px;
+            width: 50px; height: 50px; border-radius: 50%;
+            cursor: pointer; z-index: 10;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s; border: none; padding-bottom: 2px;
+        }
+        .c-arrow:hover { background: var(--gold); color: var(--navy); }
+        .c-arrow-left  { left: -24px; }
+        .c-arrow-right { right: -24px; }
+
+        /* Dots */
+        .c-dots { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
+        .c-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: #dde3ef; cursor: pointer; transition: all 0.3s; border: none;
+        }
+        .c-dot.active { background: var(--maroon); width: 28px; border-radius: 5px; }
+
+        /* CARDS GRID */
+        .cards-section { padding: 60px 24px; max-width: 1200px; margin: 0 auto; }
+        .cards-section h2 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 32px; margin-bottom: 8px; }
+        .cards-sub { color: var(--gray); font-size: 15px; margin-bottom: 40px; }
+
+        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .place-card {
+            background: white; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s; text-decoration: none; color: var(--text);
+            display: flex; flex-direction: column;
+        }
+        .place-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(26,58,110,0.16); }
+        .place-card-img {
+            height: 200px; background: var(--gray-light);
+            overflow: hidden; position: relative;
+        }
+        .place-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .place-card:hover .place-card-img img { transform: scale(1.06); }
+        .place-card-img .card-badge {
+            position: absolute; top: 14px; left: 14px;
+            background: var(--maroon); color: white;
+            padding: 4px 12px; border-radius: 20px;
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+        }
+        .place-card-body { padding: 22px; flex: 1; }
+        .place-card-body h3 { font-size: 17px; color: var(--navy); font-weight: 600; margin-bottom: 8px; }
+        .place-card-body p { color: var(--gray); font-size: 13px; line-height: 1.7; }
+        .place-card-footer {
+            padding: 14px 22px; border-top: 1px solid #f0f0f0;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .card-link-label { font-size: 13px; color: var(--maroon); font-weight: 600; }
+        .card-arrow { font-size: 18px; color: var(--gold); }
+
+        /* FOOTER */
+        .main-footer { background: #0e1a2e; color: white; padding: 32px 24px; text-align: center; margin-top: 0; font-size: 13px; opacity: 0.9; }
+
+        @media (max-width: 900px) {
+            .cards-grid { grid-template-columns: 1fr; }
+            .c-arrow-left { left: 8px; }
+            .c-arrow-right { right: 8px; }
+            .banner h1 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- BARRA VERDE -->
+<div class="gov-green">
+    <img src="https://www.gob.mx/resources/img/logo_gob_mx.png?pfdrid_c=false&uid=ed6800d2-1df3-4ab2-92af-e39058183d8e" alt="Gobierno de México">
+</div>
+
+<!-- BARRA BLANCA -->
+<div class="gov-white">
+    <img src="https://www.gob.mx/resources/img/logo_gob_mx.png?pfdrid_c=false&uid=ed6800d2-1df3-4ab2-92af-e39058183d8e" alt="Gobierno de México">
+    <img src="https://th.bing.com/th/id/OIP.YuLK9tq5fs_t4Ogwm1Sd8QHaCT?w=346&h=108&c=7&r=0&o=7&pid=1.7&rm=3" alt="SEP / Educación">
+    <img src="/P.W Investigacion/IMG/tecnm.png" alt="Tecnológico Nacional de México">
+    <img src="/P.W Investigacion/IMG/escudo_2977c841a7.png" alt="Instituto Tecnológico Saltillo">
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="header-inner">
+        <div class="logo-group">
+            <img src="/P.W Investigacion/IMG/tecnm.png" alt="TecNM" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div style="display:none; width:64px; height:64px; background:var(--navy); border-radius:50%; align-items:center; justify-content:center; color:white; font-weight:900; font-size:18px;">TM</div>
+        </div>
+        <div class="logo-divider"></div>
+        <div class="header-titles">
+            <h1>Instituto Tecnológico de Saltillo</h1>
+            <p>Tecnológico Nacional de México · Secretaría de Educación Pública</p>
+        </div>
+        <img src="/P.W Investigacion/IMG/escudo_2977c841a7.png" alt="Escudo ITS" class="header-seal" onerror="this.style.display='none'">
+    </div>
+</header>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <button class="back-btn" onclick="location.href='/P.W Investigacion/HTML/index.html'">← Regresar al Inicio</button>
+    <div class="breadcrumb">Inicio · Campus Boilot</div>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+    <h1>Campus Boilot</h1>
+    <p>Instituto Tecnológico de Saltillo · Explora nuestras instalaciones</p>
+</div>
+
+<!-- CARRUSEL -->
+<section class="carousel-section">
+    <h2>Recorrido por el Campus</h2>
+    <p class="carousel-sub">Haz clic en cada sección para explorarla</p>
+
+    <div class="carousel-wrapper">
+        <div class="carousel-track">
+
+            <!-- Slide 1 - Sistemas -->
+            <a href="/P.W Investigacion/HTML/HTML SISTEMAS/Sistemas.html" class="c-slide active">
+                <img src="/P.W Investigacion/HTML/Sistemas/01.jpg" alt="Sistemas y Computación">
+                <div class="c-slide-overlay"></div>
+                <div class="c-slide-label">
+                    <span class="c-tag">Departamento</span>
+                    <h3>Sistemas y Computación</h3>
+                    <p>Aulas, laboratorios y espacios de la carrera de Sistemas Computacionales</p>
+                    <span class="c-cta">Explorar →</span>
+                </div>
+            </a>
+
+            <!-- Slide 2 - Centro de Cómputo -->
+            <a href="/P.W Investigacion/HTML/HTML SISTEMAS/Centro Computo.html" class="c-slide">
+                <img src="/P.W Investigacion/HTML/Centro Computo/01.jpg" alt="Centro de Cómputo">
+                <div class="c-slide-overlay"></div>
+                <div class="c-slide-label">
+                    <span class="c-tag">Instalaciones</span>
+                    <h3>Centro de Cómputo</h3>
+                    <p>Equipos de alto rendimiento y software especializado al servicio de los estudiantes</p>
+                    <span class="c-cta">Explorar →</span>
+                </div>
+            </a>
+
+            <!-- Slide 3 - Cafetería -->
+            <a href="/P.W Investigacion/HTML/HTML SISTEMAS/Cafeteria de Sistemas.html" class="c-slide">
+                <img src="/P.W Investigacion/HTML/Cafeteria de Sistemas/01.jpg" alt="Cafetería de Sistemas">
+                <div class="c-slide-overlay"></div>
+                <div class="c-slide-label">
+                    <span class="c-tag">Servicios</span>
+                    <h3>Cafetería de Sistemas</h3>
+                    <p>Espacio de convivencia y alimentación para la comunidad del campus</p>
+                    <span class="c-cta">Explorar →</span>
+                </div>
+            </a>
+
+        </div>
+
+        <button class="c-arrow c-arrow-left"  onclick="goSlide((cur - 1 + 3) % 3)">&#8249;</button>
+        <button class="c-arrow c-arrow-right" onclick="goSlide((cur + 1) % 3)">&#8250;</button>
+    </div>
+
+    <div class="c-dots">
+        <button class="c-dot active" onclick="goSlide(0)"></button>
+        <button class="c-dot" onclick="goSlide(1)"></button>
+        <button class="c-dot" onclick="goSlide(2)"></button>
+    </div>
+</section>
+
+<!-- CARDS -->
+<section class="cards-section">
+    <h2>Secciones del Campus</h2>
+    <p class="cards-sub">Selecciona una sección para ver su galería e información completa</p>
+
+    <div class="cards-grid">
+
+        <a href="/P.W Investigacion/HTML/HTML SISTEMAS/Sistemas.html" class="place-card">
+            <div class="place-card-img">
+                <img src="/P.W Investigacion/HTML/Sistemas/01.jpg" alt="Sistemas y Computación">
+                <span class="card-badge">Departamento</span>
+            </div>
+            <div class="place-card-body">
+                <h3>Sistemas y Computación</h3>
+                <p>Instalaciones del departamento de Ingeniería en Sistemas Computacionales: aulas, laboratorios de especialidad, cubículos docentes y área de estudio.</p>
+            </div>
+            <div class="place-card-footer">
+                <span class="card-link-label">Ver galería completa</span>
+                <span class="card-arrow">→</span>
+            </div>
+        </a>
+
+        <a href="/P.W Investigacion/HTML/HTML SISTEMAS/Centro Computo.html" class="place-card">
+            <div class="place-card-img">
+                <img src="/P.W Investigacion/HTML/Centro Computo/01.jpg" alt="Centro de Cómputo">
+                <span class="card-badge">Instalaciones</span>
+            </div>
+            <div class="place-card-body">
+                <h3>Centro de Cómputo</h3>
+                <p>Centro equipado con computadoras de alto rendimiento para prácticas de programación, redes, bases de datos y simulación de proyectos académicos.</p>
+            </div>
+            <div class="place-card-footer">
+                <span class="card-link-label">Ver galería completa</span>
+                <span class="card-arrow">→</span>
+            </div>
+        </a>
+
+        <a href="/P.W Investigacion/HTML/HTML SISTEMAS/Cafeteria de Sistemas.html" class="place-card">
+            <div class="place-card-img">
+                <img src="/P.W Investigacion/HTML/Cafeteria de Sistemas/01.jpg" alt="Cafetería de Sistemas">
+                <span class="card-badge">Servicios</span>
+            </div>
+            <div class="place-card-body">
+                <h3>Cafetería de Sistemas</h3>
+                <p>Espacio de alimentación y convivencia para estudiantes y docentes del campus Boilot, disponible durante el horario de clases.</p>
+            </div>
+            <div class="place-card-footer">
+                <span class="card-link-label">Ver galería completa</span>
+                <span class="card-arrow">→</span>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<div class="main-footer">
+    <p>© 2026 Instituto Tecnológico de Saltillo · Tecnológico Nacional de México · Secretaría de Educación Pública · Gobierno de México</p>
+</div>
+
+<script>
+    let cur = 0;
+    const slides = document.querySelectorAll('.c-slide');
+    const dots   = document.querySelectorAll('.c-dot');
+
+    function goSlide(i) {
+        slides[cur].classList.remove('active');
+        dots[cur].classList.remove('active');
+        cur = ((i % slides.length) + slides.length) % slides.length;
+        slides[cur].classList.add('active');
+        dots[cur].classList.add('active');
+    }
+
+    setInterval(() => goSlide((cur + 1) % slides.length), 4000);
+</script>
+</body>
+</html>
