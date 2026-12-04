@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arquitectura de Computadoras - ITS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --navy: #1a3a6e;
@@ -15,9 +15,12 @@
             --gray-light: #f4f6fb;
             --gray: #6b7280;
             --text: #1e2532;
+            --line: #dde3ef;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 130px; }
 
         body {
             font-family: 'DM Sans', sans-serif;
@@ -30,9 +33,6 @@
         .main-header {
             background: var(--white);
             box-shadow: 0 2px 20px rgba(26,58,110,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
         }
         .header-inner {
             max-width: 1200px;
@@ -44,7 +44,7 @@
         }
         .logo-group { display: flex; align-items: center; gap: 16px; }
         .logo-group img { height: 64px; width: 64px; object-fit: contain; }
-        .logo-divider { width: 1px; height: 50px; background: #dde3ef; }
+        .logo-divider { width: 1px; height: 50px; background: var(--line); }
         .header-titles h1 {
             font-family: 'Playfair Display', serif;
             color: var(--navy);
@@ -54,14 +54,15 @@
         .header-titles p { color: var(--gray); font-size: 12px; margin-top: 3px; }
         .header-seal { margin-left: auto; height: 60px; width: 60px; object-fit: contain; }
 
-        /* NAV */
-        .main-nav { background: var(--navy); border-top: 3px solid var(--gold); }
-        .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-        .nav-menu { display: flex; list-style: none; justify-content: flex-start; gap: 20px; }
+        /* NAV (fija al hacer scroll) */
+        .main-nav { background: var(--navy); border-top: 3px solid var(--gold); position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 18px rgba(14,34,71,0.25); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; }
+        .nav-toggle { display: none; background: none; border: 0; color: #fff; font-size: 24px; padding: 10px 4px; cursor: pointer; }
+        .nav-menu { display: flex; list-style: none; flex-wrap: wrap; gap: 2px; }
         .nav-item { position: relative; text-align: center; }
         .nav-link {
             display: block;
-            padding: 14px 24px;
+            padding: 14px 15px;
             color: rgba(255,255,255,0.88);
             text-decoration: none;
             font-size: 12px;
@@ -72,8 +73,7 @@
         }
         .nav-link:hover, .nav-item.active .nav-link { color: var(--navy); background: var(--gold); }
 
-        
-        html { scroll-behavior: smooth; }
+        /* CARRUSEL */
         .hero { position: relative; height: 540px; overflow: hidden; background: #fff; }
         .hero-slide {
             position: absolute; inset: 0;
@@ -89,8 +89,6 @@
             object-position: center;
             background: #fff;
         }
-
-        /* Arrows */
         .hero-arrow {
             position: absolute; top: 50%; transform: translateY(-50%);
             background: rgba(0,0,0,0.25);
@@ -107,8 +105,6 @@
         .hero-arrow:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
         .hero-arrow-left  { left: 24px; }
         .hero-arrow-right { right: 24px; }
-
-    
         .hero-dots {
             position: absolute; bottom: 18px; left: 50%;
             transform: translateX(-50%);
@@ -122,7 +118,7 @@
         }
         .hero-dot.active { background: var(--gold); width: 28px; border-radius: 5px; }
 
-        /* EVALUACION */ 
+        /* LA MATERIA */
         .about-section { padding: 80px 24px; background: var(--white); }
         .about-inner {
             max-width: 1200px; margin: 0 auto;
@@ -142,16 +138,7 @@
             content: ''; position: absolute; inset: 0;
             background: radial-gradient(circle at 70% 30%, rgba(201,162,39,0.2) 0%, transparent 60%);
         }
-        .about-building-img {
-            width: 200px;
-            height: 200px;
-            object-fit: cover;
-            position: relative;
-            z-index: 1;
-            filter: none;
-            opacity: 1;
-            border-radius: 10px;
-        }
+        .about-building-img { width: 200px; height: 200px; object-fit: cover; position: relative; z-index: 1; border-radius: 10px; }
         .about-img-label { position: relative; z-index: 1; margin-top: 20px; }
         .about-img-label h3 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 6px; }
         .about-img-label p { font-size: 13px; opacity: 0.75; }
@@ -161,27 +148,17 @@
             border-radius: 12px; padding: 10px 16px;
             font-weight: 700; font-size: 13px; z-index: 2; text-align: center;
         }
-        .about-text h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 36px; color: var(--navy);
-            margin-bottom: 20px; line-height: 1.2;
-        }
+        .about-text h2 { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--navy); margin-bottom: 20px; line-height: 1.2; }
         .about-text p { color: var(--gray); line-height: 1.85; margin-bottom: 18px; font-size: 15px; }
         .about-text p strong { color: var(--navy); font-weight: 600; }
-        .about-stats {
-            display: grid; grid-template-columns: repeat(2, 1fr);
-            gap: 16px; margin-top: 30px;
-        }
-        .stat-box {
-            background: var(--gray-light); border-radius: 12px;
-            padding: 20px 16px; text-align: center;
-            border-left: 3px solid var(--gold);
-        }
-        .stat-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 28px; color: var(--navy); font-weight: 900; display: block;
-        }
+        .about-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px; }
+        .stat-box { background: var(--gray-light); border-radius: 12px; padding: 20px 16px; text-align: center; border-left: 3px solid var(--gold); }
+        .stat-number { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--navy); font-weight: 900; display: block; }
         .stat-label { font-size: 12px; color: var(--gray); margin-top: 4px; }
+        .quick-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+        .quick-stats div { background: var(--navy); color: #fff; border-radius: 12px; padding: 14px 8px; text-align: center; }
+        .quick-stats b { display: block; font-family: 'Playfair Display', serif; font-size: 24px; color: var(--gold-light); }
+        .quick-stats span { font-size: 11px; opacity: .85; }
 
         /* TEMARIO */
         .edu-section { padding: 80px 24px; background: var(--gray-light); }
@@ -193,13 +170,14 @@
             letter-spacing: 1.2px; margin-bottom: 12px;
         }
         .section-title { font-family: 'Playfair Display', serif; font-size: 38px; color: var(--navy); margin-bottom: 14px; }
-        .section-sub { color: var(--gray); font-size: 16px; max-width: 580px; line-height: 1.7; }
+        .section-sub { color: var(--gray); font-size: 16px; max-width: 640px; line-height: 1.7; }
         .section-header { margin-bottom: 48px; }
         .careers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
         .career-card {
             background: var(--white); border-radius: 14px; padding: 28px 24px;
             box-shadow: 0 2px 12px rgba(26,58,110,0.07);
             transition: all 0.3s; border-left: 4px solid var(--gold);
+            display: flex; flex-direction: column;
         }
         .career-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(26,58,110,0.14); }
         .career-icon {
@@ -209,18 +187,146 @@
         }
         .career-title { font-size: 16px; color: var(--navy); font-weight: 600; margin-bottom: 10px; }
         .career-desc { font-size: 13px; color: var(--gray); margin-bottom: 12px; line-height: 1.5; }
+        .career-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; }
         .career-badge {
             display: inline-block; background: var(--gold); color: var(--navy-dark);
             padding: 4px 12px; border-radius: 20px;
             font-size: 10px; font-weight: 700; text-transform: uppercase;
         }
-
+        .goto {
+            background: none; border: 0; font: inherit; font-size: 12px; font-weight: 700;
+            color: var(--navy); cursor: pointer; padding: 4px 0; border-bottom: 2px solid transparent;
+        }
+        .goto:hover { border-bottom-color: var(--gold); }
         .unit-gap { margin-top: 72px; }
         .sub-list { list-style: none; margin: 0 0 14px; padding: 0; }
         .sub-list li { font-size: 13px; color: var(--gray); padding: 6px 0 6px 16px; position: relative; line-height: 1.45; border-bottom: 1px dashed #e5e9f2; }
         .sub-list li:last-child { border-bottom: none; }
         .sub-list li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
         .sub-list li strong { color: var(--navy); font-weight: 600; margin-right: 4px; }
+
+        /* CONTENIDO DESARROLLADO */
+        .content-section { padding: 80px 24px; background: var(--white); }
+        .content-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 26px; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tab {
+            font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+            padding: 11px 18px; border-radius: 30px; border: 2px solid var(--line);
+            background: var(--white); color: var(--navy); transition: all .2s;
+        }
+        .tab:hover { border-color: var(--gold); }
+        .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+        .tab small { display: block; font-weight: 400; font-size: 10px; opacity: .75; }
+        .content-toolbar .search-box { margin-left: auto; }
+        .unit-pane { display: none; }
+        .unit-pane.active { display: block; }
+        .searching .unit-pane { display: block; }
+        .searching .unit-pane + .unit-pane { margin-top: 30px; }
+        .unit-head {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 18px; justify-content: space-between;
+            background: linear-gradient(135deg, var(--navy) 0%, #2c5282 100%); color: #fff;
+            border-radius: 16px; padding: 24px 28px; margin-bottom: 18px; position: relative; overflow: hidden;
+        }
+        .unit-head::after { content: ''; position: absolute; right: -40px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(201,162,39,.35), transparent 65%); }
+        .unit-head h3 { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 4px; }
+        .unit-head p { font-size: 14px; opacity: .85; max-width: 720px; line-height: 1.6; }
+        .unit-head .kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--gold-light); font-weight: 700; }
+        .unit-head .btn-doc { flex: 0 0 auto; position: relative; z-index: 1; }
+        .btn-gold { background: var(--gold); color: var(--navy-dark); border: 2px solid var(--gold); }
+        .btn-gold:hover { background: #fff; border-color: #fff; }
+        .unit-controls { display: flex; justify-content: flex-end; gap: 14px; margin-bottom: 10px; }
+        .link-btn { background: none; border: 0; font: inherit; font-size: 12px; color: var(--gray); cursor: pointer; text-decoration: underline; }
+        .link-btn:hover { color: var(--navy); }
+
+        details.topic { border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; background: var(--white); overflow: hidden; transition: box-shadow .2s; }
+        details.topic[open] { box-shadow: 0 10px 30px rgba(26,58,110,0.10); border-color: #c8d3e8; }
+        details.topic > summary {
+            list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px;
+            padding: 16px 20px; font-weight: 600; color: var(--navy); font-size: 16px;
+        }
+        details.topic > summary::-webkit-details-marker { display: none; }
+        details.topic > summary:hover { background: var(--gray-light); }
+        .t-num { flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--gold); color: var(--navy-dark); padding: 4px 9px; border-radius: 8px; }
+        .t-title { flex: 1; }
+        .t-chev { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--gray-light); display: grid; place-items: center; transition: transform .25s; font-size: 14px; }
+        details.topic[open] .t-chev { transform: rotate(180deg); background: var(--navy); color: #fff; }
+        .t-body { padding: 4px 24px 24px 24px; border-top: 1px solid var(--line); color: #374151; font-size: 15px; line-height: 1.75; }
+        .t-body > * + * { margin-top: 14px; }
+        .t-body h4 { color: var(--navy); font-size: 15px; margin-top: 22px; display: flex; align-items: center; gap: 8px; }
+        .t-body h4::before { content: ''; width: 4px; height: 16px; background: var(--gold); border-radius: 2px; }
+        .t-body p:first-child { margin-top: 18px; }
+        .t-body ul, .t-body ol { padding-left: 22px; }
+        .t-body li + li { margin-top: 5px; }
+        .t-body li::marker { color: var(--gold); font-weight: 700; }
+        .t-body strong { color: var(--navy); }
+        .t-body code, .code { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+        .t-body code { background: #eef2fa; color: var(--navy); padding: 1px 6px; border-radius: 5px; }
+        .code { display: block; background: var(--navy-dark); color: #dbe6ff; padding: 14px 18px; border-radius: 10px; line-height: 1.6; white-space: pre; overflow-x: auto; }
+        .code .c { color: #8ea7da; }
+        .keybox { background: #fff8e1; border-left: 4px solid var(--gold); border-radius: 10px; padding: 14px 18px; font-size: 14px; }
+        .keybox b { color: var(--navy-dark); }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .mini-card { background: var(--gray-light); border-radius: 12px; padding: 16px 18px; border-top: 3px solid var(--navy); }
+        .mini-card.good { border-top-color: #2f9e6e; }
+        .mini-card.bad  { border-top-color: #c0392b; }
+        .mini-card h5 { color: var(--navy); font-size: 14px; margin-bottom: 6px; }
+        .mini-card ul { padding-left: 18px; font-size: 14px; }
+        .mini-card p { font-size: 14px; }
+        .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; border-radius: 10px; overflow: hidden; }
+        table.tbl th { background: var(--navy); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; font-size: 13px; }
+        table.tbl td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        table.tbl tr:nth-child(even) td { background: #f8fafd; }
+        .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+        .no-results { display: none; text-align: center; color: var(--gray); padding: 40px 0; }
+
+        /* Diagramas simples */
+        .diagram { background: var(--gray-light); border-radius: 12px; padding: 18px; border: 1px dashed #c8d3e8; }
+        .diagram .cap { font-size: 12px; color: var(--gray); text-align: center; margin-top: 10px; }
+        .flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+        .flow .bx { background: var(--navy); color: #fff; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600; text-align: center; min-width: 90px; }
+        .flow .bx.alt { background: var(--gold); color: var(--navy-dark); }
+        .flow .bx.soft { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+        .flow .ar { color: var(--gold); font-weight: 700; font-size: 20px; }
+        .pyramid { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .pyramid div { background: var(--navy); color: #fff; text-align: center; padding: 7px 0; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .pyramid div span { font-weight: 400; opacity: .75; font-size: 11px; margin-left: 6px; }
+        .pipe { border-collapse: separate; border-spacing: 4px; margin: 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+        .pipe th { color: var(--gray); font-weight: 400; padding: 0 6px; }
+        .pipe td { width: 54px; height: 30px; text-align: center; border-radius: 6px; }
+        .s0 { background: #b3e8fc; } .s1 { background: #5fcdf7; } .s2 { background: #3d74ff; color: #fff; } .s3 { background: var(--navy); color: #fff; } .s4 { background: var(--gold); }
+        .busd { display: grid; gap: 6px; }
+        .busd .row { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 10px; font-size: 13px; }
+        .busd .bar { height: 26px; border-radius: 6px; color: #fff; font-size: 12px; display: flex; align-items: center; padding: 0 12px; font-weight: 600; }
+
+        /* HARDWARE (memorias / gamas / procesadores) */
+        .hw-section { padding: 80px 24px; background: var(--gray-light); }
+        .hw-block + .hw-block { margin-top: 56px; }
+        .hw-block > h3 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 26px; margin-bottom: 8px; }
+        .hw-block > p.lead { color: var(--gray); max-width: 760px; line-height: 1.7; margin-bottom: 22px; }
+        .ram-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .ram-card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 2px 12px rgba(26,58,110,0.07); }
+        .ram-card .ic { font-size: 26px; }
+        .ram-card h4 { color: var(--navy); margin: 8px 0 6px; font-size: 15px; }
+        .ram-card p { color: var(--gray); font-size: 13px; line-height: 1.6; }
+        .gama-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .gama { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 2px 12px rgba(26,58,110,0.07); border-top: 5px solid; }
+        .gama.baja { border-top-color: #7aa2d6; } .gama.media { border-top-color: var(--navy); } .gama.alta { border-top-color: var(--gold); }
+        .gama h4 { color: var(--navy); font-size: 18px; margin-bottom: 6px; }
+        .gama p { color: var(--gray); font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
+        .gama ul { list-style: none; font-size: 13px; }
+        .gama li { padding: 7px 0; border-bottom: 1px dashed #e5e9f2; color: #374151; }
+        .gama li b { color: var(--navy); display: inline-block; min-width: 110px; }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .chip { font: inherit; font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 20px; border: 2px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; }
+        .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+        .chip.sep { margin-left: 10px; }
+        .gtag { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 3px 9px; border-radius: 12px; }
+        .gtag.baja { background: #dde8f7; color: var(--navy); } .gtag.media { background: var(--navy); color: #fff; } .gtag.alta { background: var(--gold); color: var(--navy-dark); }
+        .brand { font-weight: 700; } .brand.intel { color: #0068b5; } .brand.amd { color: #c0392b; }
+        .bar-mini { height: 6px; background: #e5e9f2; border-radius: 4px; margin-top: 5px; overflow: hidden; }
+        .bar-mini i { display: block; height: 100%; background: linear-gradient(90deg, var(--navy), var(--gold)); }
 
         /* UBICACION */
         .location-section { padding: 80px 24px; background: var(--white); }
@@ -230,7 +336,7 @@
         .loc-card h3 { color: var(--navy); font-size: 16px; font-weight: 600; margin-bottom: 10px; }
         .loc-card p { color: var(--gray); font-size: 14px; line-height: 1.7; }
 
-        /* REPORTES Y TAREAS */
+        /* DOCUMENTOS (presentaciones, reportes, tareas) */
         .docs-section { padding: 80px 24px; }
         .docs-section.bg-white { background: var(--white); }
         .docs-section.bg-gray { background: var(--gray-light); }
@@ -238,7 +344,7 @@
         .search-box { position: relative; flex: 1 1 280px; max-width: 460px; }
         .search-box input {
             width: 100%; padding: 13px 18px 13px 44px;
-            border: 2px solid #dde3ef; border-radius: 30px;
+            border: 2px solid var(--line); border-radius: 30px;
             font-family: inherit; font-size: 14px; color: var(--text);
             background: var(--white); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
         }
@@ -252,6 +358,7 @@
             border-left: 4px solid var(--gold); transition: all 0.3s;
             display: flex; flex-direction: column; gap: 10px;
         }
+        .bg-white .doc-card { background: var(--gray-light); }
         .doc-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(26,58,110,0.14); }
         .doc-top { display: flex; align-items: center; gap: 14px; }
         .doc-icon {
@@ -260,8 +367,9 @@
         }
         .doc-num { font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
         .doc-title { font-size: 16px; color: var(--navy); font-weight: 600; line-height: 1.3; }
-        .doc-file { font-size: 12px; color: var(--gray); }
-        .doc-actions { display: flex; gap: 10px; margin-top: 8px; }
+        .doc-desc { font-size: 13px; color: var(--gray); line-height: 1.55; }
+        .doc-file { font-size: 12px; color: var(--gray); word-break: break-all; }
+        .doc-actions { display: flex; gap: 10px; margin-top: auto; padding-top: 8px; }
         .btn-doc {
             flex: 1; text-align: center; padding: 10px 14px; border-radius: 8px;
             font-family: inherit; font-size: 12px; font-weight: 600; text-transform: uppercase;
@@ -273,29 +381,34 @@
         .btn-download:hover { background: var(--navy); color: white; }
         .docs-empty { grid-column: 1 / -1; text-align: center; color: var(--gray); padding: 40px 0; font-size: 15px; }
 
-        /* VISOR PDF */
+        /* VISOR */
         .pdf-modal {
             position: fixed; inset: 0; background: rgba(14,34,71,0.88);
             display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px;
         }
         .pdf-modal.open { display: flex; }
         .pdf-modal-box {
-            background: var(--white); border-radius: 14px; width: min(1100px, 100%); height: 92vh;
+            background: var(--white); border-radius: 14px; width: min(1200px, 100%); height: 92vh;
             display: flex; flex-direction: column; overflow: hidden;
         }
         .pdf-modal-head {
             background: var(--navy); color: white; padding: 12px 20px;
-            display: flex; align-items: center; gap: 14px; border-bottom: 3px solid var(--gold);
+            display: flex; align-items: center; gap: 10px; border-bottom: 3px solid var(--gold);
         }
         .pdf-modal-head h3 { font-family: 'Playfair Display', serif; font-size: 16px; flex: 1; }
         .pdf-modal-head a, .pdf-modal-head button {
             background: var(--gold); color: var(--navy-dark); border: none; border-radius: 8px;
             padding: 8px 14px; font-family: inherit; font-size: 12px; font-weight: 700;
-            text-decoration: none; cursor: pointer;
+            text-decoration: none; cursor: pointer; white-space: nowrap;
         }
+        .pdf-modal-head a.secondary { background: rgba(255,255,255,0.15); color: #fff; }
         .pdf-modal-head button { background: rgba(255,255,255,0.15); color: white; font-size: 16px; line-height: 1; }
         .pdf-modal-head button:hover { background: #c0392b; }
-        .pdf-modal iframe { flex: 1; width: 100%; border: 0; }
+        .pdf-modal iframe { flex: 1; width: 100%; border: 0; background: #525659; }
+
+        /* VOLVER ARRIBA */
+        .to-top { position: fixed; right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--gold); color: var(--navy-dark); font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.2); opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 1500; }
+        .to-top.show { opacity: 1; pointer-events: auto; }
 
         /* FOOTER */
         .main-footer { background: #0e1a2e; color: white; padding: 60px 24px 30px; }
@@ -315,15 +428,26 @@
         .footer-col a:hover { color: var(--gold); }
         .footer-bottom { max-width: 1200px; margin: 30px auto 0; display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,0.35); font-size: 12px; }
 
+        @media (max-width: 1000px) {
+            .ram-grid, .grid4 { grid-template-columns: repeat(2, 1fr); }
+            .gama-grid, .grid3 { grid-template-columns: 1fr 1fr; }
+        }
         @media (max-width: 900px) {
-            .about-inner, .location-grid { grid-template-columns: 1fr; }
+            .about-inner, .location-grid, .two-col { grid-template-columns: 1fr; }
             .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-toggle { display: block; }
+            .nav-menu { display: none; flex-direction: column; width: 100%; padding-bottom: 8px; }
+            .nav-menu.open { display: flex; }
+            .nav-inner { flex-wrap: wrap; }
+            .nav-link { text-align: left; }
+            .content-toolbar .search-box { margin-left: 0; }
         }
         @media (max-width: 600px) {
-            .nav-menu { flex-wrap: wrap; }
-            .nav-item { flex: 0 0 50%; }
-            .footer-grid { grid-template-columns: 1fr; }
-            .about-stats { grid-template-columns: 1fr; }
+            .footer-grid, .gama-grid, .grid3, .ram-grid, .grid4 { grid-template-columns: 1fr; }
+            .about-stats, .quick-stats { grid-template-columns: 1fr 1fr; }
+            .hero { height: 300px; }
+            .section-title { font-size: 30px; }
+            .t-body { padding: 4px 16px 20px; }
         }
     </style>
 </head>
@@ -335,18 +459,18 @@
 </div>
 
 <!-- BARRA BLANCA LOGOS -->
-<div style="background:#ffffff; border-bottom:2px solid #dde3ef; padding:10px 32px; display:flex; align-items:center; gap:32px;">
+<div style="background:#ffffff; border-bottom:2px solid #dde3ef; padding:10px 32px; display:flex; align-items:center; gap:32px; flex-wrap:wrap;">
     <img src="https://www.gob.mx/resources/img/logo_gob_mx.png?pfdrid_c=false&uid=ed6800d2-1df3-4ab2-92af-e39058183d8e" alt="Gobierno de México" style="height:52px; object-fit:contain;">
     <img src="https://th.bing.com/th/id/OIP.YuLK9tq5fs_t4Ogwm1Sd8QHaCT?w=346&h=108&c=7&r=0&o=7&pid=1.7&rm=3" alt="SEP / Educación" style="height:52px; object-fit:contain;">
-    <img src="IMG/tecnm.png" alt="Tecnológico Nacional de México" style="height:52px; object-fit:contain;">
-    <img src="IMG/escudo_2977c841a7.png" alt="Instituto Tecnológico Saltillo" style="height:52px; object-fit:contain;">
+    <img src="../IMG/tecnm.png" alt="Tecnológico Nacional de México" style="height:52px; object-fit:contain;">
+    <img src="../IMG/escudo_2977c841a7.png" alt="Instituto Tecnológico Saltillo" style="height:52px; object-fit:contain;">
 </div>
 
 <!-- HEADER -->
 <header class="main-header">
     <div class="header-inner">
         <div class="logo-group">
-            <img src="IMG/tecnm.png" alt="TecNM" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="../IMG/tecnm.png" alt="TecNM" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div style="display:none; width:64px; height:64px; background:var(--navy); border-radius:50%; align-items:center; justify-content:center; color:white; font-weight:900; font-size:18px;">TM</div>
         </div>
         <div class="logo-divider"></div>
@@ -354,17 +478,21 @@
             <h1>Instituto Tecnológico de Saltillo</h1>
             <p>Tecnológico Nacional de México · Secretaría de Educación Pública</p>
         </div>
-        <img src="IMG/escudo_2977c841a7.png" alt="Escudo ITS" class="header-seal" onerror="this.style.display='none'">
+        <img src="../IMG/escudo_2977c841a7.png" alt="Escudo ITS" class="header-seal" onerror="this.style.display='none'">
     </div>
 </header>
 
 <!-- NAV -->
 <nav class="main-nav">
     <div class="nav-inner">
+        <button class="nav-toggle" type="button" aria-label="Abrir menú" onclick="document.querySelector('.nav-menu').classList.toggle('open')">☰</button>
         <ul class="nav-menu">
-            <li class="nav-item active"><a href="#" class="nav-link">Inicio</a></li>
+            <li class="nav-item active"><a href="#inicio" class="nav-link">Inicio</a></li>
             <li class="nav-item"><a href="#materia" class="nav-link">La Materia</a></li>
             <li class="nav-item"><a href="#temario" class="nav-link">Temario</a></li>
+            <li class="nav-item"><a href="#contenido" class="nav-link">Contenido</a></li>
+            <li class="nav-item"><a href="#hardware" class="nav-link">Hardware</a></li>
+            <li class="nav-item"><a href="#presentaciones" class="nav-link">Presentaciones</a></li>
             <li class="nav-item"><a href="#reportes" class="nav-link">Reportes</a></li>
             <li class="nav-item"><a href="#tareas" class="nav-link">Tareas</a></li>
             <li class="nav-item"><a href="#contacto" class="nav-link">Contacto</a></li>
@@ -373,27 +501,26 @@
 </nav>
 
 <!-- CARRUSEL -->
-<section class="hero">
+<section class="hero" id="inicio">
     <div class="hero-slide active">
-        <img src="IMG/Carrusel/WhatsApp Image 2026-03-03 at 10.18.09.jpeg" alt="ITS Saltillo">
+        <img src="../IMG/Carrusel/WhatsApp Image 2026-03-03 at 10.18.09.jpeg" alt="ITS Saltillo">
     </div>
     <div class="hero-slide">
-        <img src="IMG/Carrusel/WhatsApp Image 2026-03-03 at 10.18.30.jpeg" alt="ITS Saltillo">
+        <img src="../IMG/Carrusel/WhatsApp Image 2026-03-03 at 10.18.30.jpeg" alt="ITS Saltillo">
     </div>
     <div class="hero-slide">
-        <img src="IMG/Carrusel/WhatsApp Image 2026-03-03 at 10.18.20.jpeg" alt="ITS Saltillo">
+        <img src="../IMG/Carrusel/WhatsApp Image 2026-03-03 at 10.18.20.jpeg" alt="ITS Saltillo">
     </div>
-    <button class="hero-arrow hero-arrow-left"  onclick="goSlide((cur - 1 + 3) % 3)">&#8249;</button>
-    <button class="hero-arrow hero-arrow-right" onclick="goSlide((cur + 1) % 3)">&#8250;</button>
-
+    <button class="hero-arrow hero-arrow-left" aria-label="Anterior" onclick="goSlide(cur - 1)">&#8249;</button>
+    <button class="hero-arrow hero-arrow-right" aria-label="Siguiente" onclick="goSlide(cur + 1)">&#8250;</button>
     <div class="hero-dots">
-        <button class="hero-dot active" onclick="goSlide(0)"></button>
-        <button class="hero-dot" onclick="goSlide(1)"></button>
-        <button class="hero-dot" onclick="goSlide(2)"></button>
+        <button class="hero-dot active" aria-label="Imagen 1" onclick="goSlide(0)"></button>
+        <button class="hero-dot" aria-label="Imagen 2" onclick="goSlide(1)"></button>
+        <button class="hero-dot" aria-label="Imagen 3" onclick="goSlide(2)"></button>
     </div>
 </section>
 
-<!-- LA MATERIA (Evaluación) -->
+<!-- LA MATERIA -->
 <section id="materia" class="about-section">
     <div style="max-width:1200px; margin:0 auto; padding:0 0 20px 0;">
         <span class="section-tag">Presentación del Curso</span>
@@ -402,7 +529,7 @@
         <div>
             <div class="about-image-card">
                 <div class="about-founded-badge">Semestre<br>Actual</div>
-                <img src="IMG/remsleep-removebg-preview.png" class="about-building-img" alt="Logo Materia" onerror="this.outerHTML='<span style=font-size:90px>💻</span>'">
+                <img src="../IMG/remsleep-removebg-preview.png" class="about-building-img" alt="Logo Materia" onerror="this.outerHTML='<span style=font-size:90px>💻</span>'">
                 <div class="about-img-label">
                     <h3>Instituto Tecnológico de Saltillo</h3>
                     <p>Ingeniería en Sistemas Computacionales</p>
@@ -411,10 +538,15 @@
         </div>
         <div class="about-text">
             <h2>Arquitectura de Computadoras</h2>
-            <p>Bienvenido al sitio oficial de la materia. Aquí encontrarás el desglose de los temas que analizaremos durante la primera unidad, enfocada en los <strong>modelos de arquitecturas de cómputo y el análisis de sus componentes internos</strong>.</p>
-            <p>La calificación de esta unidad se basa en el desarrollo de este <strong>proyecto web integrador</strong>, así como en la demostración de conocimientos mediante evaluaciones teóricas y prácticas de laboratorio.</p>
-            
-            <h3 style="color: var(--navy); font-family: 'Playfair Display', serif; margin-top: 20px;">Criterios de Evaluación</h3>
+            <p>Bienvenido al sitio de la materia. Aquí encontrarás el temario completo y el <strong>contenido desarrollado de las cuatro unidades</strong>: desde los modelos de arquitectura y los componentes internos de la computadora, hasta la estructura de la CPU, el chipset y el procesamiento paralelo.</p>
+            <p>También puedes consultar las <strong>presentaciones de cada equipo</strong>, una sección de hardware actual (memorias RAM, gamas y procesadores Intel y AMD), y los reportes y tareas del curso, todos listos para ver o descargar.</p>
+            <div class="quick-stats">
+                <div><b>4</b><span>Unidades</span></div>
+                <div><b id="qs-temas">—</b><span>Temas desarrollados</span></div>
+                <div><b>6</b><span>Presentaciones</span></div>
+                <div><b>19</b><span>Procesadores</span></div>
+            </div>
+            <h3 style="color: var(--navy); font-family: 'Playfair Display', serif; margin-top: 24px;">Criterios de Evaluación</h3>
             <div class="about-stats">
                 <div class="stat-box"><span class="stat-number">60%</span><span class="stat-label">Página Web (Proyecto Integrador)</span></div>
                 <div class="stat-box"><span class="stat-number">40%</span><span class="stat-label">Exámenes y Prácticas</span></div>
@@ -423,13 +555,13 @@
     </div>
 </section>
 
-<!-- TEMARIO UNIDAD 1 -->
+<!-- TEMARIO -->
 <section id="temario" class="edu-section">
     <div class="section-container">
         <div class="section-header">
             <span class="section-tag">Unidad 1</span>
             <h2 class="section-title">Arquitecturas de Cómputo</h2>
-            <p class="section-sub">Temario detallado de la primera unidad de Arquitectura de Computadoras.</p>
+            <p class="section-sub">Temario de la primera unidad. Usa <b>“Ver tema →”</b> en cualquier tarjeta para abrir su contenido desarrollado.</p>
         </div>
         <div class="careers-grid">
             <div class="career-card">
@@ -441,13 +573,13 @@
                     <li><strong>1.1.2</strong> Segmentadas</li>
                     <li><strong>1.1.3</strong> De multiprocesamiento</li>
                 </ul>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-1-1">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">🔍</div>
                 <h3 class="career-title">1.2 Análisis de Componentes</h3>
                 <p class="career-desc">Análisis de los componentes internos de la arquitectura de cómputo.</p>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-1-2">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">⚙️</div>
@@ -459,7 +591,7 @@
                     <li><strong>1.2.1.3</strong> Registros</li>
                     <li><strong>1.2.1.4</strong> Buses</li>
                 </ul>
-                <span class="career-badge">Subtema 1.2</span>
+                <div class="career-foot"><span class="career-badge">Subtema 1.2</span><button class="goto" data-goto="t-1-2-1">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">💾</div>
@@ -470,7 +602,7 @@
                     <li><strong>1.2.2.2</strong> Memoria principal</li>
                     <li><strong>1.2.2.3</strong> Memoria caché</li>
                 </ul>
-                <span class="career-badge">Subtema 1.2</span>
+                <div class="career-foot"><span class="career-badge">Subtema 1.2</span><button class="goto" data-goto="t-1-2-2">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">🔌</div>
@@ -483,7 +615,7 @@
                     <li><strong>1.2.3.4</strong> Acceso directo a memoria</li>
                     <li><strong>1.2.3.5</strong> Canales y procesadores de entrada / salida</li>
                 </ul>
-                <span class="career-badge">Subtema 1.2</span>
+                <div class="career-foot"><span class="career-badge">Subtema 1.2</span><button class="goto" data-goto="t-1-2-3">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">🖧</div>
@@ -494,15 +626,16 @@
                     <li><strong>1.2.4.2</strong> Estructura de los buses</li>
                     <li><strong>1.2.4.3</strong> Jerarquía de los buses</li>
                 </ul>
-                <span class="career-badge">Subtema 1.2</span>
+                <div class="career-foot"><span class="career-badge">Subtema 1.2</span><button class="goto" data-goto="t-1-2-4">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">⚠️</div>
                 <h3 class="career-title">1.2.5 Interrupciones</h3>
                 <p class="career-desc">Manejo y ciclo de las interrupciones en la arquitectura del computador.</p>
-                <span class="career-badge">Subtema 1.2</span>
+                <div class="career-foot"><span class="career-badge">Subtema 1.2</span><button class="goto" data-goto="t-1-2-5">Ver tema →</button></div>
             </div>
         </div>
+
         <div class="section-header unit-gap">
             <span class="section-tag">Unidad 2</span>
             <h2 class="section-title">Estructura y Funcionamiento de la Unidad Central de Procesamiento</h2>
@@ -512,7 +645,7 @@
                 <div class="career-icon">🧠</div>
                 <h3 class="career-title">2.1 Organización del Procesador</h3>
                 <p class="career-desc">Organización interna del procesador.</p>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-2-1">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">🗂</div>
@@ -522,7 +655,7 @@
                     <li><strong>2.2.2</strong> Registros de control y de estados</li>
                     <li><strong>2.2.3</strong> Ejemplos de registros de CPU reales</li>
                 </ul>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-2-2">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">🔁</div>
@@ -533,15 +666,16 @@
                     <li><strong>2.3.3</strong> Conjunto de instrucciones, características y funciones</li>
                     <li><strong>2.3.4</strong> Modos de direccionamiento</li>
                 </ul>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-2-3">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">🔬</div>
                 <h3 class="career-title">2.4 Casos de Estudio de CPU Reales</h3>
                 <p class="career-desc">Análisis de casos de estudio de CPU reales.</p>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-2-4">Ver tema →</button></div>
             </div>
         </div>
+
         <div class="section-header unit-gap">
             <span class="section-tag">Unidad 3</span>
             <h2 class="section-title">Arquitectura de Computadoras</h2>
@@ -553,14 +687,14 @@
                 <ul class="sub-list">
                     <li><strong>3.1.1</strong> Unidad Central de Procesamiento</li>
                     <li><strong>3.1.2</strong> Controlador de bus</li>
-                    <li><strong>3.1.3</strong> Puertas de entrada salida E/S CD</li>
+                    <li><strong>3.1.3</strong> Puertas de entrada salida E/S</li>
                     <li><strong>3.1.4</strong> Controlador de interrupciones</li>
                     <li><strong>3.1.5</strong> Controlador de acceso directo a memoria (DMA)</li>
                     <li><strong>3.1.6</strong> Circuitos de temporización</li>
                     <li><strong>3.1.7</strong> Circuitos de control</li>
                     <li><strong>3.1.8</strong> Circuitos de video</li>
                 </ul>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-3-1">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">🖥</div>
@@ -570,7 +704,7 @@
                     <li><strong>3.2.2</strong> Almacenamiento</li>
                     <li><strong>3.2.3</strong> Fuentes de alimentación</li>
                 </ul>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-3-2">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">🏢</div>
@@ -580,9 +714,10 @@
                     <li><strong>3.3.2</strong> Industria</li>
                     <li><strong>3.3.3</strong> Comercio electrónico</li>
                 </ul>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-3-3">Ver tema →</button></div>
             </div>
         </div>
+
         <div class="section-header unit-gap">
             <span class="section-tag">Unidad 4</span>
             <h2 class="section-title">Procesamiento Paralelo</h2>
@@ -592,7 +727,7 @@
                 <div class="career-icon">⚡</div>
                 <h3 class="career-title">4.1 Aspectos Básicos de la Computación Paralela</h3>
                 <p class="career-desc">Fundamentos de la computación paralela.</p>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-4-1">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">🧮</div>
@@ -602,7 +737,7 @@
                     <li><strong>4.2.2</strong> Arquitectura de computadores secuenciales</li>
                     <li><strong>4.2.3</strong> Organización de direcciones de memoria</li>
                 </ul>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-4-2">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">🧷</div>
@@ -610,7 +745,7 @@
                 <ul class="sub-list">
                     <li><strong>4.3.1</strong> Redes de interconexión dinámica (indirecta), medio compartido y conmutados</li>
                 </ul>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-4-3">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">🌐</div>
@@ -618,20 +753,745 @@
                 <ul class="sub-list">
                     <li><strong>4.4.1</strong> Redes de interconexión estáticas</li>
                 </ul>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-4-4">Ver tema →</button></div>
             </div>
             <div class="career-card">
                 <div class="career-icon">📚</div>
                 <h3 class="career-title">4.5 Casos para Estudio</h3>
                 <p class="career-desc">Casos de estudio de computación paralela.</p>
-                <span class="career-badge">Tema Principal</span>
+                <div class="career-foot"><span class="career-badge">Tema Principal</span><button class="goto" data-goto="t-4-5">Ver tema →</button></div>
             </div>
         </div>
     </div>
 </section>
 
+<!-- ================= CONTENIDO DESARROLLADO ================= -->
+<section id="contenido" class="content-section">
+    <div class="section-container">
+        <div class="section-header" style="margin-bottom:28px">
+            <span class="section-tag">Apuntes</span>
+            <h2 class="section-title">Contenido de las Unidades</h2>
+            <p class="section-sub">Cada tema desarrollado con la información de las presentaciones de los equipos. Elige una unidad, abre un tema o busca una palabra en todo el contenido.</p>
+        </div>
+
+        <div class="content-toolbar">
+            <div class="tabs" role="tablist">
+                <button class="tab active" data-tab="u1" role="tab">Unidad 1<small>Arquitecturas de cómputo</small></button>
+                <button class="tab" data-tab="u2" role="tab">Unidad 2<small>Estructura de la CPU</small></button>
+                <button class="tab" data-tab="u3" role="tab">Unidad 3<small>Chipset y aplicaciones</small></button>
+                <button class="tab" data-tab="u4" role="tab">Unidad 4<small>Procesamiento paralelo</small></button>
+            </div>
+            <div class="search-box"><input type="search" id="buscar-contenido" placeholder="Buscar en los temas (ej. caché, DMA, MESI)…" aria-label="Buscar en el contenido"></div>
+        </div>
+
+        <div id="content-panes">
+
+        <!-- ============ UNIDAD 1 ============ -->
+        <div class="unit-pane active" id="u1">
+            <div class="unit-head">
+                <div>
+                    <div class="kicker">Unidad 1</div>
+                    <h3>Arquitecturas de cómputo</h3>
+                    <p>Las arquitecturas de cómputo son la forma en que se organizan y relacionan los componentes de una computadora para procesar información.</p>
+                </div>
+                <button class="btn-doc btn-gold" type="button" data-pres="0">Ver presentación</button>
+            </div>
+            <div class="unit-controls"><button class="link-btn" data-expand="u1">Abrir todos</button><button class="link-btn" data-collapse="u1">Cerrar todos</button></div>
+
+            <details class="topic" id="t-1-1">
+                <summary><span class="t-num">1.1</span><span class="t-title">Modelos de arquitecturas de cómputo</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>Un <strong>modelo de arquitectura</strong> describe cómo se organizan el procesador, la memoria, la entrada/salida y los buses, y cómo se coordinan para ejecutar programas. Se distinguen tres grandes familias:</p>
+                    <div class="grid3">
+                        <div class="mini-card"><h5>Clásicas</h5><ul><li>Usan principalmente un procesador.</li><li>Las instrucciones se ejecutan de forma secuencial.</li><li>Son sencillas y fueron la base de las computadoras actuales.</li></ul></div>
+                        <div class="mini-card"><h5>Segmentadas</h5><ul><li>Dividen la ejecución de instrucciones en etapas.</li><li>Trabajan con varias instrucciones al mismo tiempo.</li><li>Buscan aumentar la velocidad de procesamiento.</li></ul></div>
+                        <div class="mini-card"><h5>Multiprocesamiento</h5><ul><li>Usan dos o más procesadores.</li><li>Realizan varias tareas simultáneamente.</li><li>Mejoran el rendimiento cuando hay muchos procesos.</li></ul></div>
+                    </div>
+
+                    <h4 id="t-1-1-1">1.1.1 Arquitecturas clásicas</h4>
+                    <p>Corresponden a los modelos tradicionales para organizar los componentes principales de una computadora. Las más representativas son <strong>Von Neumann</strong> y <strong>Harvard</strong>.</p>
+                    <div class="two-col">
+                        <div class="mini-card">
+                            <h5>Arquitectura de Von Neumann</h5>
+                            <p>Propuesta por John von Neumann. Los <strong>datos y las instrucciones se almacenan en la misma memoria</strong> (concepto de programa almacenado).</p>
+                            <ul><li>Componentes: CPU, memoria, dispositivos de entrada, dispositivos de salida y buses.</li><li>Funcionamiento: búsqueda → decodificación → ejecución.</li><li><b>Ventaja:</b> estructura sencilla y flexible.</li><li><b>Desventaja:</b> el acceso compartido a datos e instrucciones crea un <em>cuello de botella</em>.</li></ul>
+                        </div>
+                        <div class="mini-card">
+                            <h5>Arquitectura Harvard</h5>
+                            <p>Usa <strong>memorias independientes</strong> para instrucciones y para datos, con buses separados, de modo que el procesador accede a ambos al mismo tiempo.</p>
+                            <ul><li>Memoria de instrucciones + memoria de datos.</li><li>Buses independientes y accesos simultáneos.</li><li><b>Ventaja:</b> mejor rendimiento.</li><li><b>Desventaja:</b> diseño y administración más complejos.</li></ul>
+                        </div>
+                    </div>
+                    <div class="diagram">
+                        <div class="flow"><div class="bx">CPU</div><div class="ar">⇄</div><div class="bx alt">Memoria única<br><small>instrucciones + datos</small></div><div class="ar">⇄</div><div class="bx soft">E/S</div></div>
+                        <div class="cap">Von Neumann: un solo camino entre CPU y memoria.</div>
+                        <div class="flow" style="margin-top:16px"><div class="bx alt">Memoria de<br>instrucciones</div><div class="ar">⇄</div><div class="bx">CPU</div><div class="ar">⇄</div><div class="bx alt">Memoria de<br>datos</div></div>
+                        <div class="cap">Harvard: dos memorias y dos buses que trabajan a la vez.</div>
+                    </div>
+
+                    <h4 id="t-1-1-2">1.1.2 Arquitecturas segmentadas (pipeline)</h4>
+                    <p>La segmentación divide la ejecución de una instrucción en <strong>etapas</strong>. Mientras una instrucción está en una etapa, otra puede estar procesándose en una etapa diferente, como en una línea de ensamblaje.</p>
+                    <ol><li><b>Fetch:</b> búsqueda de la instrucción.</li><li><b>Decode:</b> decodificación.</li><li><b>Execute:</b> ejecución de la operación.</li><li><b>Memory:</b> acceso a memoria.</li><li><b>Write Back:</b> almacenamiento del resultado.</li></ol>
+                    <div class="diagram">
+                        <table class="pipe">
+                            <tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+                            <tr><th>Instr. 1</th><td class="s0">IF</td><td class="s1">ID</td><td class="s2">EX</td><td class="s3">MEM</td><td class="s4">WB</td><td></td><td></td></tr>
+                            <tr><th>Instr. 2</th><td></td><td class="s0">IF</td><td class="s1">ID</td><td class="s2">EX</td><td class="s3">MEM</td><td class="s4">WB</td><td></td></tr>
+                            <tr><th>Instr. 3</th><td></td><td></td><td class="s0">IF</td><td class="s1">ID</td><td class="s2">EX</td><td class="s3">MEM</td><td class="s4">WB</td></tr>
+                        </table>
+                        <div class="cap">Sin pipeline, 3 instrucciones de 5 etapas tardan 15 ciclos; con pipeline, 7 ciclos.</div>
+                    </div>
+                    <div class="two-col">
+                        <div class="mini-card good"><h5>Ventajas</h5><ul><li>Mayor rendimiento.</li><li>Mejor aprovechamiento de los recursos del procesador.</li><li>Varias instrucciones en proceso a la vez.</li></ul></div>
+                        <div class="mini-card bad"><h5>Desventajas</h5><ul><li>Diseño más complejo.</li><li>Conflictos entre instrucciones, llamados <em>riesgos del pipeline</em> (estructurales, de datos y de control).</li></ul></div>
+                    </div>
+
+                    <h4 id="t-1-1-3">1.1.3 Arquitecturas de multiprocesamiento</h4>
+                    <p>Consisten en utilizar <strong>dos o más procesadores</strong> (o unidades de procesamiento) dentro de un sistema para realizar tareas de manera simultánea o paralela.</p>
+                    <div class="two-col">
+                        <div class="mini-card good"><h5>Ventajas</h5><ul><li>Mayor capacidad de procesamiento.</li><li>Ejecución paralela de tareas.</li><li>Mejor rendimiento en aplicaciones divisibles en procesos independientes.</li><li>Mayor disponibilidad del sistema en algunas configuraciones.</li></ul></div>
+                        <div class="mini-card bad"><h5>Desventajas</h5><ul><li>Mayor costo.</li><li>Más complejidad de diseño y administración.</li><li>No todas las aplicaciones aprovechan varios procesadores.</li></ul></div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="topic" id="t-1-2">
+                <summary><span class="t-num">1.2</span><span class="t-title">Análisis de los componentes</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>Una computadora está formada por componentes que trabajan juntos para procesar información. Cada uno cumple una función específica:</p>
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>Función</th><th>Componente</th><th>Qué hace</th></tr>
+                        <tr><td>Procesamiento</td><td><b>CPU</b></td><td>Ejecuta las instrucciones.</td></tr>
+                        <tr><td>Operaciones</td><td><b>ALU</b></td><td>Realiza operaciones aritméticas y lógicas.</td></tr>
+                        <tr><td>Almacenamiento temporal</td><td><b>Registros</b></td><td>Guardan la información que la CPU usa en ese momento.</td></tr>
+                        <tr><td>Comunicación</td><td><b>Buses</b></td><td>Transportan datos, direcciones y señales de control.</td></tr>
+                        <tr><td>Almacenamiento</td><td><b>Memoria</b></td><td>Guarda programas y datos.</td></tr>
+                        <tr><td>Comunicación externa</td><td><b>Entrada/Salida</b></td><td>Permite comunicarse con dispositivos externos.</td></tr>
+                    </table></div>
+                </div>
+            </details>
+
+            <details class="topic" id="t-1-2-1">
+                <summary><span class="t-num">1.2.1</span><span class="t-title">Arquitecturas: CPU, ALU, registros y buses</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>Una arquitectura define cómo se organizan los componentes y cómo se comunican entre sí. En el modelo de Von Neumann los elementos básicos son la unidad de procesamiento, la memoria, la entrada/salida y los buses, y su característica fundamental es el <strong>programa almacenado</strong>.</p>
+
+                    <h4>1.2.1.1 Unidad Central de Procesamiento (CPU)</h4>
+                    <p>“El cerebro de la computadora”. Es el componente encargado de ejecutar las instrucciones de los programas y procesar los datos.</p>
+                    <div class="two-col">
+                        <div class="mini-card"><h5>Funciones</h5><ol><li>Ejecutar instrucciones.</li><li>Realizar operaciones matemáticas y lógicas.</li><li>Controlar y coordinar procesos internos.</li><li>Trabajar con memoria (obtener instrucciones y datos).</li><li>Comunicarse con otros componentes mediante buses.</li></ol></div>
+                        <div class="mini-card"><h5>Componentes</h5><ul><li><b>Unidad de Control:</b> coordina la ejecución.</li><li><b>ALU:</b> operaciones aritméticas y lógicas.</li><li><b>Registros:</b> almacenamiento temporal.</li><li><b>Reloj:</b> sincroniza las operaciones.</li><li><b>Buses internos:</b> intercambian información entre las partes.</li></ul></div>
+                    </div>
+                    <div class="diagram"><div class="flow"><div class="bx">1 · FETCH<br><small>busca</small></div><div class="ar">→</div><div class="bx">2 · DECODE<br><small>interpreta</small></div><div class="ar">→</div><div class="bx">3 · EXECUTE<br><small>opera</small></div><div class="ar">→</div><div class="bx alt">4 · STORE<br><small>guarda</small></div></div><div class="cap">Ciclo de instrucción básico.</div></div>
+
+                    <h4>1.2.1.2 Unidad Aritmético-Lógica (ALU)</h4>
+                    <p>Es la parte de la CPU que realiza las operaciones aritméticas y lógicas. Según la arquitectura, pueden existir unidades especializadas para operaciones complejas (por ejemplo, de coma flotante).</p>
+                    <div class="two-col">
+                        <div class="mini-card"><h5>Aritméticas</h5><p>Suma, resta, multiplicación y división.</p></div>
+                        <div class="mini-card"><h5>Lógicas y comparaciones</h5><p><b>AND</b>: verdadero si todas las condiciones lo son. <b>OR</b>: verdadero si al menos una lo es. <b>NOT</b>: invierte el valor. Comparación: <code>10 &gt; 5 → verdadero</code>, <code>3 &gt; 8 → falso</code>.</p></div>
+                    </div>
+
+                    <h4>1.2.1.3 Registros</h4>
+                    <p>Pequeñas áreas de almacenamiento de muy alta velocidad dentro del procesador. Guardan datos, instrucciones, direcciones, resultados e información de estado. Son mucho más pequeños que la RAM pero muchísimo más rápidos: si la CPU tuviera que ir a la RAM por cada dato, el procesamiento sería menos eficiente.</p>
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>Registro</th><th>Función</th></tr>
+                        <tr><td><b>PC</b> · Contador de Programa</td><td>Dirección de la siguiente instrucción a ejecutar.</td></tr>
+                        <tr><td><b>IR</b> · Registro de Instrucción</td><td>Instrucción que se está procesando.</td></tr>
+                        <tr><td>Propósito general</td><td>Datos y resultados temporales.</td></tr>
+                        <tr><td>Registro de estado</td><td>Condiciones producidas por las operaciones (cero, acarreo…).</td></tr>
+                        <tr><td>Registro de direcciones</td><td>Dirección de memoria usada durante una operación.</td></tr>
+                    </table></div>
+
+                    <h4>1.2.1.4 Buses</h4>
+                    <p>Sistemas de comunicación que transfieren información entre la CPU, la memoria, la E/S y otros dispositivos. Ejemplo de una lectura de memoria:</p>
+                    <ul><li>🟢 <b>Bus de direcciones:</b> “Quiero el dato que está en esta dirección.”</li><li>🟠 <b>Bus de control:</b> “Quiero realizar una operación de lectura.”</li><li>🔵 <b>Bus de datos:</b> “Aquí está el dato solicitado.”</li></ul>
+                </div>
+            </details>
+
+            <details class="topic" id="t-1-2-2">
+                <summary><span class="t-num">1.2.2</span><span class="t-title">Memoria</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>La memoria es el conjunto de componentes que almacena datos, instrucciones y resultados. Permite guardar y recuperar información, ejecutar programas y mantener datos de forma temporal o permanente. No toda la memoria funciona igual: varía en <strong>velocidad, capacidad, duración de la información y costo</strong>.</p>
+
+                    <h4>1.2.2.1 Conceptos básicos del manejo de la memoria</h4>
+                    <p>El manejo de memoria es el conjunto de técnicas que usa el sistema operativo para <strong>asignar, controlar, proteger y liberar</strong> la memoria que necesitan los programas.</p>
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>Concepto</th><th>Descripción</th></tr>
+                        <tr><td>Memoria física</td><td>Espacio real disponible en el equipo.</td></tr>
+                        <tr><td>Memoria lógica</td><td>Espacio de direcciones que utiliza cada programa.</td></tr>
+                        <tr><td>Memoria virtual</td><td>Permite usar más memoria de la que existe físicamente apoyándose en el almacenamiento secundario; es más lenta.</td></tr>
+                        <tr><td>Asignación / liberación</td><td>El SO entrega espacio a cada proceso y lo recupera cuando termina.</td></tr>
+                        <tr><td>Paginación</td><td>Divide la memoria lógica en <em>páginas</em> de tamaño fijo y la física en <em>marcos</em>.</td></tr>
+                        <tr><td>Segmentación</td><td>Divide el programa en partes lógicas de distinto tamaño: código, datos, pila y heap.</td></tr>
+                        <tr><td>Fragmentación</td><td><b>Interna:</b> espacio desperdiciado dentro de un bloque. <b>Externa:</b> huecos libres pequeños entre bloques ocupados.</td></tr>
+                        <tr><td>Protección</td><td>Evita que un programa acceda a la memoria de otro o del sistema operativo.</td></tr>
+                    </table></div>
+
+                    <h4>1.2.2.2 Memoria principal</h4>
+                    <p>Es la memoria donde la computadora guarda temporalmente los programas y datos que está usando el procesador; está formada principalmente por la <strong>RAM</strong>. Es mucho más rápida que el almacenamiento permanente, pero <strong>pierde su contenido al apagar el equipo</strong>. Se encuentra en capacidades como 4, 8 o 16 GB.</p>
+                    <div class="diagram"><div class="flow"><div class="bx soft">Almacenamiento</div><div class="ar">→</div><div class="bx alt">RAM</div><div class="ar">→</div><div class="bx">CPU</div></div><div class="cap">El programa se carga del disco a la RAM, y de ahí lo toma el procesador.</div></div>
+
+                    <h4>1.2.2.3 Memoria caché</h4>
+                    <p>Memoria muy rápida y de poca capacidad, ubicada cerca del procesador, que guarda los datos e instrucciones usados con mayor frecuencia. Acelera el procesamiento y reduce el tiempo que la CPU espera a la RAM.</p>
+                    <div class="two-col">
+                        <div>
+                            <ul><li><b>L1:</b> la más rápida y pequeña, dentro de cada núcleo.</li><li><b>L2:</b> más capacidad que L1, un poco más lenta.</li><li><b>L3:</b> la más grande, normalmente compartida entre núcleos.</li></ul>
+                            <div class="keybox" style="margin-top:12px">La CPU busca primero en la caché. Si encuentra el dato hay un <b>acierto</b> (acceso rápido); si no, hay un <b>fallo</b> y debe ir a la RAM, que tarda más.</div>
+                        </div>
+                        <div class="diagram"><div class="pyramid">
+                            <div style="width:30%">Registros</div><div style="width:45%">Caché L1</div><div style="width:58%">Caché L2</div><div style="width:72%">Caché L3</div><div style="width:86%">RAM</div><div style="width:100%">Almacenamiento</div>
+                        </div><div class="cap">Arriba: más rápido y caro. Abajo: más capacidad.</div></div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="topic" id="t-1-2-3">
+                <summary><span class="t-num">1.2.3</span><span class="t-title">Manejo de la entrada/salida</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <h4>1.2.3.1 Módulos de entrada/salida</h4>
+                    <p>Componentes que permiten la comunicación entre el procesador y los periféricos (teclado, mouse, impresora, disco duro, monitor…). Sirven de intermediarios porque cada dispositivo trabaja a su propia velocidad y con su propio formato.</p>
+
+                    <h4>1.2.3.2 E/S programada</h4>
+                    <p>La forma más sencilla: <strong>la CPU hace todo el trabajo</strong>. Cada transferencia se inicia con una instrucción del programa, y la CPU inicia la operación, supervisa continuamente el estado del dispositivo (<em>sondeo</em> o polling), mueve los datos entre dispositivo, registros y memoria, y determina cuándo termina. Es simple, pero desperdicia tiempo de CPU en espera.</p>
+
+                    <h4>1.2.3.3 E/S mediante interrupciones</h4>
+                    <p>La CPU inicia la operación y <strong>sigue con otras tareas</strong>. Cuando el dispositivo termina o necesita atención, envía una señal de interrupción; la CPU la atiende y luego continúa. Así se evitan los bucles de espera, se atienden eventos casi de inmediato y se manejan varios dispositivos de forma ordenada.</p>
+
+                    <h4>1.2.3.4 Acceso directo a memoria (DMA)</h4>
+                    <p>Característica del hardware que permite a los periféricos <strong>transferir datos directamente a la memoria sin intervención constante de la CPU</strong>. La transferencia la realiza un controlador DMA, que copia bloques de memoria de un dispositivo a otro. La usan controladores de disco, tarjetas gráficas y tarjetas de sonido, y es esencial para que dispositivos de distintas velocidades se comuniquen sin saturar a la CPU de interrupciones.</p>
+
+                    <h4>1.2.3.5 Canales y procesadores de E/S</h4>
+                    <p>Evolución del DMA: un <strong>canal de E/S</strong> es un procesador especializado que ejecuta sus propios programas de E/S, de modo que la CPU solo le indica qué hacer y el canal gestiona varias transferencias por sí mismo. Se usan en servidores y mainframes con muchos dispositivos.</p>
+
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>Técnica</th><th>Quién mueve los datos</th><th>Uso de la CPU</th></tr>
+                        <tr><td>E/S programada</td><td>CPU</td><td>Alto: pregunta “¿ya terminaste?” todo el tiempo.</td></tr>
+                        <tr><td>Interrupciones</td><td>CPU, solo cuando se le avisa</td><td>Medio: trabaja en otras cosas mientras espera.</td></tr>
+                        <tr><td>DMA</td><td>Controlador DMA</td><td>Bajo: solo inicia y recibe el aviso final.</td></tr>
+                        <tr><td>Canales de E/S</td><td>Procesador de E/S</td><td>Muy bajo: el canal ejecuta su propio programa.</td></tr>
+                    </table></div>
+                </div>
+            </details>
+
+            <details class="topic" id="t-1-2-4">
+                <summary><span class="t-num">1.2.4</span><span class="t-title">Buses</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>Los buses son canales de comunicación que transportan información entre el procesador, la memoria y los dispositivos de entrada y salida.</p>
+                    <h4>1.2.4.1 Tipos de buses</h4>
+                    <div class="grid3">
+                        <div class="mini-card"><h5>🔹 Bus de datos</h5><p>Transporta los datos. Su tamaño se mide en bits (8, 16, 32, 64): más bits, más información a la vez.</p></div>
+                        <div class="mini-card"><h5>🔹 Bus de direcciones</h5><p>Indica dónde está la información a leer o escribir. Su tamaño determina cuánta memoria puede direccionarse.</p></div>
+                        <div class="mini-card"><h5>🔹 Bus de control</h5><p>Transporta señales de coordinación: leer, escribir, activar dispositivos o solicitar interrupciones.</p></div>
+                    </div>
+                    <h4>1.2.4.2 Estructura de los buses</h4>
+                    <p>Un bus es un conjunto de líneas (conductores): <b>líneas de datos</b>, <b>líneas de direcciones</b> y <b>líneas de control</b>. El <strong>ancho del bus</strong> es la cantidad de bits que transporta al mismo tiempo; un bus de 32 bits mueve 32 bits simultáneamente.</p>
+                    <div class="diagram busd">
+                        <div class="row"><b>Datos ⇄</b><div class="bar" style="background:#3d74ff">CPU ⇄ Memoria ⇄ E/S</div></div>
+                        <div class="row"><b>Direcciones →</b><div class="bar" style="background:var(--navy)">CPU → Memoria / E/S</div></div>
+                        <div class="row"><b>Control ⇄</b><div class="bar" style="background:var(--gold);color:var(--navy-dark)">lectura · escritura · reloj · interrupciones</div></div>
+                    </div>
+                    <h4>1.2.4.3 Jerarquía de buses</h4>
+                    <p>Los buses se organizan según su velocidad y los dispositivos que conectan:</p>
+                    <ul><li><b>Bus principal:</b> une los componentes más importantes (CPU y memoria); trabaja a alta velocidad.</li><li><b>Bus de expansión:</b> conecta dispositivos adicionales, como tarjetas de sonido o de red.</li><li><b>Bus de E/S:</b> comunica la computadora con periféricos: teclado, mouse, impresora, discos y USB.</li></ul>
+                </div>
+            </details>
+
+            <details class="topic" id="t-1-2-5">
+                <summary><span class="t-num">1.2.5</span><span class="t-title">Interrupciones</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>Las interrupciones son señales que avisan al procesador de que debe atender un evento. La CPU <strong>detiene temporalmente</strong> lo que hace, atiende la solicitud y después continúa.</p>
+                    <div class="diagram"><div class="flow"><div class="bx soft">Programa en<br>ejecución</div><div class="ar">→</div><div class="bx alt">Llega la<br>interrupción</div><div class="ar">→</div><div class="bx">Guarda el<br>estado (PC)</div><div class="ar">→</div><div class="bx">Ejecuta la rutina<br>de servicio</div><div class="ar">→</div><div class="bx soft">Restaura y<br>continúa</div></div><div class="cap">Ciclo de atención de una interrupción.</div></div>
+                    <div class="grid3">
+                        <div class="mini-card"><h5>De hardware</h5><p>Generadas por dispositivos físicos: teclado, mouse, disco, impresora.</p></div>
+                        <div class="mini-card"><h5>De software</h5><p>Generadas por un programa para pedir un servicio al sistema operativo.</p></div>
+                        <div class="mini-card"><h5>Internas</h5><p>Situaciones dentro del procesador, como errores o excepciones (por ejemplo, división entre cero).</p></div>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- ============ UNIDAD 2 ============ -->
+        <div class="unit-pane" id="u2">
+            <div class="unit-head">
+                <div>
+                    <div class="kicker">Unidad 2</div>
+                    <h3>Estructura y funcionamiento de la CPU</h3>
+                    <p>Cómo está organizado el procesador por dentro, qué registros usa, cómo ejecuta cada instrucción y cómo se ven estos conceptos en procesadores reales.</p>
+                </div>
+                <button class="btn-doc btn-gold" type="button" data-pres="1">Ver presentación</button>
+            </div>
+            <div class="unit-controls"><button class="link-btn" data-expand="u2">Abrir todos</button><button class="link-btn" data-collapse="u2">Cerrar todos</button></div>
+
+            <details class="topic" id="t-2-1">
+                <summary><span class="t-num">2.1</span><span class="t-title">Organización del procesador</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>El procesador o <strong>CPU</strong> (Central Processing Unit) interpreta y ejecuta las instrucciones de los programas. Su función principal es coordinar las operaciones internas del sistema y procesar la información; para lograrlo usa <strong>registros, buses y unidades de control</strong> que trabajan de manera sincronizada.</p>
+                    <div class="diagram"><div class="flow"><div class="bx soft">Entrada</div><div class="ar">→</div><div class="bx">Unidad de control</div><div class="ar">⇄</div><div class="bx alt">Registros + ALU</div><div class="ar">→</div><div class="bx soft">Salida</div></div><div class="cap">La unidad de control dirige; los registros y la ALU procesan; la memoria principal intercambia datos con ambos.</div></div>
+                </div>
+            </details>
+
+            <details class="topic" id="t-2-2">
+                <summary><span class="t-num">2.2</span><span class="t-title">Estructura de registros</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>Los registros son pequeñas unidades de almacenamiento de alta velocidad dentro de la CPU. Guardan temporalmente datos, instrucciones y direcciones de memoria que se usan durante la ejecución; gracias a ellos se reducen los accesos a la RAM y mejora el rendimiento.</p>
+                    <h4>2.2.1 Registros visibles para el usuario</h4>
+                    <p>Son aquellos a los que el programador puede acceder directamente con instrucciones del software. Sirven para almacenar datos temporales, direcciones de memoria y resultados de operaciones. Intervienen en la lectura y escritura en memoria junto con el <b>registro de dirección</b> (indica la celda) y el <b>registro de palabra</b> (contiene el dato).</p>
+                    <h4>2.2.2 Registros de control y de estado</h4>
+                    <p>Supervisan y coordinan la ejecución de instrucciones:</p>
+                    <ul><li><b>Contador de Programa (PC):</b> dirección de la próxima instrucción.</li><li><b>Registro de Instrucción (IR):</b> instrucción que se está ejecutando.</li><li><b>Registros de estado / flags:</b> indican condiciones como cero, negativo, desbordamiento o acarreo.</li><li><b>Registro de control:</b> configura el modo de operación del procesador.</li></ul>
+                    <h4>2.2.3 Ejemplos de registros de CPU reales</h4>
+                    <div class="two-col">
+                        <div class="mini-card"><h5>x86 (Intel / AMD)</h5><ul><li><code>EAX, EBX, ECX, EDX</code>: propósito general.</li><li><code>EIP</code>: contador de programa.</li><li><code>EFLAGS</code>: banderas (carry, zero, sign, overflow).</li><li>En el 8088/8086: segmentos <code>CS, DS, SS, ES</code> y punteros <code>IP, SP, BP, SI, DI</code>.</li></ul></div>
+                        <div class="mini-card"><h5>ARM</h5><ul><li><code>R0–R15</code>: propósito general.</li><li><code>PC</code>: dirección de la instrucción actual.</li><li><code>CPSR</code> (Current Program Status Register): flags y modo de ejecución.</li></ul></div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="topic" id="t-2-3">
+                <summary><span class="t-num">2.3</span><span class="t-title">El ciclo de instrucción</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>El ciclo de instrucción describe cómo la CPU procesa cada orden:</p>
+                    <ol><li><b>Fetch (captura):</b> la unidad de control obtiene la instrucción de la memoria usando el PC.</li><li><b>Decode (decodificación):</b> el decodificador interpreta el código de operación.</li><li><b>Execute (ejecución):</b> la ALU realiza la operación.</li><li><b>Memory access:</b> se leen o escriben datos en memoria, si aplica.</li><li><b>Write back:</b> el resultado se guarda en un registro o en memoria.</li></ol>
+
+                    <h4>2.3.1 Ciclo Fetch – Decode – Execute</h4>
+                    <p>Es la versión básica del ciclo: la unidad de control trae la instrucción desde la RAM con el PC; la interpreta y decide qué operación realizar y qué recursos usar; la ALU (o la unidad de coma flotante) ejecuta y los resultados se guardan en registros o memoria. Después el PC avanza y el ciclo se repite.</p>
+
+                    <h4>2.3.2 Segmentación de instrucciones</h4>
+                    <p>La segmentación permite procesar varias instrucciones en paralelo dividiendo el ciclo en etapas: <b>1</b> captura, <b>2</b> decodificación, <b>3</b> ejecución, <b>4</b> acceso a memoria y <b>5</b> escritura de resultados. En régimen estable se completa idealmente una instrucción por ciclo de reloj.</p>
+
+                    <h4>2.3.3 Conjunto de instrucciones: características y funciones</h4>
+                    <p>El <strong>ISA</strong> (Instruction Set Architecture) define las operaciones que la CPU puede ejecutar.</p>
+                    <div class="two-col">
+                        <div class="mini-card"><h5>Características</h5><ul><li><b>Tipos:</b> aritméticas, lógicas, de control de flujo, de acceso a memoria y de E/S.</li><li><b>Modos de direccionamiento:</b> directo, indirecto, inmediato, por registro…</li><li><b>Tamaño de palabra:</b> bits que procesa la CPU (32, 64).</li></ul></div>
+                        <div class="mini-card"><h5>Funciones clave</h5><ul><li>Ejecutar operaciones matemáticas y lógicas.</li><li>Controlar el flujo (saltos, bucles).</li><li>Comunicarse con memoria y periféricos.</li><li>Coordinar procesos mediante interrupciones.</li></ul></div>
+                    </div>
+
+                    <h4>2.3.4 Modos de direccionamiento</h4>
+                    <p>Son la forma en que una instrucción le indica al procesador dónde está el operando que debe usar.</p>
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>#</th><th>Modo</th><th>Dónde está el dato</th><th>Ejemplo</th></tr>
+                        <tr><td>1</td><td>Inmediato</td><td>Dentro de la propia instrucción.</td><td><code>MOV R1, #10</code></td></tr>
+                        <tr><td>2</td><td>Directo o absoluto</td><td>En la dirección de memoria indicada.</td><td><code>MOV R1, [1000]</code></td></tr>
+                        <tr><td>3</td><td>Indirecto</td><td>La dirección indicada contiene otra dirección que apunta al dato.</td><td><code>MOV R1, [[1000]]</code></td></tr>
+                        <tr><td>4</td><td>Por registro</td><td>En un registro de la CPU.</td><td><code>ADD R1, R2</code></td></tr>
+                        <tr><td>5</td><td>Indirecto por registro</td><td>El registro contiene la dirección del dato.</td><td><code>MOV R1, [R2]</code></td></tr>
+                        <tr><td>6</td><td>Indexado</td><td>DE = dirección base + índice. Útil para arreglos.</td><td>1000 + 20 = 1020</td></tr>
+                        <tr><td>7</td><td>Basado en registro</td><td>DE = registro base + desplazamiento. Para estructuras y variables locales.</td><td>R<sub>base</sub>=1000, d=20 → 1020</td></tr>
+                        <tr><td>8</td><td>Relativo</td><td>DE = PC + desplazamiento. Usado en saltos.</td><td><code>JMP +8</code></td></tr>
+                    </table></div>
+                </div>
+            </details>
+
+            <details class="topic" id="t-2-4">
+                <summary><span class="t-num">2.4</span><span class="t-title">Casos de estudio de CPU reales</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>Un caso de estudio toma un procesador real y analiza su arquitectura, núcleos, frecuencia, caché y conjunto de instrucciones.</p>
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>Procesador</th><th>Arquitectura</th><th>Por qué se estudia</th></tr>
+                        <tr><td><b>Intel Core</b></td><td>x86-64 (CISC)</td><td>Dominante en computadoras de escritorio y laptops.</td></tr>
+                        <tr><td><b>AMD Ryzen</b></td><td>x86-64 (CISC)</td><td>Diseño por chiplets; competidor directo de Intel.</td></tr>
+                        <tr><td><b>ARM Cortex</b></td><td>ARM (RISC)</td><td>Conjunto reducido de instrucciones; presente en casi todos los celulares.</td></tr>
+                        <tr><td><b>Apple Silicon</b></td><td>ARM, diseño SoC</td><td>CPU, GPU y memoria integrados en un solo chip (System on a Chip).</td></tr>
+                        <tr><td><b>Intel 8086</b> (1978)</td><td>x86 de 16 bits</td><td>Base histórica de x86; sus registros y segmentos son fáciles de visualizar.</td></tr>
+                    </table></div>
+                    <div class="keybox">Para ver procesadores actuales con sus especificaciones, revisa la sección <a href="#hardware" style="color:var(--navy);font-weight:700">Hardware → Procesadores Intel y AMD</a>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- ============ UNIDAD 3 ============ -->
+        <div class="unit-pane" id="u3">
+            <div class="unit-head">
+                <div>
+                    <div class="kicker">Unidad 3</div>
+                    <h3>Arquitectura de computadoras: chipset, aplicaciones y ambientes</h3>
+                    <p>El chipset como centro de comunicaciones de la placa base, cómo se aplica el hardware según la tarea y qué infraestructura requiere cada ambiente de servicio.</p>
+                </div>
+                <button class="btn-doc btn-gold" type="button" data-pres="2">Ver presentación</button>
+            </div>
+            <div class="unit-controls"><button class="link-btn" data-expand="u3">Abrir todos</button><button class="link-btn" data-collapse="u3">Cerrar todos</button></div>
+
+            <details class="topic" id="t-3-1">
+                <summary><span class="t-num">3.1</span><span class="t-title">Chipset</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>El chipset es el <strong>centro de comunicaciones de la placa base</strong>: controla y organiza los datos entre el procesador y el resto de componentes (discos, SSD, RAM, tarjeta gráfica, USB, monitor, teclado, ratón). Funciona como un controlador de tráfico que organiza, prioriza y encamina los datos.</p>
+                    <p>También determina <strong>compatibilidades</strong>: si una CPU o una memoria no “hablan el mismo idioma” que el chipset, no funcionarán o lo harán con limitaciones.</p>
+                    <div class="keybox">No hay que confundirlo con la CPU: la CPU ejecuta instrucciones y cálculos; el chipset coordina las comunicaciones y la E/S. <b>Si la CPU es el cerebro, el chipset es el sistema nervioso.</b></div>
+                    <h4>Evolución: tradicional vs. moderno</h4>
+                    <div class="two-col">
+                        <div class="mini-card"><h5>Northbridge / Southbridge</h5><ul><li><b>Puente norte:</b> conectaba la CPU con la RAM y el video (AGP/PCIe).</li><li><b>Puente sur:</b> periféricos lentos (discos, USB, audio, red, BIOS), comunicado con la CPU a través del norte.</li></ul></div>
+                        <div class="mini-card"><h5>System Agent / SoC</h5><ul><li>El puente norte se integra dentro de la CPU (controlador DDR y líneas PCIe).</li><li>El puente sur evoluciona al <b>PCH</b> (Intel) o <b>FCH</b> (AMD), unido por enlaces punto a punto (DMI, UMI).</li></ul></div>
+                    </div>
+
+                    <h4>3.1.1 Unidad Central de Procesamiento</h4>
+                    <p>La CPU no se conecta directamente a la mayoría de los componentes: usa el chipset como puente. Procesa instrucciones, recibe las señales de reloj y envía direcciones y señales de control para que el chipset las enrute.</p>
+                    <ul><li><b>Componentes internos:</b> Unidad de Control (busca, decodifica y envía señales), ALU (operaciones aritméticas y lógicas) y registros.</li><li><b>Caché:</b> L1 (dentro de cada núcleo), L2 (respaldo de cada núcleo) y L3 (compartida entre núcleos).</li><li><b>Rendimiento:</b> núcleos físicos, multihilo (Hyper-Threading/SMT: un núcleo ejecuta dos hilos), frecuencia de reloj (GHz) e <b>IPC</b> (instrucciones por ciclo).</li></ul>
+
+                    <h4>3.1.2 Controlador de bus</h4>
+                    <p>Un bus es el camino por donde viajan los datos; el controlador de bus organiza ese tráfico.</p>
+                    <div class="two-col">
+                        <div class="mini-card"><h5>Funciones</h5><ul><li><b>Arbitraje:</b> decide quién usa el bus si varios lo piden.</li><li><b>Control de acceso:</b> evita choques de datos.</li><li><b>Sincronización</b> de dispositivos de distinta velocidad.</li><li><b>Traducción</b> entre buses (p. ej. RAM ↔ USB).</li><li><b>Señales de control:</b> lectura, escritura y reloj.</li></ul></div>
+                        <div class="mini-card"><h5>Conceptos clave</h5><ul><li><b>Maestro (bus master):</b> inicia la comunicación (la CPU).</li><li><b>Esclavo:</b> responde (la memoria).</li><li><b>Arbitraje:</b> en cadena (daisy chain), por consulta (polling) o por petición independiente.</li><li><b>Ancho de banda</b> = ancho del bus × frecuencia.</li><li>32 bits de direcciones → 4 GB direccionables.</li><li>Paralelo (PCI antiguo) vs. serie (PCIe, USB, SATA).</li></ul></div>
+                    </div>
+
+                    <h4>3.1.3 Puertos y puertas de E/S</h4>
+                    <p>Interfaces físicas y lógicas para transferir datos entre CPU/memoria y periféricos; actúan como puente y traducen entre el bus del sistema y los controladores.</p>
+                    <ul><li><b>Serie:</b> bit a bit (USB, Ethernet).</li><li><b>Paralelo:</b> varios bits a la vez (bus de datos interno).</li><li><b>Mapeados en memoria (MMIO):</b> comparten el espacio de direcciones de la RAM.</li><li><b>Mapeados en E/S (Isolated I/O):</b> espacio de direcciones y líneas de control propios.</li></ul>
+
+                    <h4>3.1.4 Controlador de interrupciones</h4>
+                    <p>Cada módulo de E/S conecta sus líneas de petición y reconocimiento al controlador, así el procesador solo necesita <strong>una línea de petición y una de reconocimiento</strong>. Sus funciones: establecer prioridades entre los módulos, identificar cuál necesita atención e informarlo al procesador.</p>
+
+                    <h4>3.1.5 Controlador DMA</h4>
+                    <p>Circuito del chipset que transfiere datos entre periféricos y RAM sin pasar por la CPU.</p>
+                    <div class="diagram"><div class="flow"><div class="bx soft">1. El periférico<br>pide acceso</div><div class="ar">→</div><div class="bx">2. El DMA pide<br>el bus a la CPU</div><div class="ar">→</div><div class="bx alt">3. Transfiere<br>directo a RAM</div><div class="ar">→</div><div class="bx">4. Avisa con<br>una IRQ</div></div><div class="cap">Beneficio: la CPU no copia byte por byte y queda libre para otros procesos.</div></div>
+
+                    <h4>3.1.6 Circuitos de temporización</h4>
+                    <p>Generan el <strong>reloj</strong>: una onda cuadrada que marca el ritmo para que CPU, memoria y buses trabajen coordinados. Cada subida y bajada es un ciclo.</p>
+                    <ul><li><b>Frecuencia:</b> ciclos por segundo (1 MHz = un millón; 1 GHz = mil millones).</li><li><b>Periodo:</b> duración de un ciclo; a 1 GHz, 1 nanosegundo.</li><li>Más frecuencia suele dar más velocidad, pero también más calor y consumo.</li></ul>
+
+                    <h4>3.1.7 Circuitos de control</h4>
+                    <p>Controladores que gestionan, coordinan y sincronizan la transferencia de datos entre CPU/memoria y periféricos: interpretan órdenes de la CPU, gestionan el reloj y verifican el estado del periférico (ocupado, listo, error). Incluyen registros de estado, control y datos, y lógica de decodificación de direcciones. Operan mediante E/S programada, interrupciones o DMA.</p>
+
+                    <h4>3.1.8 Circuitos de video</h4>
+                    <p>Controladores o adaptadores gráficos que convierten los datos digitales en señales para la pantalla. Reciben instrucciones de la CPU, procesan imágenes y usan su propia <strong>VRAM</strong> (imágenes, colores, texturas, frames, resolución). Muchos incluyen una <strong>GPU</strong>, especializada en cálculos gráficos.</p>
+                </div>
+            </details>
+
+            <details class="topic" id="t-3-2">
+                <summary><span class="t-num">3.2</span><span class="t-title">Aplicaciones</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>Este punto trata cómo el hardware (procesadores, buses, memoria y periféricos) se <strong>diseña, selecciona y optimiza</strong> para tareas específicas: se evalúa la potencia, el ancho de banda y la E/S que necesita cada tipo de software, y la integración entre chipset, memoria e interfaces para que el sistema sea estable y eficiente.</p>
+
+                    <h4>3.2.1 Entrada / salida</h4>
+                    <div class="grid3">
+                        <div class="mini-card"><h5>Entrada</h5><p>Teclado, mouse, micrófono, cámara, escáner.</p></div>
+                        <div class="mini-card"><h5>Salida</h5><p>Monitor, bocinas, impresora, proyector.</p></div>
+                        <div class="mini-card"><h5>Ambas</h5><p>Pantalla táctil, USB, tarjeta de red, disco externo.</p></div>
+                    </div>
+                    <p>Se conectan por USB, HDMI, audio, Ethernet o Bluetooth, y cada dispositivo tiene un controlador que sirve de “traductor”. La CPU se comunica con ellos por E/S programada, por interrupciones o por DMA.</p>
+
+                    <h4>3.2.2 Almacenamiento</h4>
+                    <p>Subsistema que conserva instrucciones y datos, organizado en una <strong>jerarquía</strong> que equilibra costo, velocidad y capacidad:</p>
+                    <ol><li><b>Registros</b> del procesador.</li><li><b>Caché L1, L2, L3</b> (SRAM).</li><li><b>Memoria principal</b> (DRAM, volátil).</li><li><b>Almacenamiento secundario</b> no volátil: SSD NVMe/SATA y HDD.</li></ol>
+                    <p>Mecanismos clave: el <b>principio de localidad</b> (espacial y temporal, la base de la caché), el <b>mapeo de memoria</b> mediante el bus de direcciones y el <b>DMA</b> para mover bloques del disco a la RAM.</p>
+
+                    <h4>3.2.3 Fuentes de alimentación</h4>
+                    <p>Obtienen energía de la red eléctrica en los voltajes requeridos y protegen frente a fluctuaciones como la sobretensión.</p>
+                    <div class="two-col">
+                        <div class="mini-card"><h5>Lineales</h5><p>Transformador → rectificador → filtro → regulador. Bajo costo, pero menos eficientes: parte de la energía se pierde como calor.</p></div>
+                        <div class="mini-card"><h5>Conmutadas</h5><p>Rectificador → conmutador (transistores) → transformador → rectificador → salida. Más eficientes, más pequeñas y se calientan menos; son las que usan las PC.</p></div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="topic" id="t-3-3">
+                <summary><span class="t-num">3.3</span><span class="t-title">Ambientes de servicio</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>Son las infraestructuras de cómputo (hardware, servidores, redes y almacenamiento) diseñadas para ejecutar y mantener las aplicaciones que dan servicio a distintos sectores. Deben garantizar <strong>disponibilidad</strong>, <strong>escalabilidad</strong> y <strong>protección de la información</strong>. Cada ambiente exige un diseño distinto: no es lo mismo un punto de venta local que un servidor industrial o un centro de datos de comercio electrónico.</p>
+
+                    <h4>3.3.1 Negocios</h4>
+                    <p>Equipos que necesita una empresa para trabajar: computadoras y laptops, servidores para clientes, ventas e inventario, redes cableadas y WiFi, puntos de venta (caja, lector de códigos, impresora de tickets, terminal), sistemas ERP y respaldos en la nube.</p>
+                    <div class="keybox"><b>Ejemplo:</b> en una tienda, el lector de códigos (E/S) registra la venta en la computadora, el servidor actualiza el inventario y la red conecta todo, así el inventario se descuenta solo.</div>
+
+                    <h4>3.3.2 Industria</h4>
+                    <p>Sector dedicado al diseño, fabricación y venta de los componentes de hardware.</p>
+                    <ul><li><b>Diseñadores fabless:</b> crean arquitecturas sin fábrica propia (Nvidia, AMD, Apple, Qualcomm) o licencian diseños (ARM, RISC-V).</li><li><b>Fundidoras:</b> fabrican los chips en obleas de silicio (TSMC, Samsung Foundry, Intel Foundry).</li><li><b>Empresas EDA e IP:</b> software de diseño de circuitos (Synopsys, Cadence).</li><li><b>Arquitecturas dominantes:</b> x86 (escritorio y servidores), ARM (móviles y nube eficiente) y RISC-V (abierta, para embebidos e IA).</li><li><b>Tendencias:</b> aceleradores de IA (GPU, TPU, NPU) y una cadena de suministro concentrada en pocos puntos del mundo.</li></ul>
+
+                    <h4>3.3.3 Comercio electrónico</h4>
+                    <p>Compraventa de bienes y servicios por Internet entre empresas, consumidores o ambos: tiendas en línea, plataformas de economía colaborativa, comercio social en redes y venta de productos digitales. Requiere servidores y centros de datos capaces de atender miles o millones de visitas simultáneas con seguridad y alta disponibilidad.</p>
+                </div>
+            </details>
+        </div>
+
+        <!-- ============ UNIDAD 4 ============ -->
+        <div class="unit-pane" id="u4">
+            <div class="unit-head">
+                <div>
+                    <div class="kicker">Unidad 4</div>
+                    <h3>Procesamiento paralelo</h3>
+                    <p>Cómo muchos procesadores trabajan juntos: clasificación, memoria compartida y distribuida, redes de interconexión y supercomputadoras.</p>
+                </div>
+                <button class="btn-doc btn-gold" type="button" data-pres="5">Ver presentación</button>
+            </div>
+            <div class="unit-controls"><button class="link-btn" data-expand="u4">Abrir todos</button><button class="link-btn" data-collapse="u4">Cerrar todos</button></div>
+
+            <details class="topic" id="t-4-1">
+                <summary><span class="t-num">4.1</span><span class="t-title">Aspectos básicos de la computación paralela</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>La computación paralela es el <strong>uso simultáneo de múltiples recursos de cómputo</strong> para resolver un problema: se divide en partes que se ejecutan al mismo tiempo en distintos procesadores, coordinadas por un mecanismo de control.</p>
+                    <div class="diagram"><div class="flow"><div class="bx soft">Problema grande</div><div class="ar">→</div><div class="bx">Se divide en tareas</div><div class="ar">→</div><div class="bx">Cada tarea en un procesador</div><div class="ar">→</div><div class="bx alt">Se combinan resultados</div></div></div>
+                    <h4>¿Por qué paralelismo?</h4>
+                    <p>Hasta cerca de 2005 los procesadores se aceleraban subiendo la frecuencia, pero la potencia crece como <code>P ≈ C · V² · f</code> y los chips llegaron a su límite térmico. La industria cambió a <strong>más núcleos en lugar de núcleos más rápidos</strong>, así que el software debe ser paralelo para aprovecharlos.</p>
+                    <h4>Conceptos clave</h4>
+                    <div class="grid3">
+                        <div class="mini-card"><h5>Tarea</h5><p>Unidad lógica de trabajo para un procesador.</p></div>
+                        <div class="mini-card"><h5>Granularidad</h5><p>Relación cómputo/comunicación: fina (muchas tareas pequeñas) o gruesa.</p></div>
+                        <div class="mini-card"><h5>Comunicación</h5><p>Por memoria compartida o por mensajes.</p></div>
+                        <div class="mini-card"><h5>Sincronización</h5><p>Candados, semáforos y barreras.</p></div>
+                        <div class="mini-card"><h5>Balanceo de carga</h5><p>Que ningún procesador quede ocioso.</p></div>
+                        <div class="mini-card"><h5>Escalabilidad</h5><p>Mejorar al agregar procesadores.</p></div>
+                    </div>
+                    <p><b>Concurrencia ≠ paralelismo:</b> en la concurrencia las tareas se intercalan en un solo núcleo y parecen simultáneas; en el paralelismo se ejecutan realmente al mismo tiempo en recursos distintos.</p>
+                    <h4>Medidas de rendimiento</h4>
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>Métrica</th><th>Fórmula</th><th>Significado</th></tr>
+                        <tr><td>Aceleración (speedup)</td><td><code>S(p) = T₁ / Tₚ</code></td><td>Cuántas veces más rápido con p procesadores.</td></tr>
+                        <tr><td>Eficiencia</td><td><code>E(p) = S(p) / p</code></td><td>Aprovechamiento de cada procesador (ideal 1).</td></tr>
+                        <tr><td>Costo</td><td><code>C = p · Tₚ</code></td><td>Trabajo total; óptimo si es igual a T₁.</td></tr>
+                    </table></div>
+                    <p>Ejemplo: 120 s en 1 núcleo y 20 s en 8 núcleos → S = 6 y E = 0.75 (75 %).</p>
+                    <div class="two-col">
+                        <div class="mini-card"><h5>Ley de Amdahl (1967)</h5><p><code>S(p) = 1 / [(1 − f) + f / p]</code>, donde f es la fracción paralelizable. La parte secuencial limita todo: aunque p → ∞, el máximo es <code>1 / (1 − f)</code>. Con f = 95 %, el tope es 20×.</p></div>
+                        <div class="mini-card"><h5>Ley de Gustafson (1988)</h5><p><code>S(p) = p − α(p − 1)</code>, con α la fracción secuencial. Si el problema crece con los procesadores, la aceleración es mucho mayor: con α = 5 % y p = 100, S ≈ 95.</p></div>
+                    </div>
+                    <div class="calc diagram" id="amdahl">
+                        <b style="color:var(--navy)">Calculadora de Amdahl</b>
+                        <div class="two-col" style="margin-top:10px">
+                            <label style="font-size:14px">Fracción paralela f: <b id="afv">90 %</b><input id="af" type="range" min="0" max="99" value="90" style="width:100%;accent-color:var(--gold)"></label>
+                            <label style="font-size:14px">Procesadores p: <b id="apv">16</b><input id="ap" type="range" min="0" max="12" value="4" style="width:100%;accent-color:var(--gold)"></label>
+                        </div>
+                        <div class="grid3" style="margin-top:12px">
+                            <div class="mini-card"><h5>Aceleración</h5><p style="font-size:22px;font-weight:700;color:var(--navy)" id="aS">—</p></div>
+                            <div class="mini-card"><h5>Eficiencia</h5><p style="font-size:22px;font-weight:700;color:var(--navy)" id="aE">—</p></div>
+                            <div class="mini-card"><h5>Máximo posible</h5><p style="font-size:22px;font-weight:700;color:var(--navy)" id="aM">—</p></div>
+                        </div>
+                    </div>
+                    <h4>Niveles de paralelismo</h4>
+                    <ul><li><b>Bit:</b> aumentar el tamaño de palabra (8 → 16 → 32 → 64 bits).</li><li><b>Instrucción (ILP):</b> pipeline, superescalar, ejecución fuera de orden.</li><li><b>Datos:</b> la misma operación sobre muchos datos (SIMD, GPU).</li><li><b>Tareas / hilos:</b> distintas tareas en distintos núcleos o computadoras.</li></ul>
+                    <div class="two-col">
+                        <div class="mini-card good"><h5>Ventajas</h5><ul><li>Menor tiempo de respuesta.</li><li>Resolver problemas imposibles para una sola máquina (clima, genómica, IA).</li><li>Mejor costo/rendimiento con hardware común.</li><li>Tolerancia a fallos por redundancia.</li></ul></div>
+                        <div class="mini-card bad"><h5>Retos</h5><ul><li>Condiciones de carrera e interbloqueos.</li><li>La comunicación cuesta tiempo.</li><li>Balancear la carga no es trivial.</li><li>Errores no deterministas difíciles de depurar.</li></ul></div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="topic" id="t-4-2">
+                <summary><span class="t-num">4.2</span><span class="t-title">Tipos de computación paralela</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <div class="grid3">
+                        <div class="mini-card"><h5>Multinúcleo</h5><p>Varios núcleos en un chip que comparten memoria (laptops, celulares).</p></div>
+                        <div class="mini-card"><h5>SMP</h5><p>Multiprocesador simétrico: procesadores iguales, una memoria y un sistema operativo.</p></div>
+                        <div class="mini-card"><h5>Clúster</h5><p>Computadoras completas unidas por una red rápida que trabajan como un solo sistema.</p></div>
+                        <div class="mini-card"><h5>MPP</h5><p>Procesamiento masivamente paralelo: miles de nodos con red propietaria (supercomputadoras).</p></div>
+                        <div class="mini-card"><h5>Grid y nube</h5><p>Recursos distribuidos coordinados por software (BOINC, AWS).</p></div>
+                        <div class="mini-card"><h5>Aceleradores</h5><p>GPU, TPU y FPGA para paralelismo de datos.</p></div>
+                    </div>
+
+                    <h4 id="t-4-2-1">4.2.1 Clasificación: taxonomía de Flynn (1966)</h4>
+                    <p>Clasifica las máquinas según el número de <strong>flujos de instrucciones</strong> y de <strong>flujos de datos</strong>.</p>
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>Clase</th><th>Instrucciones · Datos</th><th>Descripción</th><th>Ejemplos</th></tr>
+                        <tr><td><b>SISD</b></td><td>1 · 1</td><td>Computadora secuencial clásica (von Neumann).</td><td>Intel 8086, microcontroladores</td></tr>
+                        <tr><td><b>SIMD</b></td><td>1 · muchos</td><td>Una unidad de control envía la misma instrucción a muchas unidades que operan datos distintos.</td><td>Cray-1, SSE/AVX/NEON, GPU (SIMT)</td></tr>
+                        <tr><td><b>MISD</b></td><td>muchos · 1</td><td>Instrucciones distintas sobre el mismo dato. Casi no existe comercialmente.</td><td>Sistemas redundantes de control de vuelo</td></tr>
+                        <tr><td><b>MIMD</b></td><td>muchos · muchos</td><td>Cada procesador ejecuta su programa con sus datos. La más común hoy.</td><td>Multinúcleos, clústeres</td></tr>
+                    </table></div>
+                    <p>MIMD se divide en <strong>multiprocesadores</strong> (memoria compartida: UMA, NUMA, COMA) y <strong>multicomputadores</strong> (memoria distribuida: MPP y clústeres). En programación se distingue <b>SPMD</b> (todos ejecutan el mismo programa sobre su porción de datos, típico de MPI y OpenMP) y <b>MPMD</b> (programas distintos, como maestro–trabajadores).</p>
+
+                    <h4 id="t-4-2-2">4.2.2 Arquitectura de computadores secuenciales</h4>
+                    <p>El modelo de von Neumann (1945): CPU (unidad de control, ALU, registros PC, IR, MAR, MDR, ACC), memoria principal con instrucciones y datos, E/S y un bus del sistema. Ejecuta <strong>una instrucción a la vez</strong> con el ciclo búsqueda → decodificación → ejecución → escritura.</p>
+                    <p>Su problema es el <strong>cuello de botella de von Neumann</strong> (término de John Backus, 1977): la CPU es mucho más rápida que la memoria y todo pasa por un único bus. Mejoras que se añadieron:</p>
+                    <ul><li><b>Pipeline de 5 etapas</b> (IF, ID, EX, MEM, WB): 5 instrucciones pasan de 25 a 9 ciclos. Sus riesgos son estructurales, de datos (se resuelven con forwarding o burbujas) y de control (predicción de saltos).</li><li><b>Superescalar, ejecución fuera de orden, VLIW y SMT</b> (Hyper-Threading).</li><li><b>Jerarquía de memoria</b> basada en la localidad temporal y espacial: registros ≈ 0.3 ns, L1 ≈ 1 ns, L2 ≈ 3–5 ns, L3 ≈ 10–20 ns, RAM ≈ 60–100 ns, SSD ≈ 50–150 µs, disco ≈ 5–10 ms.</li><li><b>Arquitectura Harvard</b> en cachés L1, DSP y microcontroladores.</li></ul>
+
+                    <h4 id="t-4-2-3">4.2.3 Organización de direcciones de memoria</h4>
+                    <div class="two-col">
+                        <div class="mini-card"><h5>Espacio compartido</h5><p>Todos los procesadores ven la misma memoria y una dirección significa lo mismo para todos. Se comunican con LOAD/STORE.</p></div>
+                        <div class="mini-card"><h5>Espacio distribuido</h5><p>Cada procesador tiene su memoria privada; para compartir datos se envían mensajes (SEND/RECEIVE).</p></div>
+                    </div>
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>Modelo</th><th>Significado</th><th>Característica</th></tr>
+                        <tr><td><b>UMA</b></td><td>Uniform Memory Access</td><td>Mismo tiempo de acceso a cualquier dirección (SMP con bus).</td></tr>
+                        <tr><td><b>NUMA</b></td><td>Non-Uniform Memory Access</td><td>Memoria local rápida, remota lenta. Con coherencia de caché: CC-NUMA.</td></tr>
+                        <tr><td><b>COMA</b></td><td>Cache-Only Memory Architecture</td><td>Toda la memoria actúa como caché; los datos migran a quien los usa.</td></tr>
+                    </table></div>
+                    <p><b>Entrelazado de memoria:</b> la memoria se divide en bancos que trabajan en paralelo. En orden bajo, el módulo es <code>dirección mod m</code>, así direcciones consecutivas caen en módulos distintos. <b>Memoria virtual:</b> la MMU traduce direcciones virtuales a físicas con tablas de páginas, y la TLB guarda las traducciones recientes.</p>
+                </div>
+            </details>
+
+            <details class="topic" id="t-4-3">
+                <summary><span class="t-num">4.3</span><span class="t-title">Sistemas de memoria compartida: multiprocesadores</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>Un multiprocesador es un sistema MIMD con dos o más procesadores que comparten un <strong>espacio de direcciones único</strong>, se comunican leyendo y escribiendo variables compartidas y son controlados por un solo sistema operativo. Se programan con hilos: Pthreads, OpenMP o hilos de Java.</p>
+                    <h4>Coherencia de caché</h4>
+                    <p>Si P1 y P2 tienen X = 5 en su caché y P1 escribe X = 7, P2 sigue viendo 5: datos inconsistentes. Soluciones: <b>invalidación</b> (al escribir se invalidan las demás copias, la más usada) o <b>actualización</b> (se envía el nuevo valor a todas, con más tráfico). Mecanismos: <b>snooping</b> (cada caché espía el bus; simple pero no escala) y <b>directorio</b> (registra quién tiene cada bloque; escala a cientos de procesadores).</p>
+                    <div class="grid4">
+                        <div class="mini-card"><h5>M · Modificado</h5><p>Solo esta caché lo tiene y está cambiado.</p></div>
+                        <div class="mini-card"><h5>E · Exclusivo</h5><p>Solo esta caché lo tiene, igual que memoria.</p></div>
+                        <div class="mini-card"><h5>S · Compartido</h5><p>Varias cachés lo tienen, todas iguales.</p></div>
+                        <div class="mini-card"><h5>I · Inválido</h5><p>La copia no sirve; hay que volver a leer.</p></div>
+                    </div>
+                    <p><b>Sincronización:</b> dos hilos que hacen <code>contador++</code> a la vez pueden perder un incremento (condición de carrera). Se evita con candados (mutex), instrucciones atómicas (test-and-set, compare-and-swap), semáforos y barreras.</p>
+                    <div class="two-col">
+                        <div class="mini-card good"><h5>Ventajas</h5><ul><li>Programación más sencilla.</li><li>Comunicación a velocidad de memoria.</li><li>Un solo sistema operativo.</li></ul></div>
+                        <div class="mini-card bad"><h5>Desventajas</h5><ul><li>Escalabilidad limitada por el bus o la red.</li><li>Coherencia costosa y contención por la memoria.</li></ul></div>
+                    </div>
+
+                    <h4 id="t-4-3-1">4.3.1 Redes de interconexión dinámicas (indirectas)</h4>
+                    <p>Las conexiones se establecen <strong>en tiempo de ejecución</strong> mediante conmutadores; los procesadores no están unidos directamente entre sí. Hay dos familias: de <b>medio compartido</b> (bus) y <b>conmutadas</b> (crossbar y redes multietapa).</p>
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>Característica</th><th>Bus</th><th>Multietapa (Omega)</th><th>Crossbar</th></tr>
+                        <tr><td>Costo en conmutadores</td><td>O(N)</td><td>O(N log N)</td><td>O(N²)</td></tr>
+                        <tr><td>Latencia</td><td>Constante</td><td>O(log N)</td><td>Constante</td></tr>
+                        <tr><td>Ancho de banda por procesador</td><td>O(1/N)</td><td>O(1) a O(1/N)</td><td>O(1)</td></tr>
+                        <tr><td>Bloqueo</td><td>Sí (una a la vez)</td><td>Parcial</td><td>No</td></tr>
+                    </table></div>
+                    <ul><li><b>Bus:</b> todos comparten un canal y un árbitro decide el turno; simple y barato, útil solo para pocos procesadores.</li><li><b>Crossbar:</b> matriz N × M de conmutadores; no bloqueante, pero con 1 000 procesadores necesita un millón de conmutadores.</li><li><b>Omega</b> (Lawrie, 1975): log₂N etapas de conmutadores 2×2 unidas por <em>perfect shuffle</em>, enrutadas por etiqueta de destino (bit 0 → salida superior, 1 → inferior). Otras: butterfly, baseline, Benes y Clos.</li><li><b>Conmutación:</b> de circuitos (se reserva el camino) o de paquetes; store-and-forward vs. wormhole/cut-through (usado en supercomputadoras).</li></ul>
+                </div>
+            </details>
+
+            <details class="topic" id="t-4-4">
+                <summary><span class="t-num">4.4</span><span class="t-title">Sistemas de memoria distribuida: multicomputadores</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <p>Un multicomputador es un conjunto de nodos, cada uno con <strong>procesador + memoria local + interfaz de red</strong>. No hay espacio de direcciones global: los nodos cooperan <strong>enviando mensajes</strong>, y cada uno suele ejecutar su propia copia del sistema operativo. Ejemplos: clústeres Beowulf, MPP y las supercomputadoras del TOP500.</p>
+                    <div class="code"><span class="c">// MPI: el proceso 0 envía un dato al proceso 1</span>
+MPI_Init(&amp;argc, &amp;argv);
+MPI_Comm_rank(MPI_COMM_WORLD, &amp;rank);
+if (rank == 0) MPI_Send(&amp;dato, 1, MPI_INT, 1, 0, MPI_COMM_WORLD);
+else if (rank == 1) MPI_Recv(&amp;dato, 1, MPI_INT, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+MPI_Finalize();</div>
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>Aspecto</th><th>Multiprocesador (compartida)</th><th>Multicomputador (distribuida)</th></tr>
+                        <tr><td>Espacio de direcciones</td><td>Único y global</td><td>Privado por nodo</td></tr>
+                        <tr><td>Comunicación</td><td>Variables compartidas</td><td>Mensajes</td></tr>
+                        <tr><td>Red típica</td><td>Dinámica: bus, crossbar, multietapa</td><td>Estática: malla, toro, hipercubo, árbol</td></tr>
+                        <tr><td>Coherencia</td><td>Necesaria (MESI, directorio)</td><td>No aplica</td></tr>
+                        <tr><td>Escalabilidad</td><td>Decenas a cientos</td><td>Miles a millones</td></tr>
+                        <tr><td>Programación</td><td>OpenMP, Pthreads</td><td>MPI</td></tr>
+                    </table></div>
+                    <p><b>Sistemas híbridos:</b> hoy las supercomputadoras combinan ambos modelos: memoria compartida dentro de cada nodo (multinúcleo + GPU, con OpenMP) y memoria distribuida entre nodos (con MPI).</p>
+
+                    <h4 id="t-4-4-1">4.4.1 Redes de interconexión estáticas</h4>
+                    <p>Enlaces fijos punto a punto entre nodos. Se evalúan por su <b>diámetro</b> (máxima distancia en saltos), <b>grado</b> (enlaces por nodo), <b>ancho de bisección</b> (enlaces a cortar para partir la red en dos), <b>costo</b> (total de enlaces), conectividad y simetría.</p>
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>Topología</th><th>Diámetro</th><th>Bisección</th><th>Grado</th><th>Enlaces</th></tr>
+                        <tr><td>Completa</td><td>1</td><td>p²/4</td><td>p − 1</td><td>p(p − 1)/2</td></tr>
+                        <tr><td>Estrella</td><td>2</td><td>1</td><td>p − 1</td><td>p − 1</td></tr>
+                        <tr><td>Lineal</td><td>p − 1</td><td>1</td><td>2</td><td>p − 1</td></tr>
+                        <tr><td>Anillo</td><td>⌊p/2⌋</td><td>2</td><td>2</td><td>p</td></tr>
+                        <tr><td>Árbol binario</td><td>2 log((p+1)/2)</td><td>1</td><td>3</td><td>p − 1</td></tr>
+                        <tr><td>Malla 2D</td><td>2(√p − 1)</td><td>√p</td><td>4</td><td>2(p − √p)</td></tr>
+                        <tr><td>Toro 2D</td><td>2⌊√p/2⌋</td><td>2√p</td><td>4</td><td>2p</td></tr>
+                        <tr><td>Hipercubo</td><td>log p</td><td>p/2</td><td>log p</td><td>(p log p)/2</td></tr>
+                    </table></div>
+                    <ul><li><b>Fat tree</b> (Leiserson, 1985): los enlaces se engrosan hacia la raíz; muy usado con InfiniBand.</li><li><b>Toro:</b> malla con conexiones envolventes; IBM Blue Gene usó toros 3D y 5D.</li><li><b>Hipercubo:</b> 2ᵈ nodos; dos nodos son vecinos si sus etiquetas difieren en un bit (Cosmic Cube, Intel iPSC, CM-2).</li><li><b>Enrutamiento:</b> XY en mallas (primero X, luego Y), e-cube en hipercubos (000 → 001 → 101) y adaptativo ante congestión.</li></ul>
+                    <p style="font-size:13px;color:var(--gray)">Fórmulas: Grama, Gupta, Karypis y Kumar, <i>Introduction to Parallel Computing</i>.</p>
+                </div>
+            </details>
+
+            <details class="topic" id="t-4-5">
+                <summary><span class="t-num">4.5</span><span class="t-title">Casos de estudio</span><span class="t-chev">▾</span></summary>
+                <div class="t-body">
+                    <h4>Supercomputadoras (TOP500)</h4>
+                    <p>El TOP500 mide el rendimiento con el benchmark HPL (Linpack). 1 exaflops = 10¹⁸ operaciones por segundo. Según la presentación del equipo (lista de junio de 2026):</p>
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>#</th><th>Sistema</th><th>País</th><th>Rendimiento</th><th>Arquitectura</th></tr>
+                        <tr><td>1</td><td>LineShine</td><td>China</td><td>2,198.4 PFLOPS</td><td>Solo CPU LingKun LX2, red LingQi</td></tr>
+                        <tr><td>2</td><td>El Capitan</td><td>EE. UU.</td><td>1,809.0 PFLOPS</td><td>AMD MI300A (CPU+GPU con memoria HBM compartida), Slingshot-11</td></tr>
+                        <tr><td>3</td><td>Frontier</td><td>EE. UU.</td><td>1,353.0 PFLOPS</td><td>AMD EPYC + MI250X; primera en superar el exaflops (2022)</td></tr>
+                        <tr><td>4</td><td>Aurora</td><td>EE. UU.</td><td>1,012.0 PFLOPS</td><td>Intel Xeon Max + GPU Max</td></tr>
+                        <tr><td>5</td><td>JUPITER Booster</td><td>Alemania</td><td>1,000.0 PFLOPS</td><td>NVIDIA GH200, InfiniBand</td></tr>
+                    </table></div>
+                    <div class="grid3">
+                        <div class="mini-card"><h5>GPU</h5><p>Miles de núcleos simples; agrupa hilos de 32 en 32 (warps) que ejecutan la misma instrucción: modelo SIMT, primo de SIMD. Por eso entrena modelos de IA.</p></div>
+                        <div class="mini-card"><h5>Tu laptop</h5><p>4 a 24 núcleos con L1/L2 privadas y L3 compartida: un multiprocesador UMA en pequeño, con coherencia tipo MESI. Los diseños con chiplets se comportan como NUMA.</p></div>
+                        <div class="mini-card"><h5>MapReduce (Google, 2004)</h5><p>Map → Shuffle → Reduce sobre miles de computadoras comunes; si una falla, su tarea se repite en otra. Base de Hadoop y Spark.</p></div>
+                    </div>
+                    <p><b>Multiplicación de matrices en paralelo:</b> el algoritmo secuencial hace n³ multiplicaciones; se divide C en bloques y cada procesador calcula uno. En memoria compartida cada hilo lee A y B directamente (OpenMP); en distribuida hay que enviar filas y columnas (algoritmo de Cannon en malla toroidal).</p>
+                    <div class="tbl-wrap"><table class="tbl">
+                        <tr><th>Caso</th><th>Flynn</th><th>Memoria</th><th>Interconexión</th></tr>
+                        <tr><td>Laptop multinúcleo</td><td>MIMD</td><td>Compartida (UMA / NUMA)</td><td>Anillo o malla en el chip</td></tr>
+                        <tr><td>GPU</td><td>SIMD / SIMT</td><td>Compartida en la tarjeta</td><td>Crossbar interno</td></tr>
+                        <tr><td>Clúster MapReduce</td><td>MIMD</td><td>Distribuida</td><td>Ethernet, fat tree</td></tr>
+                        <tr><td>Frontier / El Capitan</td><td>MIMD + SIMD</td><td>Híbrida</td><td>Slingshot (dragonfly)</td></tr>
+                    </table></div>
+                </div>
+            </details>
+        </div>
+        </div>
+        <p class="no-results" id="no-results">No se encontró ningún tema con esa palabra.</p>
+    </div>
+</section>
+
+<!-- ================= HARDWARE ================= -->
+<section id="hardware" class="hw-section">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-tag">Temas complementarios</span>
+            <h2 class="section-title">Hardware actual</h2>
+            <p class="section-sub">Memorias RAM, gamas de equipos y procesadores Intel y AMD, según las investigaciones de los equipos.</p>
+        </div>
+
+        <div class="hw-block">
+            <h3>💾 Memoria RAM</h3>
+            <p class="lead">La RAM (Random Access Memory) guarda de forma temporal los datos de los programas en uso para que la CPU los lea casi al instante. Se mide en GB y su velocidad es clave para la multitarea y los juegos.</p>
+            <div class="ram-grid">
+                <div class="ram-card"><div class="ic">⚡</div><h4>Lectura y escritura rápida</h4><p>Es volátil: al apagar o reiniciar el equipo todo se borra, a diferencia del disco o SSD.</p></div>
+                <div class="ram-card"><div class="ic">🔁</div><h4>Intermediaria con la CPU</h4><p>El sistema operativo carga los programas del almacenamiento (lento) a la RAM (muy rápida).</p></div>
+                <div class="ram-card"><div class="ic">🎯</div><h4>Acceso aleatorio</h4><p>Se accede a cualquier posición en el mismo tiempo, sin leer en orden como las cintas.</p></div>
+                <div class="ram-card"><div class="ic">🔬</div><h4>Estructura interna</h4><p>Matriz de condensadores y transistores; cada celda guarda un bit según esté cargada o no.</p></div>
+            </div>
+            <p style="margin:22px 0 12px;color:var(--gray);line-height:1.7"><b style="color:var(--navy)">DRAM</b> es la más común y económica; <b style="color:var(--navy)">SRAM</b> es más rápida y costosa, por eso se usa en la caché. Sus características principales son la capacidad (GB), la velocidad (MHz o MT/s) y la latencia.</p>
+            <div class="tbl-wrap" style="background:#fff"><table class="tbl">
+                <tr><th>Generación</th><th>Velocidad</th><th>Voltaje</th><th>Capacidad por módulo</th><th>Pines</th><th>Novedades</th></tr>
+                <tr><td><b>DDR3</b></td><td>1066 – 2133 MHz</td><td>1.5 – 1.65 V</td><td>1 – 16 GB</td><td>240</td><td>Transmite dos veces por ciclo; perfiles XMP. Estándar casi una década, reemplazada desde 2014.</td></tr>
+                <tr><td><b>DDR4</b></td><td>2133 – 3200 MHz (más de 4000 en alto rendimiento)</td><td>1.2 V</td><td>hasta 32 – 64 GB</td><td>288 (DIMM) · 260 (SODIMM)</td><td>Hasta 40 % menos consumo que DDR3.</td></tr>
+                <tr><td><b>DDR5</b></td><td>desde 4800 MT/s (más de 8000)</td><td>1.1 V</td><td>64 – 128 GB</td><td>288</td><td>Dos canales de 32 bits por módulo, On-Die ECC y chip de energía PMIC.</td></tr>
+            </table></div>
+            <p style="margin-top:12px;font-size:14px;color:var(--gray)"><b style="color:var(--navy)">Ejemplos:</b> Corsair Vengeance / Vengeance Pro (disipadores de aluminio, overclock estable a 2133 MHz o más) y G.Skill Ripjaws X (latencia CL9 a 1600 MHz, compatible con Intel y AMD FX).</p>
+        </div>
+
+        <div class="hw-block">
+            <h3>📊 Gamas de equipos</h3>
+            <p class="lead">Una gama es el nivel con el que se clasifican los equipos (baja, media y alta) según su rendimiento, materiales y precio.</p>
+            <div class="gama-grid">
+                <div class="gama baja"><h4>Gama baja</h4><p>Equipos económicos para navegar, ofimática y multimedia. Su ventaja es el precio; se quedan cortos en juegos modernos o diseño.</p>
+                    <ul><li><b>Procesador</b>Core i3, Pentium, Ryzen 3</li><li><b>RAM</b>4 – 8 GB</li><li><b>Almacenamiento</b>HDD 500 GB – 1 TB o SSD 128 – 256 GB</li><li><b>Gráficos</b>Integrados</li><li><b>Para</b>Estudiantes y oficinas pequeñas</li></ul></div>
+                <div class="gama media"><h4>Gama media</h4><p>Equilibrio entre rendimiento, precio y funcionalidad: programar, editar contenido ligero y jugar sin problemas.</p>
+                    <ul><li><b>Procesador</b>Core i5, Ryzen 5</li><li><b>RAM</b>8 – 16 GB</li><li><b>Almacenamiento</b>SSD</li><li><b>Gráficos</b>Dedicados NVIDIA o AMD</li><li><b>Para</b>Estudiantes, oficinistas, uso general</li></ul></div>
+                <div class="gama alta"><h4>Gama alta</h4><p>Lo mejor en tecnología, materiales y rendimiento: modelos premium para quien busca potencia y funciones avanzadas.</p>
+                    <ul><li><b>Procesador</b>Core i7/i9, Ryzen 7/9, Apple, Snapdragon</li><li><b>Pantalla</b>Alta resolución, 120 Hz o más</li><li><b>Construcción</b>Materiales premium, IP68</li><li><b>Batería</b>+5000 mAh, carga rápida</li><li><b>Para</b>Gaming, creación, uso profesional</li></ul></div>
+            </div>
+        </div>
+
+        <div class="hw-block">
+            <h3>🧠 Procesadores Intel y AMD</h3>
+            <p class="lead">Comparativa de los procesadores analizados, por marca y gama. La barra indica el número de hilos relativo al más alto de la tabla.</p>
+            <div class="filters" id="cpu-filters">
+                <button class="chip active" data-f="gama" data-v="todas">Todas las gamas</button>
+                <button class="chip" data-f="gama" data-v="baja">Baja</button>
+                <button class="chip" data-f="gama" data-v="media">Media</button>
+                <button class="chip" data-f="gama" data-v="alta">Alta</button>
+                <button class="chip sep active" data-f="marca" data-v="todas">Intel y AMD</button>
+                <button class="chip" data-f="marca" data-v="intel">Intel</button>
+                <button class="chip" data-f="marca" data-v="amd">AMD</button>
+            </div>
+            <div class="tbl-wrap" style="background:#fff"><table class="tbl" id="cpu-table">
+                <thead><tr><th>Procesador</th><th>Gama</th><th>Núcleos / hilos</th><th>Frecuencia (base → turbo)</th><th>Caché L3</th><th>TDP base</th><th>Notas</th></tr></thead>
+                <tbody></tbody>
+            </table></div>
+            <p style="margin-top:12px;font-size:13px;color:var(--gray)">Datos tomados de la presentación “Procesadores Intel y AMD”. La “F” de Intel indica que no trae gráficos integrados; “K” y “X” indican multiplicador desbloqueado; “X3D” significa 3D V-Cache.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PRESENTACIONES ================= -->
+<section id="presentaciones" class="docs-section bg-white">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-tag">Material de exposición</span>
+            <h2 class="section-title">Presentaciones</h2>
+            <p class="section-sub">Las presentaciones de cada unidad y temas complementarios. Ábrelas aquí mismo o descárgalas.</p>
+        </div>
+        <div class="docs-toolbar">
+            <div class="search-box"><input type="search" id="buscar-presentaciones" placeholder="Buscar presentación..." aria-label="Buscar presentación"></div>
+            <span class="docs-count" id="count-presentaciones"></span>
+        </div>
+        <div class="docs-list" id="lista-presentaciones"></div>
+    </div>
+</section>
+
 <!-- REPORTES -->
-<section id="reportes" class="docs-section bg-white">
+<section id="reportes" class="docs-section bg-gray">
     <div class="section-container">
         <div class="section-header">
             <span class="section-tag">Documentos</span>
@@ -647,7 +1507,7 @@
 </section>
 
 <!-- TAREAS -->
-<section id="tareas" class="docs-section bg-gray">
+<section id="tareas" class="docs-section bg-white">
     <div class="section-container">
         <div class="section-header">
             <span class="section-tag">Documentos</span>
@@ -662,20 +1522,21 @@
     </div>
 </section>
 
-<!-- VISOR PDF -->
+<!-- VISOR -->
 <div class="pdf-modal" id="pdf-modal" onclick="if(event.target===this)closePdf()">
     <div class="pdf-modal-box">
         <div class="pdf-modal-head">
             <h3 id="pdf-modal-title"></h3>
+            <a id="pdf-modal-newtab" class="secondary" href="#" target="_blank" rel="noopener">↗ Abrir en pestaña</a>
             <a id="pdf-modal-download" href="#" download>⬇ Descargar</a>
             <button type="button" onclick="closePdf()" aria-label="Cerrar">✕</button>
         </div>
-        <iframe id="pdf-frame" title="Visor de PDF"></iframe>
+        <iframe id="pdf-frame" title="Visor de documentos" allowfullscreen></iframe>
     </div>
 </div>
 
 <!-- CONTACTO / UBICACION -->
-<section id="contacto" class="location-section">
+<section id="contacto" class="location-section" style="background:var(--gray-light)">
     <div class="section-container">
         <div class="section-header">
             <span class="section-tag">Contacto</span>
@@ -689,9 +1550,9 @@
                 </iframe>
             </div>
             <div class="location-cards">
-                <div class="loc-card"><h3>📍 Ubicación</h3><p>Instituto Tecnológico de Saltillo<br>Blvd. V. Carranza #2400, Col. Tecnológico</p></div>
-                <div class="loc-card"><h3>📝 Materia</h3><p>Arquitectura de Computadoras<br>Proyecto Integrador - Unidad 1</p></div>
-                <div class="loc-card"><h3>🌐 Sitio Web Oficial ITS</h3><p><a href="https://saltillo.tecnm.mx/" target="_blank" style="color:var(--navy); font-weight:600;">saltillo.tecnm.mx</a></p></div>
+                <div class="loc-card" style="background:#fff"><h3>📍 Ubicación</h3><p>Instituto Tecnológico de Saltillo<br>Blvd. V. Carranza #2400, Col. Tecnológico</p></div>
+                <div class="loc-card" style="background:#fff"><h3>📝 Materia</h3><p>Arquitectura de Computadoras<br>Proyecto Integrador · Unidades 1 a 4</p></div>
+                <div class="loc-card" style="background:#fff"><h3>🌐 Sitio Web Oficial ITS</h3><p><a href="https://saltillo.tecnm.mx/" target="_blank" style="color:var(--navy); font-weight:600;">saltillo.tecnm.mx</a></p></div>
             </div>
         </div>
     </div>
@@ -702,8 +1563,8 @@
     <div class="footer-grid">
         <div class="footer-brand">
             <div class="footer-logos">
-                <img src="IMG/tecnm.png" alt="TecNM" onerror="this.style.display='none'">
-                <img src="IMG/escudo_2977c841a7.png" alt="ITS" onerror="this.style.display='none'">
+                <img src="../IMG/tecnm.png" alt="TecNM" onerror="this.style.display='none'">
+                <img src="../IMG/escudo_2977c841a7.png" alt="ITS" onerror="this.style.display='none'">
             </div>
             <div class="footer-brand-text">
                 <h4>Instituto Tecnológico de Saltillo</h4>
@@ -714,9 +1575,11 @@
             <h4>Secciones</h4>
             <a href="#materia">La Materia</a>
             <a href="#temario">Temario</a>
+            <a href="#contenido">Contenido</a>
+            <a href="#hardware">Hardware</a>
+            <a href="#presentaciones">Presentaciones</a>
             <a href="#reportes">Reportes</a>
             <a href="#tareas">Tareas</a>
-            <a href="#contacto">Contacto y Ubicación</a>
         </div>
         <div class="footer-col">
             <h4>Evaluación</h4>
@@ -736,33 +1599,158 @@
     </div>
 </footer>
 
+<button class="to-top" id="to-top" aria-label="Volver arriba" onclick="window.scrollTo({top:0})">↑</button>
+
 <script>
+    /* ====== CARRUSEL ====== */
     let cur = 0;
     const slides = document.querySelectorAll('.hero-slide');
     const dots   = document.querySelectorAll('.hero-dot');
-
     function goSlide(i) {
-        if(slides.length === 0) return;
+        if (!slides.length) return;
         slides[cur].classList.remove('active');
         dots[cur].classList.remove('active');
         cur = ((i % slides.length) + slides.length) % slides.length;
         slides[cur].classList.add('active');
         dots[cur].classList.add('active');
     }
+    setInterval(() => goSlide(cur + 1), 5000);
 
-    setInterval(() => goSlide((cur + 1) % slides.length), 5000);
+    /* ====== NAV ACTIVA + BOTÓN SUBIR ====== */
+    const navLinks = [...document.querySelectorAll('.nav-link')];
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const toTop = document.getElementById('to-top');
+    function onScroll() {
+        const y = window.scrollY + 160;
+        let current = sections[0];
+        sections.forEach(s => { if (s.offsetTop <= y) current = s; });
+        navLinks.forEach(a => a.parentElement.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+        toTop.classList.toggle('show', window.scrollY > 600);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    navLinks.forEach(a => a.addEventListener('click', () => document.querySelector('.nav-menu').classList.remove('open')));
 
-    window.addEventListener('scroll', () => {
-        document.querySelector('.main-header').style.boxShadow =
-            window.scrollY > 80
-            ? '0 4px 24px rgba(26,58,110,0.18)'
-            : '0 2px 20px rgba(26,58,110,0.10)';
-    });
+    /* ====== PESTAÑAS Y TEMAS ====== */
+    const tabs = document.querySelectorAll('.tab');
+    function showTab(id) {
+        tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+        document.querySelectorAll('.unit-pane').forEach(p => p.classList.toggle('active', p.id === id));
+    }
+    tabs.forEach(t => t.addEventListener('click', () => {
+        const q = document.getElementById('buscar-contenido');
+        if (q.value) { q.value = ''; filtrarContenido(); }
+        showTab(t.dataset.tab);
+    }));
+    document.querySelectorAll('[data-expand]').forEach(b => b.addEventListener('click', () =>
+        document.querySelectorAll('#' + b.dataset.expand + ' details.topic').forEach(d => d.open = true)));
+    document.querySelectorAll('[data-collapse]').forEach(b => b.addEventListener('click', () =>
+        document.querySelectorAll('#' + b.dataset.collapse + ' details.topic').forEach(d => d.open = false)));
 
-    /* ====== REPORTES Y TAREAS ======
-       Para agregar uno nuevo: copia el PDF a su carpeta y añade una línea aquí.
-       file  = nombre exacto del archivo PDF
+    // "Ver tema →" desde el temario
+    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
+        const el = document.getElementById(b.dataset.goto);
+        if (!el) return;
+        const q = document.getElementById('buscar-contenido');
+        if (q.value) { q.value = ''; filtrarContenido(); }
+        showTab(el.closest('.unit-pane').id);
+        const det = el.tagName === 'DETAILS' ? el : el.closest('details');
+        det.open = true;
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+    }));
+    document.getElementById('qs-temas').textContent = document.querySelectorAll('details.topic').length;
+
+    // Búsqueda dentro del contenido
+    const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const panesWrap = document.getElementById('content-panes');
+    const topics = [...document.querySelectorAll('details.topic')];
+    topics.forEach(d => d.dataset.text = norm(d.textContent));
+    function filtrarContenido() {
+        const q = norm(document.getElementById('buscar-contenido').value.trim());
+        panesWrap.classList.toggle('searching', !!q);
+        let hits = 0;
+        document.querySelectorAll('.unit-pane').forEach(p => {
+            let paneHits = 0;
+            p.querySelectorAll('details.topic').forEach(d => {
+                const ok = !q || d.dataset.text.includes(q);
+                d.style.display = ok ? '' : 'none';
+                if (q) d.open = ok;
+                if (ok) paneHits++;
+            });
+            if (q) p.style.display = paneHits ? 'block' : 'none'; else p.style.display = '';
+            p.querySelector('.unit-controls').style.display = q ? 'none' : '';
+            hits += paneHits;
+        });
+        if (!q) topics.forEach(d => d.open = false);
+        document.getElementById('no-results').style.display = q && !hits ? 'block' : 'none';
+    }
+    document.getElementById('buscar-contenido').addEventListener('input', filtrarContenido);
+
+    /* ====== CALCULADORA DE AMDAHL ====== */
+    const af = document.getElementById('af'), ap = document.getElementById('ap');
+    function calc() {
+        const f = af.value / 100, p = Math.pow(2, +ap.value);
+        const S = 1 / ((1 - f) + f / p), M = 1 / (1 - f);
+        document.getElementById('afv').textContent = af.value + ' %';
+        document.getElementById('apv').textContent = p.toLocaleString('es-MX');
+        document.getElementById('aS').textContent = S.toFixed(2) + '×';
+        document.getElementById('aE').textContent = Math.round(S / p * 100) + ' %';
+        document.getElementById('aM').textContent = (M < 100 ? M.toFixed(1) : Math.round(M)) + '×';
+    }
+    af.addEventListener('input', calc); ap.addEventListener('input', calc); calc();
+
+    /* ====== PROCESADORES ====== */
+    const CPUS = [
+        ['intel','Core i3-13100F','baja',4,8,'3.4 → 4.5 GHz','12 MB','58 W','Raptor Lake; sin gráficos integrados'],
+        ['intel','Core i3-14100','baja',4,8,'3.5 → 4.7 GHz','12 MB','60 W','Gráficos UHD 730'],
+        ['intel','Core Ultra 5 225','baja',10,10,'3.3 → 4.9 GHz','20 MB','65 W','Arrow Lake, LGA 1851; NPU de 13 TOPS'],
+        ['intel','Core i5-13400F','media',10,16,'2.5 → 4.6 GHz','20 MB','65 W','6 P-cores + 4 E-cores; turbo 148 W'],
+        ['intel','Core Ultra 5 250K Plus','media',18,18,'— → 5.3 GHz','30 MB','125 W','6 P + 12 E; gráficos integrados'],
+        ['intel','Core i7-14700K','alta',20,28,'3.4 → 5.6 GHz','33 MB','125 W','8 P + 12 E; turbo 253 W; UHD 770'],
+        ['intel','Core i9-13900K','alta',24,32,'3.0 → 5.8 GHz','36 MB','125 W','8 P + 16 E; turbo 253 W; líquida 360 mm'],
+        ['intel','Core Ultra 7 265K','alta',20,20,'3.9 → 5.5 GHz','30 MB','125 W','8 P + 12 E; 3 nm; turbo 250 W'],
+        ['intel','Core Ultra 9 285K','alta',24,24,'3.7 → 5.7 GHz','36 MB','125 W','8 P + 16 E; 3 nm'],
+        ['amd','Ryzen 3 3200G','baja',4,4,'3.6 → 4.0 GHz','4 MB','65 W','Gráficos Radeon Vega integrados; DDR4'],
+        ['amd','Ryzen 5 5500','baja',6,12,'3.6 → 4.2 GHz','16 MB','65 W','Zen 3, AM4; sin gráficos; incluye disipador'],
+        ['amd','Ryzen 5 5600G','baja',6,12,'3.9 → 4.4 GHz','16 MB','65 W','Gráficos Radeon Vega 7'],
+        ['amd','Ryzen 5 5600X','media',6,12,'3.7 → 4.6 GHz','32 MB','65 W','Zen 3; muy buena relación precio/rendimiento'],
+        ['amd','Ryzen 5 7600','media',6,12,'3.8 → 5.1 GHz','32 MB','65 W','Zen 4, AM5; DDR5'],
+        ['amd','Ryzen 5 9600X','media',6,12,'3.9 → 5.4 GHz','32 MB','65 W','Zen 5, AM5'],
+        ['amd','Ryzen 7 7800X3D','alta',8,16,'4.2 → 5.0 GHz','96 MB','120 W','3D V-Cache; enfocado a gaming'],
+        ['amd','Ryzen 7 9800X3D','alta',8,16,'4.7 → 5.2 GHz','96 MB','120 W','Zen 5 + 3D V-Cache'],
+        ['amd','Ryzen 9 9900X','alta',12,24,'4.4 → 5.6 GHz','64 MB','120 W','Dos chiplets Zen 5'],
+        ['amd','Ryzen 9 9950X','alta',16,32,'4.3 → 5.7 GHz','64 MB','170 W','Zen 5, 4 nm TSMC; DDR5-5600; PCIe 5.0']
+    ];
+    const maxHilos = Math.max(...CPUS.map(c => c[4]));
+    const cpuFilter = { gama: 'todas', marca: 'todas' };
+    function pintarCPUs() {
+        document.querySelector('#cpu-table tbody').innerHTML = CPUS
+            .filter(c => (cpuFilter.marca === 'todas' || c[0] === cpuFilter.marca) && (cpuFilter.gama === 'todas' || c[2] === cpuFilter.gama))
+            .map(c => `<tr>
+                <td><span class="brand ${c[0]}">${c[0] === 'intel' ? 'Intel' : 'AMD'}</span> ${c[1]}</td>
+                <td><span class="gtag ${c[2]}">${c[2]}</span></td>
+                <td>${c[3]} / ${c[4]}<div class="bar-mini"><i style="width:${c[4] / maxHilos * 100}%"></i></div></td>
+                <td>${c[5]}</td><td>${c[6]}</td><td>${c[7]}</td><td style="color:var(--gray);font-size:13px">${c[8]}</td></tr>`).join('');
+    }
+    document.querySelectorAll('#cpu-filters .chip').forEach(ch => ch.addEventListener('click', () => {
+        cpuFilter[ch.dataset.f] = ch.dataset.v;
+        document.querySelectorAll(`#cpu-filters .chip[data-f="${ch.dataset.f}"]`).forEach(o => o.classList.toggle('active', o === ch));
+        pintarCPUs();
+    }));
+    document.querySelector('.quick-stats div:last-child b').textContent = CPUS.length;
+    pintarCPUs();
+
+    /* ====== PRESENTACIONES, REPORTES Y TAREAS ======
+       Para agregar uno nuevo: copia el archivo a su carpeta y añade una línea aquí.
+       file  = nombre exacto del archivo
        title = nombre que se ve en la página                                  */
+    const PRESENTACIONES = [
+        { file: 'Unidad 1 Arquitectura de computadoras.pdf',     title: 'Unidad 1 · Arquitecturas de cómputo',          desc: 'Modelos clásicos, segmentados y de multiprocesamiento; CPU, ALU, registros, memoria, E/S, buses e interrupciones.', tag: 'Unidad 1' },
+        { file: 'unidad2_Arquitectura de computadoras.pdf',      title: 'Unidad 2 · Estructura y funciones de la CPU',  desc: 'Organización del procesador, registros, ciclo de instrucción, modos de direccionamiento y CPU reales.', tag: 'Unidad 2' },
+        { file: 'UNIDAD 3 ARQUITECTURA DE COMPUTADORAS 1.pdf',   title: 'Unidad 3 · Chipset, aplicaciones y ambientes', desc: 'Chipset y sus controladores, E/S, almacenamiento, fuentes de alimentación y ambientes de servicio.', tag: 'Unidad 3' },
+        { file: 'MEMORIAS Y GAMAS.pdf',                          title: 'Memorias y gamas',                             desc: 'Memoria RAM, DRAM y SRAM, DDR3/DDR4/DDR5 y gamas baja, media y alta.', tag: 'Complementario' },
+        { file: 'Arquitectura de Computadoras Procesadores.pdf', title: 'Procesadores Intel y AMD',                     desc: 'Especificaciones, ventajas y desventajas de procesadores de gama baja, media y alta.', tag: 'Complementario' },
+        { file: 'Procesamiento-Paralelo (2).html',               title: 'Unidad 4 · Procesamiento paralelo',            desc: 'Presentación interactiva: Flynn, Amdahl, memoria compartida y distribuida, redes y supercomputadoras.', tag: 'Unidad 4' }
+    ];
     const REPORTES = [
         { file: 'REPORTE1.pdf', title: 'Reporte 1' },
         { file: 'REPORTE2.pdf', title: 'Reporte 2' },
@@ -775,47 +1763,54 @@
         { file: 'TAREA4.pdf', title: 'Diseño de Equipos' },
         { file: 'TAREA5.pdf', title: 'Cotización de Equipos' }
     ];
-    const RUTA_REPORTES = 'PDF/REPORTES/';
-    const RUTA_TAREAS   = 'PDF/TAREAS/';
+    const RUTA_PRESENTACIONES = '../PDF/PRESENTACIONES/';
+    const RUTA_REPORTES = '../PDF/REPORTES/';
+    const RUTA_TAREAS   = '../PDF/TAREAS/';
 
-    const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 
     function renderDocs(items, ruta, listId, countId, inputId, etiqueta) {
         const q = norm(document.getElementById(inputId).value.trim());
         const list = document.getElementById(listId);
-        const filtered = items.filter((d, i) => {
-            const num = String(i + 1);
-            return !q || norm(d.title).includes(q) || norm(d.file).includes(q) || norm(etiqueta + ' ' + num).includes(q);
-        });
+        const filtered = items.filter((d, i) => !q || norm(d.title + ' ' + d.file + ' ' + (d.desc || '') + ' ' + (d.tag || '') + ' ' + etiqueta + ' ' + (i + 1)).includes(q));
         document.getElementById(countId).textContent = filtered.length + ' de ' + items.length;
-        if (!filtered.length) {
-            list.innerHTML = '<p class="docs-empty">No se encontró ningún resultado.</p>';
-            return;
-        }
+        if (!filtered.length) { list.innerHTML = '<p class="docs-empty">No se encontró ningún resultado.</p>'; return; }
         list.innerHTML = filtered.map(d => {
-            const url = ruta + encodeURIComponent(d.file);
             const idx = items.indexOf(d);
-            const encabezado = etiqueta === 'Tarea' ? 'Tarea ' + (idx + 1) : 'Documento PDF';
+            const url = ruta + encodeURIComponent(d.file);
+            const isHtml = /\.html?$/i.test(d.file);
+            const encabezado = d.tag || (etiqueta === 'Tarea' ? 'Tarea ' + (idx + 1) : 'Documento PDF');
             return `<div class="doc-card">
                 <div class="doc-top">
-                    <div class="doc-icon">📄</div>
-                    <div>
-                        <div class="doc-num">${encabezado}</div>
-                        <div class="doc-title">${d.title}</div>
-                    </div>
+                    <div class="doc-icon">${isHtml ? '🖥' : (etiqueta === 'Presentación' ? '📊' : '📄')}</div>
+                    <div><div class="doc-num">${esc(encabezado)}</div><div class="doc-title">${esc(d.title)}</div></div>
                 </div>
-                <div class="doc-file">${d.file}</div>
+                ${d.desc ? `<div class="doc-desc">${esc(d.desc)}</div>` : ''}
+                <div class="doc-file">${esc(d.file)}</div>
                 <div class="doc-actions">
-                    <button type="button" class="btn-doc btn-view" onclick="openPdf('${url}', '${d.title.replace(/'/g, "\\'")}')">Ver</button>
-                    <a class="btn-doc btn-download" href="${url}" download="${d.file}">Descargar</a>
+                    <button type="button" class="btn-doc btn-view" data-open="${listId}:${idx}">Ver</button>
+                    <a class="btn-doc btn-download" href="${url}" download="${esc(d.file)}">Descargar</a>
                 </div>
             </div>`;
         }).join('');
     }
+    const SOURCES = {
+        'lista-presentaciones': [PRESENTACIONES, RUTA_PRESENTACIONES],
+        'lista-reportes': [REPORTES, RUTA_REPORTES],
+        'lista-tareas': [TAREAS, RUTA_TAREAS]
+    };
+    document.addEventListener('click', e => {
+        const b = e.target.closest('[data-open]');
+        if (b) { const [lid, i] = b.dataset.open.split(':'); const [items, ruta] = SOURCES[lid]; openPdf(ruta + encodeURIComponent(items[i].file), items[i].title, items[i].file); }
+        const p = e.target.closest('[data-pres]');
+        if (p) { const d = PRESENTACIONES[p.dataset.pres]; openPdf(RUTA_PRESENTACIONES + encodeURIComponent(d.file), d.title, d.file); }
+    });
 
-    function openPdf(url, title) {
+    function openPdf(url, title, file) {
         document.getElementById('pdf-modal-title').textContent = title;
-        document.getElementById('pdf-modal-download').href = url;
+        const dl = document.getElementById('pdf-modal-download');
+        dl.href = url; dl.setAttribute('download', file || '');
+        document.getElementById('pdf-modal-newtab').href = url;
         document.getElementById('pdf-frame').src = url;
         document.getElementById('pdf-modal').classList.add('open');
         document.body.style.overflow = 'hidden';
@@ -827,12 +1822,14 @@
     }
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closePdf(); });
 
+    const pintarPresentaciones = () => renderDocs(PRESENTACIONES, RUTA_PRESENTACIONES, 'lista-presentaciones', 'count-presentaciones', 'buscar-presentaciones', 'Presentación');
     const pintarReportes = () => renderDocs(REPORTES, RUTA_REPORTES, 'lista-reportes', 'count-reportes', 'buscar-reportes', 'Reporte');
     const pintarTareas   = () => renderDocs(TAREAS, RUTA_TAREAS, 'lista-tareas', 'count-tareas', 'buscar-tareas', 'Tarea');
+    document.getElementById('buscar-presentaciones').addEventListener('input', pintarPresentaciones);
     document.getElementById('buscar-reportes').addEventListener('input', pintarReportes);
     document.getElementById('buscar-tareas').addEventListener('input', pintarTareas);
-    pintarReportes();
-    pintarTareas();
+    pintarPresentaciones(); pintarReportes(); pintarTareas();
+    onScroll();
 </script>
 </body>
 </html>
